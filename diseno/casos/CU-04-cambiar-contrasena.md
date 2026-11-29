@@ -4,15 +4,22 @@ id: CU-04
 nombre: Cambiar la contraseña
 prioridad: Must
 categoria: Obligatorio
-estado: sin código
-decisiones: REQ D-28
-verificado: 2026-11-13 (nombres de contratos y carpetas de Arclyne/bastion@6dfb198; el caso no se leyó completo ni se probó, T-06a)
+estado: con código
+decisiones: REQ D-28, D-118a, D-119a, D-121a
+verificado: 2026-11-29 (Angel: PR Arclyne/bastion#47, 1,669 pruebas en verde y probado en vivo por Angel; Claude no vio la prueba en vivo)
 ---
 # CU-04 · Cambiar la contraseña
 Fuente: `requisitos-bastion/casos/CU-04-cambiar-contrasena.tex` (no se copia).
 
+Prototipo: canvas de alta fidelidad, página «06 · Ajustes», tarjetas a02 (fila Contraseña), a06 (diálogo), a10 (flujo) y a16 (diálogo con error) (D-118a, D-119a).
+
 ## Código
-- ninguno
+- `IAccountSettingsService.ChangePassword`
+- `PasswordChangeService`
+- `PasswordChangeViewModel`
+- `PasswordChangeDialogView`
+- `SettingsViewModel`
+- `SettingsPanel`
 
 ## Nota
-Existe `Account.ChangePassword` en el dominio; ninguna operación.
+Endpoint `accountsettings`. Cierra las demás sesiones de la cuenta y no manda el aviso por correo de RN-05 (T-36a). Lo que eligió Claude está en D-121a.

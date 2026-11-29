@@ -18,3 +18,4 @@ tema: interfaz
 - descartado: calcular el elo en el cliente; un solo aviso con banderas `IsMatchOver` en cada jugada; construir `PendingClose` en esta fase.
 - dónde vive: rama `match-closure` de `Arclyne/bastion`, sin commit al 2026-11-19. José no lo ha visto.
 - reemplazada en parte (2026-11-19): quien abandona ya no vuelve al menú sin aviso; también recibe el aviso de fin y ve la tablilla ([[D-088a-quien-abandona-ve-la-tablilla-de|D-088a]]).
+- reemplazada en parte (2026-11-29): `PendingClose` ya no pasa a la fase del reloj; desaparece ([[D-117a-el-cierre-que-falla-se-reintenta|D-117a]]).

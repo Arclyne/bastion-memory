@@ -1,11 +1,11 @@
 ---
 tipo: referencia
-verificado: 2026-11-13 (carpetas de Bastion.Client en Arclyne/bastion@6dfb198; prototipos solo por lo que dice decisiones.tex; el juego no se abrió)
+verificado: 2026-11-29 (carpetas de Bastion.Client en Arclyne/bastion@6dfb198; índice del canvas de alta fidelidad leído, páginas sin revisar una por una salvo a02 y a03; el juego no se abrió)
 ---
 # Interfaz
 
 ## Fuentes
-- Prototipos: `requisitos-bastion/Prototipos/` (125 pantallas; 57 ilustran una funcionalidad y 68 se descartaron, según `decisiones.tex`). No se abrieron.
+- Prototipos: el canvas «Bastión · Prototipos de alta fidelidad» (https://claude.ai/artifact/JMdfC1XAcc8CrT2UE7M5AR), con una página por zona del juego (D-118a). Los bocetos de `requisitos-bastion/Prototipos/` están obsoletos.
 - Estilo: 3D low-poly, peones básicos (D-001a). Modelos en Blender (D-002a). Sin skins (D-003a).
 
 ## Qué pantallas existen en el código

@@ -4,17 +4,22 @@ id: CU-06
 nombre: Desactivar el segundo factor
 prioridad: Must
 categoria: Obligatorio
-estado: sin código
-decisiones: REQ D-28, D-098j, D-100j
-verificado: 2026-11-27 (José: PR Arclyne/bastion#42 compilado, con sus pruebas y una prueba en vivo; main sigue sin este código)
+estado: con código
+decisiones: REQ D-28, D-098j, D-100j, D-119a
+verificado: 2026-11-27 (José: PR Arclyne/bastion#42 compilado, con sus pruebas y una prueba en vivo; main sigue sin este código); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego)
 ---
 # CU-06 · Desactivar el segundo factor
 Fuente: `requisitos-bastion/casos/CU-06-desactivar-segundo-factor.tex` (no se copia).
 
+Prototipo: canvas de alta fidelidad, página «06 · Ajustes», tarjetas a02 y a07 (desactivar) (D-119a). Se abre desde la fila de Cuenta en Ajustes (`SettingsPanel`, D-121a); el diálogo ya no tiene paso de resumen.
+
 ## Código
-- ninguno
+- `ITwoFactorService.StartDisablingTwoFactor`
+- `ITwoFactorService.CompleteDisablingTwoFactor`
+- `ITwoFactorService.AbandonDisablingTwoFactor`
+- `Bastion.Client.Screens.MainMenu.Security`
 
 ## Nota
-El PR Arclyne/bastion#42 (sin fusionar) construye el caso en dos pasos, contraseña y luego código (D-098j), en el mismo diálogo de Ajustes que CU-05. Se probó en vivo el 2026-11-27.
+PR Arclyne/bastion#42, fusionado en main 05c564b el 2026-11-28. Dos pasos, contraseña y luego código (D-098j), en el mismo diálogo de Ajustes que CU-05. José lo probó en vivo el 2026-11-27.
 
 Falta cerrar las sesiones al bloquear la cuenta (FA-04): T-20j.

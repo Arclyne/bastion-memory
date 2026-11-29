@@ -5,32 +5,32 @@ nombre: Iniciar sesión
 prioridad: Must
 categoria: Obligatorio
 estado: con código
-decisiones: REQ D-01, REQ D-25, D-098j, D-099j, D-110j
-verificado: 2026-11-13 (nombres de contratos y carpetas de Arclyne/bastion@6dfb198; el caso no se leyó completo ni se probó, T-06a); 2026-11-28 (José: FA-08 en el PR Arclyne/bastion#44, probado en vivo)
+decisiones: REQ D-01, REQ D-25, D-098j, D-099j, D-110j, D-121a
+verificado: 2026-11-13 (nombres de contratos y carpetas de Arclyne/bastion@6dfb198; el caso no se leyó completo ni se probó, T-06a); 2026-11-28 (José: FA-08 en el PR Arclyne/bastion#44, probado en vivo); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego)
 ---
 # CU-01 · Iniciar sesión
 Fuente: `requisitos-bastion/casos/CU-01-iniciar-sesion.tex` (no se copia).
 
 ## Código
 - `IAccountService.LogIn`
+- `IAccountService.CompleteLogIn`
+- `IAccountService.AbandonLogIn`
+- `IAccountSettingsService.LogOut` (cerrar sesión, RN-17, desde Ajustes; D-121a)
+- `LogoutService`
 - `Bastion.Contracts.Accounts`
 - `Bastion.Server.Host.Accounts`
 - `Bastion.Server.Application.Accounts`
 - `Bastion.Domain.Accounts`
 - `Bastion.Client.Networking.Accounts`
 - `Bastion.Client.Screens.Login`
+- `LoginCodeView`
+- `EmailVerificationView`
 - `Bastion.Domain.Auditing`
 - `Bastion.Server.Application.Auditing`
 
 ## Nota
-En main el flujo no pide segundo factor.
+FA-10 (segundo factor): PR Arclyne/bastion#42, fusionado en main 05c564b el 2026-11-28. `LogIn` responde `TwoFactorRequiredFault` sin abrir la sesión; `CompleteLogIn` y `AbandonLogIn` cierran el segundo paso en `LoginCodeView` (D-098j); el contador de fallos sigue D-099j.
 
-El PR Arclyne/bastion#42 (fusionado en main 05c564b el 2026-11-28; el mapa aún no lo refleja) agrega el FA-10:
-- `LogIn` responde `TwoFactorRequiredFault` y no abre la sesión;
-- `CompleteLogIn` y `AbandonLogIn` cierran el segundo paso;
-- el cliente muestra una pantalla propia para el código (D-098j);
-- el contador de fallos sigue D-099j.
+FA-08 (cuenta pendiente): PR Arclyne/bastion#44, fusionado en main b3b1275 el 2026-11-28. Abre `EmailVerificationView` con el identificador escrito (D-110j).
 
-En main, una cuenta pendiente solo ve un aviso. El PR Arclyne/bastion#44 (registro, sin fusionar) agrega el FA-08: abre la pantalla de verificación del correo con el identificador escrito (D-110j).
-
-Pendientes: T-21j; del FA-08, T-30j.
+José probó los dos en vivo (bitácoras del 2026-11-27 y 2026-11-28). Pendientes: T-21j; del FA-08, T-30j. En español los textos dicen «nombre de usuario» (D-122a).
