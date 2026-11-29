@@ -1,6 +1,6 @@
 ---
 tipo: estado
-verificado: 2026-11-17 (fachadas por nombres de tipos; Arclyne/bastion@6dfb198 leído desde GitHub por estructura; requisitos y SAD por sus listas; no se compiló ni se abrió el juego)
+verificado: 2026-11-17 (fachadas por nombres de tipos; Arclyne/bastion@6dfb198 leído desde GitHub por estructura; requisitos y SAD por sus listas; no se compiló ni se abrió el juego); 2026-11-28 (José: main 05c564b con el PR #42 fusionado y el PR #43 del ranking, compilados y probados en vivo)
 ---
 # Estado
 
@@ -18,15 +18,16 @@ Esta nota solo cambia cuando cambia lo que existe en el proyecto. Lo que se muev
 - Estándar v2.4 y 65 decisiones de José sobre cómo aplicarlo.
 
 ## Fachada (existe pero no hace lo que aparenta)
-- Pista de segundo factor en la pantalla de inicio de sesión (`LoginView`) y `Account.IsTwoFactorEnabled`, sin código de verificación detrás (CU-05). El PR #42 la completa.
+- Pista de segundo factor en la pantalla de inicio de sesión (`LoginView`) y `Account.IsTwoFactorEnabled`, sin código de verificación detrás (CU-05). El PR #42 la completa y ya está fusionado en main (05c564b); falta pasar esta nota y las fichas de CU-05 y CU-06 a «con código».
 - El rechazo por expulsión de una sala (`WaitingRoom.HasKicked`) existe, pero nadie puede expulsar (CU-12).
 - `MatchStatus.PendingClose`, `MatchEndReason.Resignation` y `AccountType.Guest`: valores sin flujo que los use (CU-18, CU-16, CU-03).
-- Datos de clasificación de demostración (`04_insert_leaderboard_demo.sql`) sin operación que los muestre (CU-25).
+- Datos de clasificación de demostración (`04_insert_leaderboard_demo.sql`) sin operación que los muestre (CU-25). El PR #43 la completa.
 
 ## A medias
-- Segundo factor con Google Authenticator (CU-01 FA-10, CU-05, CU-06): PR Arclyne/bastion#42, sin fusionar. Se compiló, pasaron sus pruebas y se probó en vivo el 2026-11-27 (D-098j, D-099j, D-100j; tareas T-20j a T-26j).
+- Segundo factor con Google Authenticator (CU-01 FA-10, CU-05, CU-06): PR Arclyne/bastion#42, fusionado en main (05c564b) el 2026-11-28. Se compiló, pasaron sus pruebas y se probó en vivo el 2026-11-27 (D-098j, D-099j, D-100j; tareas T-20j a T-26j). Falta regenerar el mapa.
+- Ranking (CU-25): en main solo la entidad. El PR Arclyne/bastion#43, rama `leaderboard`, sin fusionar, construye el caso. Se compiló, pasaron sus pruebas y se probó en vivo el 2026-11-28 (D-101j a D-108j; tareas T-27j y T-28j).
 - Salas privadas: servicio y cliente de red, sin pantalla (CU-10, CU-11). Expulsar sin operación (CU-12).
-- Cierre de partida: `PendingClose` sin construir (CU-18). Ranking: solo la entidad (CU-25). Reportes: solo sanciones y tablas (CU-27).
+- Cierre de partida: `PendingClose` sin construir (CU-18). Reportes: solo sanciones y tablas (CU-27).
 
 ## Falta (sin código)
 CU-02, CU-03, CU-04, CU-05, CU-06, CU-07, CU-08, CU-15, CU-16, CU-19, CU-23, CU-26. Detalle: `python3 herramientas/ver.py casos`.
