@@ -1,0 +1,15 @@
+---
+tipo: tarea
+id: T-29j
+fecha: 2026-11-28
+autor: jose
+estado: pendiente
+grupo: probar
+---
+# T-29j · Probar lo que faltó del registro
+- hecho cuando, en la rama del PR Arclyne/bastion#44 o en main ya fusionado y en pantalla:
+  - un correo de verdad llegó por SMTP (solo se probó el modo carpeta);
+  - se vieron el diálogo de menor de edad, el de correo en uso, las sugerencias de apodo ocupado y los términos desactualizados (CU-02 FA-11);
+  - se vio el servidor caído con «Reintentar» y la conexión perdida;
+  - se vieron un código vencido y el tercer código equivocado.
+- bloqueada por: nada. Las pruebas automáticas cubren estos casos. La prueba en vivo del 2026-11-28 cubrió el resto (bitácora de ese día).
