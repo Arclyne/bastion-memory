@@ -5,7 +5,7 @@ nombre: Iniciar sesión
 prioridad: Must
 categoria: Obligatorio
 estado: con código
-decisiones: REQ D-01, REQ D-25
+decisiones: REQ D-01, REQ D-25, D-098j, D-099j
 verificado: 2026-11-13 (nombres de contratos y carpetas de Arclyne/bastion@6dfb198; el caso no se leyó completo ni se probó, T-06a)
 ---
 # CU-01 · Iniciar sesión
@@ -23,4 +23,12 @@ Fuente: `requisitos-bastion/casos/CU-01-iniciar-sesion.tex` (no se copia).
 - `Bastion.Server.Application.Auditing`
 
 ## Nota
-El flujo no pide segundo factor: no hay código de verificación en el servicio.
+En main el flujo no pide segundo factor.
+
+El PR Arclyne/bastion#42 (sin fusionar) agrega el FA-10:
+- `LogIn` responde `TwoFactorRequiredFault` y no abre la sesión;
+- `CompleteLogIn` y `AbandonLogIn` cierran el segundo paso;
+- el cliente muestra una pantalla propia para el código (D-098j);
+- el contador de fallos sigue D-099j.
+
+Pendientes: T-21j.

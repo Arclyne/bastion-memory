@@ -18,12 +18,13 @@ Esta nota solo cambia cuando cambia lo que existe en el proyecto. Lo que se muev
 - Estándar v2.4 y 65 decisiones de José sobre cómo aplicarlo.
 
 ## Fachada (existe pero no hace lo que aparenta)
-- Pista de segundo factor en la pantalla de inicio de sesión (`LoginView`) y `Account.IsTwoFactorEnabled`, sin código de verificación detrás (CU-05).
+- Pista de segundo factor en la pantalla de inicio de sesión (`LoginView`) y `Account.IsTwoFactorEnabled`, sin código de verificación detrás (CU-05). El PR #42 la completa.
 - El rechazo por expulsión de una sala (`WaitingRoom.HasKicked`) existe, pero nadie puede expulsar (CU-12).
 - `MatchStatus.PendingClose`, `MatchEndReason.Resignation` y `AccountType.Guest`: valores sin flujo que los use (CU-18, CU-16, CU-03).
 - Datos de clasificación de demostración (`04_insert_leaderboard_demo.sql`) sin operación que los muestre (CU-25).
 
 ## A medias
+- Segundo factor con Google Authenticator (CU-01 FA-10, CU-05, CU-06): PR Arclyne/bastion#42, sin fusionar. Se compiló, pasaron sus pruebas y se probó en vivo el 2026-11-27 (D-098j, D-099j, D-100j; tareas T-20j a T-26j).
 - Salas privadas: servicio y cliente de red, sin pantalla (CU-10, CU-11). Expulsar sin operación (CU-12).
 - Cierre de partida: `PendingClose` sin construir (CU-18). Ranking: solo la entidad (CU-25). Reportes: solo sanciones y tablas (CU-27).
 
