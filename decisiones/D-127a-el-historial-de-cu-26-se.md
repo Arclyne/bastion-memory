@@ -18,3 +18,4 @@ tema: interfaz
   - en la aplicación las clases se llaman `PlayedMatch*` para no chocar con `MatchHistory*` del contrato.
 - descartado: el menú del rival (FA-04) y el estado vacío propio del invitado; quedan en T-40a.
 - dónde vive: en main por el PR Arclyne/bastion#49 (92c4c5b). Servidor: `IMatchHistoryService.ListMatchHistory`, `PlayedMatchService`, `IPlayedMatchRepository`/`PlayedMatchRepository`, `MatchHistoryTranslator`. Cliente: `IMatchHistoryClient`, `Screens/MainMenu/History/` (`MatchHistoryViewModel`, `MatchHistoryPanel`, `MatchHistoryRowView`, `HistoryText`). Pasan las 1,850 pruebas (2026-11-29); nadie ha abierto el juego (T-42a).
+- acotada por D-155a (2026-11-30): los invitados no ven historial (D-131j); lo demás sigue vigente.

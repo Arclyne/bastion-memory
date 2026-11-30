@@ -36,7 +36,7 @@ Esta nota solo cambia cuando cambia lo que existe en el proyecto. Lo que se muev
 - Perfil (en main por el PR Arclyne/bastion#48, 955b77c): editar perfil (CU-07, D-125a; probado en el juego por Angel) y la tarjeta propia (CU-08 FA-02, D-126a; pasan las 1,745 pruebas y Angel la probó en el juego). La tarjeta de otro jugador (marcador D-138a, últimas partidas y acciones, D-150a) está en la rama `player-card` (PR Arclyne/bastion#56), sin fusionar ni probar en el juego (T-62a).
 - Historial de partidas (CU-26, D-127a) y retar a un amigo (CU-23, D-128a): en main por el PR Arclyne/bastion#49 (92c4c5b); pasan las 1,850 pruebas, falta probarlo en el juego (T-42a).
 - Iconos dibujados y foto de perfil (CU-07, D-130a): en main por el PR Arclyne/bastion#50 (189bf86); pasan las pruebas de main cfc35ae, falta abrir el juego. Antes de abrir el servidor hay que correr `database/13_add_profile_photo.sql`.
-- Invitado acotado (CU-03, D-131j a D-137j): en main por el PR Arclyne/bastion#51 (cfc35ae). Solo se une a salas por código. José corrió el script 14 y lo probó en vivo con los papeles cruzados (T-48j); pendientes en T-47j y T-49j a T-54j. Choca con D-126a y D-127a (T-53j). Antes de abrir el servidor hay que correr `database/14_add_guest_numbers.sql`.
+- Invitado acotado (CU-03, D-131j a D-137j): en main por el PR Arclyne/bastion#51 (cfc35ae). Solo se une a salas por código. José corrió el script 14 y lo probó en vivo con los papeles cruzados (T-48j); pendientes en T-47j, T-49j a T-52j y T-54j. Antes de abrir el servidor hay que correr `database/14_add_guest_numbers.sql`.
 
 ## Falta (sin código)
 Ningún caso de uso. Detalle: `python3 herramientas/ver.py casos`.
