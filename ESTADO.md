@@ -32,14 +32,16 @@ Esta nota solo cambia cuando cambia lo que existe en el proyecto. Lo que se muev
 - Reportes: solo sanciones y tablas (CU-27).
 - Registro, segundo factor y ranking: lo que faltó probar y lo pendiente está en T-20j a T-30j. José los probó en vivo sobre sus ramas; nadie ha probado main b3b1275 con los tres juntos.
 - Los PR #38, #39 y #40 (2026-11-19) no tienen bitácora: no consta qué se probó.
+- Perfil (en main por el PR Arclyne/bastion#48, 955b77c): editar perfil (CU-07, D-125a; probado en el juego por Angel) y la tarjeta propia (CU-08 FA-02, D-126a; pasan las 1,745 pruebas y Angel la probó en el juego). Falta la tarjeta de otro jugador (Q-18a).
+- Historial de partidas (CU-26, D-127a) y retar a un amigo (CU-23, D-128a): PR Arclyne/bastion#49 (92c4c5b, abierto); pasan las 1,850 pruebas, falta probarlo en el juego (T-42a).
 
 ## Falta (sin código)
-CU-03, CU-07, CU-08, CU-23, CU-26. Detalle: `python3 herramientas/ver.py casos`.
+CU-03. Detalle: `python3 herramientas/ver.py casos`.
 
 ## Sin probar o sin saber
 - Claude no compiló, no corrió las pruebas ni abrió el juego. Los estados salen de nombres de contratos y carpetas (T-06a).
 - Si la revisión del código contra el estándar terminó (Q-08a).
-- El mapa del código se regeneró el 2026-11-29 desde el commit b3b1275 de la copia de Angel (exportado limpio, sin sus cambios sin commit); falta el archivo `.repo` en cada computadora (T-03a).
+- El mapa del código se regeneró el 2026-11-29 desde la copia de Angel en la rama `profile` (PR #48); falta el archivo `.repo` en cada computadora (T-03a).
 - Rúbricas y fechas de los entregables: no están en el vault (Q-01a).
 - La sincronización real entre dos computadoras: el vault aún no es un repositorio (T-01a).
 

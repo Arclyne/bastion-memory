@@ -4,14 +4,25 @@ id: CU-07
 nombre: Editar el perfil y las preferencias
 prioridad: Must
 categoria: Obligatorio
-estado: sin código
-decisiones: D-118a, D-119a, D-123a
+estado: parcial
+decisiones: D-118a, D-119a, D-123a, D-124a, D-125a, D-129a, D-130a
 verificado: 2026-11-13 (nombres de contratos y carpetas de Arclyne/bastion@6dfb198; el caso no se leyó completo ni se probó, T-06a)
 ---
 # CU-07 · Editar el perfil y las preferencias
 Fuente: `requisitos-bastion/casos/CU-07-editar-perfil.tex` (no se copia).
 
-Prototipo: canvas de alta fidelidad, página «04 · Perfil», tarjetas p02 (completa), p05 (estados), p06 (avisos), p09 (flujo), p17, p19 y p20 (idioma y tamaños) (D-123a). La base aún no tiene icono ni enlaces (T-37a).
+Prototipo: canvas de alta fidelidad, página «04 · Perfil», tarjetas p02 (completa), p05 (estados), p06 (avisos), p09 (flujo), p17, p19 y p20 (idioma y tamaños) (D-123a). La base guarda el icono y los enlaces desde el script 12 (D-124a).
 
 ## Código
-- ninguno
+- `IProfileService.GetEditableProfile`
+- `IProfileService.SaveProfile`
+- `ProfileEditService`
+- `ProfilePolicy`
+- `SocialLink`
+- `ProfileClient`
+- `ProfileEditViewModel`
+- `ProfileEditDialogView`
+
+En main por el PR Arclyne/bastion#48 (955b77c). Angel probó la pantalla en el juego (2026-11-29); pasan las 1,745 pruebas.
+
+El idioma se cambia solo en Ajustes (D-129a). Los dibujos de los iconos y la foto propia (D-130a) están en la rama «profile-photo», sin commit: compila, sin pruebas corridas ni juego abierto. Por eso sigue parcial.
