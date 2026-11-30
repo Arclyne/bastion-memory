@@ -12,4 +12,4 @@ tema: interfaz
 - Claude eligió (sin aprobar): solo cambiaron los `<value>` de `Strings.resx` y `Strings.es-MX.resx`; las claves y el código siguen diciendo `Nickname`, y el atributo `nickname` del modelo de datos tampoco cambia, porque son identificadores (E-01). «Nombre de usuario» es más largo que «Apodo»: no se abrió el juego para ver si cabe en sus campos, sobre todo «Nombre de usuario o código de amigo» en la búsqueda de amigos.
 - descartado: «apodo» (D-120a) y «nickname» en español.
 - requisitos: la prosa en español de requisitos-bastion dice «nombre de usuario» (PR Arclyne/requisitos-bastion#10, sin fusionar; falta compilar el PDF).
-- dónde vive: PR Arclyne/bastion#47, sin fusionar.
+- dónde vive: PR Arclyne/bastion#47, fusionado en main 528bd3f (2026-11-30).

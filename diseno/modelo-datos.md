@@ -16,6 +16,6 @@ REQ D-02 (el invitado es un Usuario), REQ D-03 (seis ranuras de cosméticos; fue
 - Entidades de EF: R-01, R-19, R-20, R-31. Consultas: R-32, R-33. Largo de columnas desde una sola definición: E-47.
 
 ## Diferencias conocidas
-- Los scripts conservan tablas de requisitos deseables (Mute, Block, Appeal, ModerationLog) y procedimientos para ellas (SAD R-09).
+- `database/16_remove_out_of_scope.sql` (main a29e21b) quita Mute, Block, Appeal, sus procedimientos, `usp_Room_Close` y las columnas sin uso (D-139a, D-140a). `02` y `03` no se editan, así que sus comentarios `@entity` aún describen lo quitado. `ModerationLog` se queda para CU-27. Sin probar contra una base (T-55a).
 - Comentarios de los scripts contra E-67 (Q-03a).
 - Sin comprobar: que cada tabla del núcleo de `bd/crear_tablas.sql` de los requisitos tenga su equivalente en `database/`.

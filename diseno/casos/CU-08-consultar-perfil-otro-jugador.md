@@ -5,7 +5,7 @@ nombre: Consultar el perfil de otro jugador
 prioridad: Must
 categoria: Obligatorio
 estado: parcial
-decisiones: D-118a, D-123a, D-126a
+decisiones: D-118a, D-123a, D-126a, D-138a
 verificado: 2026-11-13 (nombres de contratos y carpetas de Arclyne/bastion@6dfb198; el caso no se leyó completo ni se probó, T-06a)
 ---
 # CU-08 · Consultar el perfil de otro jugador
@@ -20,4 +20,4 @@ Prototipo: canvas de alta fidelidad, página «04 · Perfil», tarjetas p01 (tu 
 - `PlayerCardViewModel`
 - `PlayerCardView`
 
-Hecha solo la tarjeta propia (FA-02), en main por el PR Arclyne/bastion#48 (D-126a). Falta la tarjeta de otro jugador y su marcador (Q-18a), abrir enlaces (FA-08, T-39a). «Historial» ya abre el historial de CU-26 (D-127a, PR Arclyne/bastion#49). Pasan las pruebas y Angel la vio funcionar en el juego (2026-11-29).
+Hecha solo la tarjeta propia (FA-02), en main por el PR Arclyne/bastion#48 (D-126a). Falta la tarjeta de otro jugador, con su marcador según D-138a, abrir enlaces (FA-08, T-39a). «Historial» ya abre el historial de CU-26 (D-127a, PR Arclyne/bastion#49). Pasan las pruebas y Angel la vio funcionar en el juego (2026-11-29).

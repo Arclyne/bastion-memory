@@ -7,7 +7,7 @@ estado: vigente
 tema: reglas
 ---
 # D-125a · El servidor de editar perfil revisa icono y enlaces y reemplaza los enlaces
-- Angel decidió (2026-11-29): seguir con CU-07 del lado del servidor y la conexión del cliente mientras se resuelve Q-18a.
+- Angel decidió (2026-11-29): seguir con CU-07 del lado del servidor y la conexión del cliente mientras se resolvía el marcador de CU-08 (D-138a).
 - porqué: CU-07 no depende del marcador de CU-08.
 - Claude eligió (sin aprobar):
   - endpoint nuevo `profiles` con `IProfileService`: `GetEditableProfile` (icono y enlaces propios, para llenar la pantalla) y `SaveProfile` (devuelve el perfil guardado, paso 13); CU-08 se agregará al mismo contrato;

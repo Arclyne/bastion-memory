@@ -6,7 +6,7 @@ prioridad: Must
 categoria: Obligatorio
 estado: con código
 decisiones: REQ D-28, D-118a, D-119a, D-121a
-verificado: 2026-11-29 (Angel: PR Arclyne/bastion#47, 1,669 pruebas en verde y probado en vivo por Angel; Claude no vio la prueba en vivo)
+verificado: 2026-11-29 (Angel: PR Arclyne/bastion#47, 1,669 pruebas en verde y probado en vivo por Angel; Claude no vio la prueba en vivo); 2026-11-30 (Claude de Angel: en main por el PR #47, merge 528bd3f; main cfc35ae compila y pasa las pruebas)
 ---
 # CU-04 · Cambiar la contraseña
 Fuente: `requisitos-bastion/casos/CU-04-cambiar-contrasena.tex` (no se copia).

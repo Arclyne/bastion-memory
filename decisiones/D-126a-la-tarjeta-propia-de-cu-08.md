@@ -7,7 +7,7 @@ estado: vigente
 tema: interfaz
 ---
 # D-126a · La tarjeta propia de CU-08 se abre desde el chip de identidad del menú
-- Angel decidió (2026-11-29): hacer la tarjeta propia de CU-08 (FA-02) siguiendo el estándar, con Fable como asesor; la tarjeta de otro jugador espera a Q-18a.
+- Angel decidió (2026-11-29): hacer la tarjeta propia de CU-08 (FA-02) siguiendo el estándar, con Fable como asesor; la tarjeta de otro jugador esperaba a decidir su marcador (D-138a).
 - porqué: después de editar el perfil (CU-07, D-125a) el jugador no podía ver cómo lo ven los demás.
 - Claude eligió (sin aprobar):
   - una sola operación `IProfileService.GetProfile(sessionToken, nickname)` que sirve para la tarjeta propia y para la de otro jugador; busca por nombre de usuario aunque CU-08 dice id_usuario, porque el cliente no conoce los AccountId; el servidor decide si es la propia comparando cuentas (`PlayerRelationship.Self`);

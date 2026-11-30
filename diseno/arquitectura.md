@@ -39,7 +39,7 @@ Qué hace cada proyecto y sus dependencias: [[sistemas]].
 - Nombres de módulos y `ILeaderboardService` «ya construido» (Q-05a).
 - Presentación del tablero abierta en SAD R-02; decidida en D-001a (Q-06a).
 - 28 casos de uso contra 27 (Q-04a).
-- SAD R-09 dice que el esquema conserva tablas de requisitos deseables; siguen en `database/` (Mute, Block, Appeal, ModerationLog).
+- SAD R-09 pide quitar las tablas deseables de `database/`: el script 16 quitó Mute, Block y Appeal (main a29e21b, D-140a); `ModerationLog` se queda porque la usa CU-27. Falta actualizar el texto de R-09 en el SAD (T-55a).
 
 ## Reglas del equipo sobre la arquitectura
 Están en decisiones con `tema: estandar`: inyección y raíz de composición (R-30, R-34, R-46, R-49, R-55), errores de la base (R-36, R-37, R-38), servicios WCF (R-40, R-44, R-45, R-50, R-53), sufijos `Repository` y `Store` (R-35).
