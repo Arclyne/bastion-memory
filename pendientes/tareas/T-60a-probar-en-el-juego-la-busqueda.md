@@ -12,3 +12,4 @@ grupo: probar
   - dos clientes en rápida con el mismo reloj se emparejan, y con relojes distintos no;
   - cuatro clientes en el modo de cuatro se emparejan y al terminar cambian los cuatro elos (D-147a) y se llena la pestaña Cuatro del ranking;
   - quien termina primero en cuatro busca otra partida antes de que cierre la primera y conserva los dos cambios de elo (D-148a).
+- avance (2026-11-30, main f7aa741): la hoja muestra los tres modos y los tres relojes; con Clásico 3, Clásico 5 y Rápida 3 en cola nadie se emparejó, y Clásico 3 con Clásico 3 se emparejó al momento (partida 9009: sofia +15, pedro −15). Cuatro esperó a los cuatro y al terminar cambiaron los cuatro elos como dice D-147a (partida 9010: +16, +5, −6, −15); `ModeStatistic` suma bien. Hallazgos: T-65a, T-66a. Sin probar: que cabe en pantalla en otros tamaños, Esc, la preselección tras cerrar el cliente, Rápida con el mismo reloj, la pestaña Cuatro del ranking y D-148a.
