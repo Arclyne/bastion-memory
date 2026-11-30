@@ -20,4 +20,4 @@ Fuente: `requisitos-bastion/casos/CU-26-consultar-historial-partidas.tex` (no se
 - `MatchHistoryViewModel`
 - `MatchHistoryPanel`
 
-Rama «match-history», PR Arclyne/bastion#49 (92c4c5b, abierto). Pasan las 1,850 pruebas; nadie abrió el juego (T-42a). Falta el menú del rival y el estado vacío del invitado (T-40a).
+En main por el PR Arclyne/bastion#49 (92c4c5b). Pasan las 1,850 pruebas; nadie abrió el juego (T-42a). Falta el menú del rival y el estado vacío del invitado (T-40a).

@@ -7,7 +7,7 @@ generado: sí (herramientas/mapa_codigo.py; no editar a mano; ver herramientas/L
 Constantes (de cualquier visibilidad) y propiedades o campos estáticos con valor inicial de `src/` (`Clase.Nombre=expresión`, tal como está en el código) y configuración de `appsettings*.json` aplanada (`appsettings.Sección.Clave=valor`). Las notas citan la clave, nunca el número. Para cambiar un valor se edita el código y se regenera esta nota.
 
 # huella
-repo=Bastion commit=92c4c5b rama=profile-photo generado=2026-11-30
+repo=Bastion commit=2ad84a0 rama=profile-photo generado=2026-11-30
 huella: archivos=1258 lineas=101192 codigo=4c781517 sql=8e022111
 # configuracion
 appsettings.Development.Mail.DeliveryMode=Smtp

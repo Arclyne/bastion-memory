@@ -23,4 +23,4 @@ Fuente: `requisitos-bastion/casos/CU-23-invitar-amigo-a-jugar.tex` (no se copia)
 - `RoomInvitationToast`
 - `PrivateRoomViewModel`
 
-Rama «match-history», PR Arclyne/bastion#49 (92c4c5b, abierto). Pasan las 1,850 pruebas; nadie abrió el juego (T-42a). Pendientes en T-41a; si la invitación se guarda en la base, en Q-19a.
+En main por el PR Arclyne/bastion#49 (92c4c5b). Pasan las 1,850 pruebas; nadie abrió el juego (T-42a). Pendientes en T-41a; si la invitación se guarda en la base, en Q-19a.

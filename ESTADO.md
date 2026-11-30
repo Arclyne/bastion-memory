@@ -33,7 +33,8 @@ Esta nota solo cambia cuando cambia lo que existe en el proyecto. Lo que se muev
 - Registro, segundo factor y ranking: lo que faltó probar y lo pendiente está en T-20j a T-30j. José los probó en vivo sobre sus ramas; nadie ha probado main b3b1275 con los tres juntos.
 - Los PR #38, #39 y #40 (2026-11-19) no tienen bitácora: no consta qué se probó.
 - Perfil (en main por el PR Arclyne/bastion#48, 955b77c): editar perfil (CU-07, D-125a; probado en el juego por Angel) y la tarjeta propia (CU-08 FA-02, D-126a; pasan las 1,745 pruebas y Angel la probó en el juego). Falta la tarjeta de otro jugador (Q-18a).
-- Historial de partidas (CU-26, D-127a) y retar a un amigo (CU-23, D-128a): PR Arclyne/bastion#49 (92c4c5b, abierto); pasan las 1,850 pruebas, falta probarlo en el juego (T-42a).
+- Historial de partidas (CU-26, D-127a) y retar a un amigo (CU-23, D-128a): en main por el PR Arclyne/bastion#49 (92c4c5b); pasan las 1,850 pruebas, falta probarlo en el juego (T-42a).
+- Iconos dibujados y foto de perfil (CU-07, D-130a): PR Arclyne/bastion#50 (2ad84a0, abierto); compila, sin pruebas corridas ni juego abierto. Antes de abrir el servidor hay que correr `database/13_add_profile_photo.sql`.
 
 ## Falta (sin código)
 CU-03. Detalle: `python3 herramientas/ver.py casos`.

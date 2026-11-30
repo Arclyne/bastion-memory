@@ -7,7 +7,7 @@ generado: sí (herramientas/mapa_codigo.py; no editar a mano; ver herramientas/L
 Formato. proyectos: `Proyecto | framework | ref:proyectos | paq:paquetes`. tipos: `Nombre TipoLíneas | miembros públicos` (C clase, R record, I interfaz, E enum, S struct; `~` interno; `+N` = N más sin listar). contratos: `Operación(parámetros) -> retorno [oneway] !fallas`. tablas: `Tabla | script | columnas`. Qué hace cada proyecto: [[sistemas]]. Valores: [[valores]]. Qué caso de uso usa cada cosa: `python3 herramientas/ver.py casos`.
 
 # huella
-repo=Bastion commit=92c4c5b rama=profile-photo generado=2026-11-30
+repo=Bastion commit=2ad84a0 rama=profile-photo generado=2026-11-30
 huella: archivos=1258 lineas=101192 codigo=4c781517 sql=8e022111
 # solucion
 Bastion.sln.DotSettings.user,Bastion.slnx

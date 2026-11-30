@@ -25,4 +25,4 @@ Prototipo: canvas de alta fidelidad, página «04 · Perfil», tarjetas p02 (com
 
 En main por el PR Arclyne/bastion#48 (955b77c). Angel probó la pantalla en el juego (2026-11-29); pasan las 1,745 pruebas.
 
-El idioma se cambia solo en Ajustes (D-129a). Los dibujos de los iconos y la foto propia (D-130a) están en la rama «profile-photo», sin commit: compila, sin pruebas corridas ni juego abierto. Por eso sigue parcial.
+El idioma se cambia solo en Ajustes (D-129a). Los dibujos de los iconos y la foto propia (D-130a) están en el PR Arclyne/bastion#50 (2ad84a0, abierto): compila; las pruebas y el juego no se han revisado. Por eso sigue parcial.
