@@ -7,10 +7,10 @@ generado: sí (herramientas/mapa_codigo.py; no editar a mano; ver herramientas/L
 Formato. proyectos: `Proyecto | framework | ref:proyectos | paq:paquetes`. tipos: `Nombre TipoLíneas | miembros públicos` (C clase, R record, I interfaz, E enum, S struct; `~` interno; `+N` = N más sin listar). contratos: `Operación(parámetros) -> retorno [oneway] !fallas`. tablas: `Tabla | script | columnas`. Qué hace cada proyecto: [[sistemas]]. Valores: [[valores]]. Qué caso de uso usa cada cosa: `python3 herramientas/ver.py casos`.
 
 # huella
-repo=Bastion commit=d5ef255 rama=main generado=2026-12-08
-huella: archivos=1365 lineas=114939 codigo=c656a01a sql=573b027e
+repo=bastion commit=5ce53f0 rama=main generado=2026-12-08
+huella: archivos=1365 lineas=114988 codigo=c8e987d9 sql=573b027e
 # solucion
-Bastion.sln.DotSettings.user,Bastion.slnx
+Bastion.slnx
 # proyectos
 Bastion.Client.Networking | heredado | ref:Bastion.Contracts | paq:System.ServiceModel.NetTcp,System.ServiceModel.Primitives,log4net
 Bastion.Client | heredado | ref:Bastion.Client.Networking,Bastion.Domain | paq:Gum.MonoGame,Gum.Shapes.MonoGame,KernSmith.MonoGameGum,MonoGame.Content.Builder.Task,MonoGame.Framework.DesktopGL,QRCoder,log4net
@@ -956,7 +956,7 @@ BannedWordRepository C36 | ListChatTerms,ListNicknameTerms
 FriendRequestRepository C127 | Add,FindBetween,ListInvolving,ListReceived,ListSent,Remove
 FriendshipRepository C75 | Add,ListFriendAccountIds,ListFriends,Remove
 GameModeRepository C46 | ListActiveGameModeIds,ListActiveGameModes,ListGameModes
-MatchRepository C438 | FindAccountIdsWithUnfinishedParticipation,FindActiveGameMode,FindEloRating,FindEloRatingsByAccountId,FindGameMode,FindMatch,FindMatchIdsWithAbsentPlayer,FindMatchIdsWithRunOutClock,FindMatchesInProgress,FindModeStatistics,FindNicknames,FindUnfinishedMatchId,HasUnfinishedParticipation,SaveClosureWithoutMove,+8
+MatchRepository C439 | FindAccountIdsWithUnfinishedParticipation,FindActiveGameMode,FindEloRating,FindEloRatingsByAccountId,FindGameMode,FindMatch,FindMatchIdsWithAbsentPlayer,FindMatchIdsWithRunOutClock,FindMatchesInProgress,FindModeStatistics,FindNicknames,FindUnfinishedMatchId,HasUnfinishedParticipation,SaveClosureWithoutMove,+8
 MessageRepository C93 | Add,CountUnreadByAuthor,ListConversation,ListLatestPerPartner,MarkRead
 ModeStatisticRepository C103 | Add,CountQualified,CountQualifiedAhead,ListByAccount,ListQualifiedPage
 ModerationLogRepository C24 | Add
@@ -1070,50 +1070,56 @@ PlayerSearchResult R19
 ## Bastion.Server.Application.GameModes
 IGameModeRepository I13 | ListActiveGameModeIds,ListActiveGameModes,ListGameModes
 ## Bastion.Server.Application.Matches
-ChosenPawnMove R21
-ChosenWall R14
-DrawNotPendingException C23
-DrawOfferRejectedException C20
-DrawResponse R3
-IMatchAbandonmentService I60 | AbandonForSanction,AbandonMatch,PreviewAbandonment
+IMatchGate I12 | HasPendingClosure,Run
+IMatchRepository I57 | FindAccountIdsWithUnfinishedParticipation,FindActiveGameMode,FindEloRating,FindEloRatingsByAccountId,FindGameMode,FindMatch,FindMatchIdsWithAbsentPlayer,FindMatchIdsWithRunOutClock,FindMatchesInProgress,FindModeStatistics,FindNicknames,FindUnfinishedMatchId,HasUnfinishedParticipation,SaveClosureWithoutMove,+8
+MatchGate C69 | HasPendingClosure,Run
+MatchNotJoinedException C23
+MatchRepositoryException C29
+## Bastion.Server.Application.Matches.Abandonment
+IMatchAbandonmentService I61 | AbandonForSanction,AbandonMatch,PreviewAbandonment
+MatchAbandonmentService C135 | AbandonForSanction,AbandonMatch,PreviewAbandonment
+## Bastion.Server.Application.Matches.Clock
 IMatchClockService I27 | ExpireRunOutClocks,TakeOutAbsentPlayers
+MatchClockService C109 | ExpireRunOutClocks,TakeOutAbsentPlayers
+## Bastion.Server.Application.Matches.Closure
 IMatchCloser I25 | AnnounceDeparture,AnnounceEnd,CloseAfterMove,CloseWithoutMove,CompleteClosure,DescribeDeparture,DescribeEnd,ExpireClock,TakeOutAbsentPlayer
 IMatchClosureRetryService I17 | RetryDueClosures
 IMatchClosureStore I16 | Find,Keep,ListDue,Remove
-IMatchConnectionNotifier I13 | NotifyOpponentDisconnected,NotifyOpponentReconnected
-IMatchConnectionService I57 | FindOngoingMatch,MarkDisconnected,RecoverMatchesAfterRestart,RejoinMatch
-IMatchDrawNotifier I12 | NotifyDrawExpired,NotifyDrawOffered,NotifyDrawRejected
-IMatchDrawService I48 | OfferDraw,RespondToDraw
 IMatchEndNotifier I13 | NotifyMatchEnded,NotifyParticipationEnded
-IMatchGate I12 | HasPendingClosure,Run
-IMatchMoveNotifier I10 | NotifyPawnMoved,NotifyWallPlaced
-IMatchMoveService I63 | MovePawn,PlaceWall
-IMatchRepository I56 | FindAccountIdsWithUnfinishedParticipation,FindActiveGameMode,FindEloRating,FindEloRatingsByAccountId,FindGameMode,FindMatch,FindMatchIdsWithAbsentPlayer,FindMatchIdsWithRunOutClock,FindMatchesInProgress,FindModeStatistics,FindNicknames,FindUnfinishedMatchId,HasUnfinishedParticipation,SaveClosureWithoutMove,+8
-IllegalMoveException C23
-IllegalWallException C18
-MatchAbandonmentService C134 | AbandonForSanction,AbandonMatch,PreviewAbandonment
-MatchClockService C108 | ExpireRunOutClocks,TakeOutAbsentPlayers
 MatchCloser C341 | AnnounceDeparture,AnnounceEnd,CloseAfterMove,CloseWithoutMove,CompleteClosure,DescribeDeparture,DescribeEnd,ExpireClock,TakeOutAbsentPlayer
 MatchClosure R29
 MatchClosureKind E7 | AfterMove,WithoutMove
 MatchClosurePendingException C25
 MatchClosureRetryService C74 | RetryDueClosures
 MatchClosureStore C51 | Find,Keep,ListDue,Remove
-MatchConnectionService C237 | FindOngoingMatch,MarkDisconnected,RecoverMatchesAfterRestart,RejoinMatch
-MatchDrawService C134 | OfferDraw,RespondToDraw
 MatchEndNotice R19
 MatchEnding R12
-MatchGate C68 | HasPendingClosure,Run
-MatchMoveService C296 | MovePawn,PlaceWall
-MatchNotJoinedException C23
-MatchRepositoryException C29
-MatchSnapshot R22
-NotYourTurnException C19
-OpponentDisconnection R5
 ParticipationEndNotice R25
-PawnMoveNotice R16
 PendingMatchClosure R14
 PlayerStanding R20
+## Bastion.Server.Application.Matches.Connection
+IMatchConnectionNotifier I13 | NotifyOpponentDisconnected,NotifyOpponentReconnected
+IMatchConnectionService I58 | FindOngoingMatch,MarkDisconnected,RecoverMatchesAfterRestart,RejoinMatch
+MatchConnectionService C238 | FindOngoingMatch,MarkDisconnected,RecoverMatchesAfterRestart,RejoinMatch
+MatchSnapshot R23
+OpponentDisconnection R5
+## Bastion.Server.Application.Matches.Draws
+DrawNotPendingException C23
+DrawOfferRejectedException C20
+DrawResponse R3
+IMatchDrawNotifier I12 | NotifyDrawExpired,NotifyDrawOffered,NotifyDrawRejected
+IMatchDrawService I49 | OfferDraw,RespondToDraw
+MatchDrawService C135 | OfferDraw,RespondToDraw
+## Bastion.Server.Application.Matches.Moves
+ChosenPawnMove R21
+ChosenWall R14
+IMatchMoveNotifier I10 | NotifyPawnMoved,NotifyWallPlaced
+IMatchMoveService I64 | MovePawn,PlaceWall
+IllegalMoveException C23
+IllegalWallException C18
+MatchMoveService C298 | MovePawn,PlaceWall
+NotYourTurnException C19
+PawnMoveNotice R16
 WallPlacementNotice R20
 ## Bastion.Server.Application.Matchmaking
 CreatedMatch R24
@@ -1271,7 +1277,7 @@ SessionVerifier C92 | Verify,VerifyIdentity,VerifyRegistered,VerifyRegisteredIde
 ## Bastion.Server.Host
 Program C186 | Main
 ServerCertificate C54 | ApplyTo,Dispose,Load
-ServiceRegistration C158 | AddBastionApplication,AddBastionHost,AddBastionServices
+ServiceRegistration C164 | AddBastionApplication,AddBastionHost,AddBastionServices
 ## Bastion.Server.Host.Accounts
 AccountService C208 | AbandonLogIn,CompleteLogIn,EnterAsGuest,LogIn
 AccountSettingsService C119 | ChangePassword,LogOut
@@ -1298,12 +1304,12 @@ LeaderboardTranslator C159 | ToFault,ToLeaderboardEntries,ToLeaderboardGameMode,
 MatchHistoryService C86 | ListMatchHistory
 MatchHistoryTranslator C140 | RequireSelection,ToFault,ToMatchHistoryPage
 ## Bastion.Server.Host.Matches
-MatchClockBackgroundService C60
+MatchClockBackgroundService C61
 MatchClosureRetryBackgroundService C45
-MatchConnectionWatcher C84 | StartAsync,StopAsync
-MatchService C257 | AbandonMatch,FindOngoingMatch,MovePawn,OfferDraw,PlaceWall,PreviewAbandonment,RejoinMatch,RespondToDraw
+MatchConnectionWatcher C85 | StartAsync,StopAsync
+MatchService C262 | AbandonMatch,FindOngoingMatch,MovePawn,OfferDraw,PlaceWall,PreviewAbandonment,RejoinMatch,RespondToDraw
 MatchSnapshotTranslator C181 | ToContractSnapshot,ToOngoingMatch
-MatchTranslator C304 | CreateUnreadableWallFault,ToChosenPawnMove,ToChosenWall,ToContractEndReason,ToContractOrientation,ToContractPreview,ToContractResult,ToFault,ToMatchEndedNotification,ToParticipationEndedNotification,ToPawnMovedNotification,ToWallPlacedNotification
+MatchTranslator C307 | CreateUnreadableWallFault,ToChosenPawnMove,ToChosenWall,ToContractEndReason,ToContractOrientation,ToContractPreview,ToContractResult,ToFault,ToMatchEndedNotification,ToParticipationEndedNotification,ToPawnMovedNotification,ToWallPlacedNotification
 ## Bastion.Server.Host.Matchmaking
 MatchmakingBackgroundService C36
 MatchmakingService C151 | CancelSearch,ConfirmPresence,StartSearch
@@ -1318,7 +1324,7 @@ ProfileTranslator C186 | RequireNickname,RequirePhoto,RequireProfile,ToFault,ToP
 RegistrationService C197 | Register,ResendVerificationCode,VerifyEmail
 RegistrationTranslator C204 | ToAttempt,ToContractDelivery,ToFault,ToForm
 ## Bastion.Server.Host.Reports
-ReportService C192 | ReportPlayer
+ReportService C194 | ReportPlayer
 ReportTranslator C100 | RequireReport,ToFault,ToSanctionAppliedNotification
 ## Bastion.Server.Host.Rooms
 RoomCleanupService C79 | StartAsync,StopAsync
@@ -1328,7 +1334,7 @@ RoomService C261 | ChangeOptions,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,Leav
 RoomTranslator C312 | ToClosedNotification,ToFault,ToInvitationRejectedFault,ToOwnRoomResult,ToRequestedSettings,ToRoomInvitationEndedNotification,ToRoomInvitationNotification,ToRoomRejectedFault,ToState,ToUpdatedNotification
 ## Bastion.Server.Host.Sessions
 INotificationChannelRegistry I12 | RegisterChannel
-NotificationChannelRegistry C458 | Broadcast,CountListeners,HasNotificationChannel,IsPlayerConnected,NotifyDrawExpired,NotifyDrawOffered,NotifyDrawRejected,NotifyFriendRequestReceived,NotifyFriendshipStarted,NotifyInvitationEnded,NotifyInvited,NotifyKicked,NotifyMatchChatMessage,NotifyMatchEnded,+14
+NotificationChannelRegistry C461 | Broadcast,CountListeners,HasNotificationChannel,IsPlayerConnected,NotifyDrawExpired,NotifyDrawOffered,NotifyDrawRejected,NotifyFriendRequestReceived,NotifyFriendshipStarted,NotifyInvitationEnded,NotifyInvited,NotifyKicked,NotifyMatchChatMessage,NotifyMatchEnded,+14
 PlayerDisconnectedEventArgs C13
 SessionService C77 | KeepAlive,Subscribe
 SessionTranslator C40 | RequireSessionToken,ToFault,ToSessionAttempt
