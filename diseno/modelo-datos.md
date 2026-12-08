@@ -17,5 +17,7 @@ REQ D-02 (el invitado es un Usuario), REQ D-03 (seis ranuras de cosméticos; fue
 
 ## Diferencias conocidas
 - `database/16_remove_out_of_scope.sql` (main a29e21b) quita Mute, Block, Appeal, sus procedimientos, `usp_Room_Close` y las columnas sin uso (D-139a, D-140a). `02` y `03` no se editan, así que sus comentarios `@entity` aún describen lo quitado. `ModerationLog` se queda para CU-27. Sin probar contra una base (T-55a).
+- `database/17_track_ended_sanctions.sql` (main a295e34, PR Arclyne/bastion#59) redefine la columna calculada `Sanction.IsActive` con `RevokedAt` y `EndedAt` y agrega `SUSPENSION_LIFTED` a `CK_ModerationLog_Action` (D-154a). Sin correr contra una base (T-67a).
+- `database/18_remove_unused_close_reasons.sql` (rama `qodana-full-moderate`) borra las filas de prueba con `REMOTE_LOGOUT`, `ACCOUNT_DELETED` y `PASSWORD_RESET` y rehace `CK_Session_CloseReason` y `CK_VerificationCode_Purpose` sin ellos (D-207a). Sin correr contra una base (T-83a).
 - Comentarios de los scripts contra E-67 (Q-03a).
 - Sin comprobar: que cada tabla del núcleo de `bd/crear_tablas.sql` de los requisitos tenga su equivalente en `database/`.

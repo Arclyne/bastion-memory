@@ -1,7 +1,7 @@
 ---
 tipo: estandar-texto
 seccion: 0
-verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]]); 3.4.2 agregada al índice el 2026-11-18 (D-084a)
+verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]]); 3.4.2 agregada al índice el 2026-11-18 (D-084a); 2.4.3 agregada el 2026-12-04 (D-246a)
 ---
 # Portada e índice
 
@@ -37,6 +37,7 @@ verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-
     2.4      Clases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     10
          2.4.1       Regla: PascalCase y sustantivo singular . . . . . . . . . . . . . . . . .          10
          2.4.2       Regla: sin prefijos ni abreviaturas poco claras . . . . . . . . . . . . . .        11
+         2.4.3       Regla: una clase tiene un tema, no un solo paso . . . . . . . . . . . . .       11
     2.5      Interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     11
          2.5.1       Regla: prefijo I . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     11
          2.5.2       Regla: correspondencia entre interfaz e implementación estándar . . .              12

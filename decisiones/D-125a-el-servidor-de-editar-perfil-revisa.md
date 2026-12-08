@@ -13,7 +13,7 @@ tema: reglas
   - endpoint nuevo `profiles` con `IProfileService`: `GetEditableProfile` (icono y enlaces propios, para llenar la pantalla) y `SaveProfile` (devuelve el perfil guardado, paso 13); CU-08 se agregará al mismo contrato;
   - un invitado no edita su perfil: se rechaza con `GuestAccount` (el actor de CU-07 es el Jugador registrado);
   - la lista de acortadores vive en `ProfilePolicy` y la usan cliente y servidor: bit.ly, buff.ly, cutt.ly, goo.gl, is.gd, ow.ly, rb.gy, rebrand.ly, shorturl.at, t.co, tiny.cc y tinyurl.com, también sus subdominios; los requisitos no nombran ninguno (RN-03);
-  - una dirección válida es http o https con un dominio que tenga punto, de máximo 500 caracteres;
+  - una dirección válida es http o https con un dominio que tenga punto, de máximo 500 caracteres; reemplazado en parte por D-230a (2026-12-04): solo `https`, y la lista de acortadores se borró;
   - el rechazo dice qué enlaces fallaron por su posición (FA-04), y el servidor registra en Warn la versión del cliente y la dirección de red;
   - un formulario que llega sin datos se rechaza como `InvalidLinks`;
   - el idioma no se guarda aquí (D-123a), así que FA-05 no aplica en este contrato;

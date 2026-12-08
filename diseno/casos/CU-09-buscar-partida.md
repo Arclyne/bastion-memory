@@ -5,8 +5,8 @@ nombre: Elegir modo y buscar partida clasificatoria
 prioridad: Must
 categoria: Jugabilidad
 estado: con código
-decisiones: REQ D-01, REQ D-24, REQ D-29
-verificado: 2026-11-30 (CU-09-buscar-partida.tex leído completo y código del PR Arclyne/bastion#54, fusionado en main f7aa741; sin probar en el juego, T-60a)
+decisiones: REQ D-01, REQ D-24, REQ D-29, D-147a, D-148a, D-156a, D-157a, D-158a
+verificado: 2026-11-30 (CU-09-buscar-partida.tex leído completo y código del PR Arclyne/bastion#54, fusionado en main f7aa741); 2026-11-30 noche (main b424d0b con los PR #58 y #61; mapa regenerado; probado en el juego en parte, T-69a y T-70a)
 ---
 # CU-09 · Elegir modo y buscar partida clasificatoria
 Fuente: `requisitos-bastion/casos/CU-09-buscar-partida.tex` (no se copia).
@@ -31,6 +31,8 @@ Fuente: `requisitos-bastion/casos/CU-09-buscar-partida.tex` (no se copia).
 - `SearchChoiceStore`
 - `RankedModes`
 - `EloDuel`
+- `MatchmakingPolicy`
+- `MatchSearch`
 
 ## Nota
-Desde main f7aa741 (PR Arclyne/bastion#54) se puede elegir modo y reloj con la última elección recordada, la cola por modo y reloj con cuatro en el modo de cuatro, y el elo en los tres modos (D-147a, D-148a). Pasan las pruebas; falta probarlo en el juego (T-60a). Sin construir: ventana de elo (RN-03), aviso de búsqueda lenta (FA-06) y hoja rápida (FA-02).
+Desde main f7aa741 (PR Arclyne/bastion#54) se puede elegir modo y reloj con la última elección recordada, la cola por modo y reloj con cuatro en el modo de cuatro, y el elo en los tres modos (D-147a, D-148a). Probado en el juego el 2026-11-30 (T-60a); los detalles que salieron se corrigieron en el PR Arclyne/bastion#58 (D-156a, prueba en T-69a). La hoja rápida (FA-02) queda cubierta por esa hoja, sin pantalla completa de modos (D-157a). La ventana de elo (RN-03, D-158a) está en main por el PR Arclyne/bastion#61; dos cuentas cercanas se emparejaron al momento y falta ver que crece (T-70a). Sin construir: aviso de búsqueda lenta (FA-06) y volver a la cola con el tiempo acumulado (FA-07).

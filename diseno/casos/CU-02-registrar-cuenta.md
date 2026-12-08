@@ -5,8 +5,8 @@ nombre: Registrar cuenta
 prioridad: Must
 categoria: Obligatorio
 estado: con código
-decisiones: REQ D-02, REQ D-06, REQ D-25, D-109j, D-110j, D-111j, D-112j, D-113j, D-114j
-verificado: 2026-11-28 (José: PR Arclyne/bastion#44 compilado, con sus pruebas y una prueba en vivo con dos clientes; main 034adc9 sigue sin este código); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego)
+decisiones: REQ D-02, REQ D-06, REQ D-25, D-109j, D-110j, D-111j, D-112j, D-113j, D-114j, D-252a
+verificado: 2026-11-28 (José: PR Arclyne/bastion#44 compilado, con sus pruebas y una prueba en vivo con dos clientes; main 034adc9 sigue sin este código); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego); 2026-12-08 (Claude de Angel: PR #83 en main d5ef255 por nombres; no se compiló ni se abrió el juego en el Mac)
 ---
 # CU-02 · Registrar cuenta
 Fuente: `requisitos-bastion/casos/CU-02-registrar-cuenta.tex` (no se copia).
@@ -26,6 +26,7 @@ Fuente: `requisitos-bastion/casos/CU-02-registrar-cuenta.tex` (no se copia).
 
 ## Nota
 PR Arclyne/bastion#44 (rama `feature/registration`), fusionado en main b3b1275 el 2026-11-28 por José:
+- desde el PR #83 (main 9ac7f47) el cuestionario tiene 5 pasos sin el de idioma: la cuenta toma el idioma de `ILanguageService.CurrentLanguage`, elegido en el inicio de sesión, y la pantalla va sin tablilla sobre el tablero (D-252a, que reemplaza el paso de idioma y la tarjeta de D-109j). Falta comprobar que el texto de CU-02 en los requisitos no exija el paso de idioma;
 - en el cliente, el cuestionario `RegistrationView` (D-109j) y la verificación `EmailVerificationView` (D-110j), que también abre el inicio de sesión con una cuenta pendiente (CU-01 FA-08);
 - en la red, `IRegistrationService` en el endpoint `registrations` (D-113j);
 - en el servidor, `AccountRegistrationService`, el correo con MailKit (D-111j) y los códigos en `VerificationCode` (D-112j);

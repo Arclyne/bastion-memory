@@ -7,7 +7,7 @@ estado: vigente
 tema: reglas
 ---
 # D-151a · El aviso de sanción saca de juego al jugador y luego le avisa
-- Angel decidió (2026-11-30): construir T-57a como lo propuso el coordinador: al aplicar un strike el servidor avisa al sancionado en el momento, le muestra el motivo, en silencio de chat bloquea el chat, en suspensión o baneo lo saca de la sala o partida y lo regresa al inicio de sesión, y en partida cuenta como abandono para los demás.
+- Angel decidió (2026-11-30): construir los avisos en vivo y la salida de partida del sancionado como lo propuso el coordinador: al aplicar un strike el servidor avisa al sancionado en el momento, le muestra el motivo, en silencio de chat bloquea el chat, en suspensión o baneo lo saca de la sala o partida y lo regresa al inicio de sesión, y en partida cuenta como abandono para los demás.
 - porqué: en la prueba en vivo con luis_quo (2026-11-30) el sancionado seguía viendo la sala y el chat como si nada hasta su siguiente acción.
 - Claude eligió (sin aprobar):
   - Un solo aviso nuevo por el canal de notificaciones: `SanctionAppliedNotification` con `SanctionAppliedScope` (`Chat` o `Account`) y `EndsAt` (vacío si es permanente). El motivo que ve el jugador es «varios jugadores te reportaron» y la fecha de fin; no se manda el número de strike.
@@ -16,4 +16,4 @@ tema: reglas
   - Una sesión cerrada no vuelve: si la reconexión en partida o la del menú recibe `InvalidSessionException`, deja de reintentar y regresa al inicio de sesión con «Tu sesión terminó. Vuelve a iniciar sesión.» (cualquier sesión vencida muestra ahora ese aviso). Al entrar, el inicio de sesión dice que la cuenta está suspendida. Sale de la prueba en vivo: el cliente de luis_quo baneado se quedó en «Reconectando...» para siempre.
   - `IPlayerReportService.ReportPlayer` devuelve `Lookup<Sanction>` y se borra `ReportOutcome`. Por E-07, `SanctionFollowUp` (sala, cola y avisador) y `MatchAbandonmentFollowUp` (cierre y compuerta), como los demás registros de seguimiento.
 - descartado: que el servidor cierre él mismo el canal del sancionado (las sesiones ya quedan cerradas y cualquier llamada falla); depender de que el cliente se desconecte para sacarlo de la cola; mandar el número de strike.
-- dónde vive: PR Arclyne/bastion#57 (rama `sanction-notices`), sin fusionar. José no lo ha visto.
+- dónde vive: PR Arclyne/bastion#57 (rama `sanction-notices`), fusionado en main 787aabb el 2026-11-30. En el juego, el strike 2 en vivo regresó al login a sofia_salto con la fecha (2026-11-30); falta el resto de T-63a. José no lo ha visto.

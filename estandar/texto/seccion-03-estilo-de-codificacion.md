@@ -51,7 +51,8 @@ public int RollDice()
           miembros
     Regla: Un espacio entre palabra reservada (if, for, while, switch) y su paréntesis, y
 alrededor de cada operador binario. Una línea en blanco entre métodos o propiedades consecutivos
-(Microsoft, 2025e).
+(Microsoft, 2025e). Un campo que ocupa más de una línea lleva una línea en blanco antes y después,
+porque se lee como un bloque; los campos de una sola línea del mismo grupo van juntos.
     Código correcto:
 
 
@@ -73,6 +74,15 @@ public sealed class ScoreBoard
         return _totalScore;
     }
 }
+
+    Código correcto (campos):
+private static readonly DateTime _now = new DateTime(2026, 11, 20, 18, 0, 0, DateTimeKind.Utc);
+
+private static readonly TimeSpan _wideningInterval = TimeSpan.FromSeconds(
+    MatchmakingPool.WideningIntervalSeconds);
+
+private static readonly TimeSpan _halfInterval = TimeSpan.FromSeconds(15);
+private static readonly TimeSpan _fullInterval = TimeSpan.FromSeconds(30);
 
     Código incorrecto:
 public sealed class ScoreBoard
@@ -98,6 +108,9 @@ public sealed class ScoreBoard
 Prohibido que else, catch o finally compartan línea con la llave anterior. La misma disposición
 aplica a los inicializadores de objetos y colecciones: new y el tipo en una línea y la llave de apertura
 en la siguiente (Microsoft, 2025e).
+En una lista de varias líneas (inicializador, expresión de colección, enum o switch como
+expresión), cada elemento termina con coma, también el último, para que agregar, quitar o
+reordenar un elemento cambie una sola línea.
     Código correcto:
 if (player.IsActive)
 {
@@ -147,18 +160,28 @@ arreglos), aunque se construyan con new, y llamadas a métodos cuyo tipo de reto
 en la expresión. Esta definición coincide con la que aplican las reglas IDE0007 e IDE0008 con
 la opción csharp_style_var_when_type_is_apparent, de modo que la compilación la verifica
 (Microsoft, 2022c).
+    Cuando el tipo ya está escrito a la izquierda en la misma instrucción (la declaración de un
+campo, una propiedad o una variable con tipo explícito, o un elemento de una colección declarada
+ahí con su tipo), la construcción usa new con tipo objetivo, new(...), para no escribir el tipo dos
+veces. La compilación lo verifica con IDE0090. Cuando la instrucción no muestra el tipo, como al
+asignar una propiedad declarada en otra parte o en un return, se escribe new Tipo(...), porque quien
+lee la línea no sabría qué se construye.
     Código correcto:
 var player = new Player("Alice");
 var board = Board.Create(BoardSize);
 var human = participant as HumanPlayer;
 int remainingTurns = CalculateRemainingTurns();
 string[] playerNames = new string[MaximumPlayers];
+private readonly Player _host = new("Alice");
+return new MatchFormat(classicMode, ClockMinutes);
 
      Código incorrecto:
 Player player = new Player("Alice");
 Board board = Board.Create(BoardSize);
 var remainingTurns = CalculateRemainingTurns();
 var playerNames = new string[MaximumPlayers];
+private readonly Player _host = new Player("Alice");
+return new(classicMode, ClockMinutes);
 
 3.4.2.    Regla: expresión de colección para crear una colección
     Regla: Una colección vacía se crea con la expresión de colección [] y una con elementos

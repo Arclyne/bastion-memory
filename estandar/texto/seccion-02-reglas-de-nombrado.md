@@ -146,14 +146,24 @@ public static MoveSummary SummaryOf(MoveResult moveResult)
     return new MoveSummary(moveResult.Player.Name, moveResult.Destination.Row);
 }
 
+    Nombre del dominio, no de la dirección: El nombre de un método, una clase o una variable dice
+qué significa en el juego, no hacia dónde viaja el dato ni de qué lado de la red está. Se prohíben
+nombres como SendToServer, ToClient o FromServer: quien lee el código sabe qué pasa en la partida
+y el nombre sigue siendo cierto si cambia quién llama a quién. To<Tipo> y From<Tipo> solo nombran
+la conversión a otro tipo, como en el ejemplo anterior.
+    Código correcto (dominio):
+public bool TrySubmitTurn(TurnSubmission turnSubmission)
+
+    Código incorrecto (dirección):
+public bool TrySendToServer(TurnSubmission sendToServer)
+
 
 2.2.2.   Regla: máximo de parámetros
     Regla: Un método no recibe más de tres parámetros; con más datos de entrada, se encapsulan
-en un DTO. El límite aplica también a los constructores. Un parámetro params cuenta como uno
+en un DTO. El límite no aplica a los constructores. Un parámetro params cuenta como uno
 solo, sin importar cuántos argumentos reciba en la llamada.
     Descripción: McConnell señala que una lista larga de parámetros incrementa la probabilidad
-de invocar el método con el orden o el valor incorrecto (McConnell, 2004). El riesgo es el mismo
-al invocar un constructor. En cambio, los argumentos de un params son todos del mismo tipo y
+de invocar el método con el orden o el valor incorrecto (McConnell, 2004). En cambio, los argumentos de un params son todos del mismo tipo y
 cumplen el mismo papel, así que su orden no se puede confundir con el de otro parámetro.
     Código correcto: Archivo MoveRequest.cs:
 public sealed record MoveRequest(Player Player, Tile Origin, Tile Destination);
@@ -224,7 +234,8 @@ public sealed class GameBoard
 
 
 2.3.2.    Regla: const frente a static readonly
-    Regla: Un valor conocido en tiempo de compilación se declara const. Un valor privado
+    Regla: Un valor conocido en tiempo de compilación se declara const, también cuando es una
+variable local que solo combina otras constantes (const int SecondsLeft = CountdownSeconds - 1;). Un valor privado
 calculado una sola vez en tiempo de ejecución se declara como campo private static readonly.
 Un valor público que no puede ser const, como un Color o un TimeSpan, se expone como propiedad
 estática de solo lectura en PascalCase: public static T Nombre { get; } = valor;.
@@ -322,6 +333,34 @@ public sealed class TurnManager
     Código incorrecto:
 public sealed class ClsTrnMgr
 {
+}
+
+
+2.4.3.    Regla: una clase tiene un tema, no un solo paso
+   Regla: Una clase agrupa las operaciones de un mismo tema, sobre el mismo dato o la misma
+regla. No se crea una clase para un solo método que solo pasa la llamada a otra clase o solo
+envuelve un constructor; ese método va en la clase que ya maneja ese dato o esa regla. Una clase
+con un solo método se justifica cuando ese método tiene reglas propias que no le tocan a ninguna
+otra clase.
+   Descripción: Una clase nombrada por un verbo, que solo tiene comportamiento y no datos, por lo
+general no es una clase (McConnell, 2004). Partir el código en clases de un solo paso obliga a
+abrir varios archivos para seguir una operación y agrega dependencias que no deciden nada.
+   Código correcto:
+public sealed class LoginService
+{
+    public Session OpenSession(Account account, SessionToken token, LoginAttempt attempt)
+    {
+        return new Session(account, token.TokenHash, attempt.OccurredAt, attempt.Connection);
+    }
+}
+
+   Código incorrecto:
+public sealed class SessionFactory
+{
+    public Session Create(Account account, SessionToken token, LoginAttempt attempt)
+    {
+        return new Session(account, token.TokenHash, attempt.OccurredAt, attempt.Connection);
+    }
 }
 
 
@@ -428,13 +467,13 @@ marcadores relacionados con su almacenamiento.
    Código correcto:
 public sealed class GameSessionRegistry
 {
-    private static readonly List<Player> _connectedPlayers = new();
+    private static readonly List<Player> _connectedPlayers = [];
 }
 
     Código incorrecto:
 public sealed class GameSessionRegistry
 {
-    private static readonly List<Player> s_connectedPlayers = new();
+    private static readonly List<Player> s_connectedPlayers = [];
 }
 
 

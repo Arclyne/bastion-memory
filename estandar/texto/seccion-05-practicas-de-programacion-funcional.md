@@ -10,9 +10,14 @@ verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-
 5.1.     Expresiones Lambda
 5.1.1.    Regla: solo para operaciones concisas de una línea
    Regla: Las lambdas (=>) solo para operaciones que quepan en una línea. Prohibido un cuerpo
-de bloque con varias instrucciones (Martin, 2008).
+de bloque con varias instrucciones (Martin, 2008). Una lambda que se pasa como argumento a un
+método propio se guarda antes en una variable de delegado con nombre (Func o Action) y se pasa esa
+variable; no se escribe como función local, porque el método se lee de arriba hacia abajo y no
+agrega un método dentro de otro.
    Código correcto:
 _players.RemoveAll(player => !player.IsActive);
+Func<bool> isTwoFactorEnabled = () => IsTwoFactorEnabledInRequestScope(token);
+return TranslateTwoFactorFailures(nameof(IsTwoFactorEnabled), isTwoFactorEnabled);
 
      Código incorrecto:
 _players.RemoveAll(player =>
@@ -155,7 +160,9 @@ expresión de colección no admite diccionarios con elementos. Si la consulta en
 dos o más operadores, como Where, Select, OrderBy o Chunk, la colección de origen queda en la
 primera línea y cada operador va en su propia línea, con un nivel más de indentación (Sección
 3.5). Prohibido escribir en una sola línea una cadena de dos o más operadores, así como encadenar
-ToList() o ToArray() al final de la consulta (Microsoft, 2025h).
+ToList() o ToArray() al final de la consulta (Microsoft, 2025h). Las lambdas de una consulta
+no cambian estado: un recorrido en el que cada elemento cambia un objeto se escribe con foreach,
+porque la consulta se ejecuta tarde y el cambio quedaría escondido en ella.
     Descripción: Los operadores que devuelven una secuencia no se ejecutan al declarar la
 consulta, sino cuando esta se recorre (Microsoft, 2025h); materializarla aparte deja a la vista
 ese momento, y un operador por línea permite leerla como una lista de pasos. Se necesita una

@@ -80,6 +80,11 @@ anticipado sustituye al anidamiento y no es opcional. Cuando la condición forma
 decisión de negocio central del método — no de una precondición de entrada —, este estándar no
 exige fragmentarla en salidas adicionales; la elección entre un return adicional y una estructura
 if/else se decide por legibilidad caso por caso.
+    La guarda y el return que la sigue no se juntan en un solo return con el operador ?:, aunque
+ReSharper lo sugiera: la guarda queda como if con su return o su throw, y el return lleva solo una
+variable, un literal o una sola llamada (Sección 4.5.1). La sugerencia está apagada en .editorconfig
+con resharper_convert_if_statement_to_return_statement_highlighting = none. Cuando el if solo elige
+entre una expresión que puede ser nula y su alternativa, se usa ?? (Sección 9.4.2).
     Código correcto:
 public void ProcessTurn(Player player)
 {
@@ -127,6 +132,10 @@ no contemplados: lanza ArgumentOutOfRangeException cuando el valor llegó como a
 InvalidOperationException cuando proviene del estado del objeto (McConnell, 2004). Prohibido
 usar la rama default para representar uno de los valores válidos; cada valor válido tiene su propio
 case.
+Cuando cada rama solo convierte el valor en otro, el switch se escribe como expresión
+(valor switch { … }) y la rama _ hace de default; cuando alguna rama ejecuta acciones, se escribe
+como instrucción. Un valor del enum que el método nunca debe recibir se nombra en su propia rama,
+que lanza la excepción con el motivo. La compilación lo verifica con IDE0066 e IDE0072.
     Descripción: McConnell recomienda que la rama default detecte errores en lugar de esconder
 un caso legítimo (McConnell, 2004). Si la rama default devuelve uno de los resultados válidos,
 un valor agregado después al enum y olvidado en el switch recibe ese resultado en silencio, sin
@@ -138,31 +147,23 @@ resultado de ningún otro case.
     Código correcto:
 public TurnBadge SelectBadge(TurnState state)
 {
-    switch (state)
+    return state switch
     {
-        case TurnState.WaitingForRoll:
-            return TurnBadge.Dice;
-        case TurnState.Moving:
-            return TurnBadge.Arrow;
-        case TurnState.Finished:
-            return TurnBadge.Flag;
-        default:
-            throw new ArgumentOutOfRangeException(nameof(state), state, "Unsupported
-                turn state.");
-    }
+        TurnState.WaitingForRoll => TurnBadge.Dice,
+        TurnState.Moving => TurnBadge.Arrow,
+        TurnState.Finished => TurnBadge.Flag,
+        _ => throw new ArgumentOutOfRangeException(nameof(state), state, "Unsupported turn state."),
+    };
 }
 
 public Color SelectBorderColor(NoticeTone tone)
 {
-    switch (tone)
+    return tone switch
     {
-        case NoticeTone.Error:
-            return Palette.Error;
-        case NoticeTone.Success:
-            return Palette.Success;
-        default:
-            return Palette.Border;
-    }
+        NoticeTone.Error => Palette.Error,
+        NoticeTone.Success => Palette.Success,
+        _ => Palette.Border,
+    };
 }
 
 
@@ -402,6 +403,9 @@ nombre, o is not Tipo nombre cuando forma parte de una cláusula de guarda (Secc
 Prohibido usar as seguido de una comprobación de nulo o una conversión explícita después de
 is. La variable que introduce el patrón sigue las reglas de nombrado de variables (Sección 2.1)
 (Microsoft, 2026i).
+    Cuando el valor ya tiene ese tipo y solo puede ser nulo (Wall?, LinkDefect?, DateTime?),
+is Tipo nombre e is not Tipo nombre no comprueban un tipo sino un nulo; se escribe is null o
+is not null, también en una cláusula de guarda, y si es un tipo de valor se lee con .Value.
     Descripción: El patrón comprueba el tipo y declara la variable en una sola expresión, y el
 compilador solo la considera asignada en la rama donde el patrón se cumple, por lo que no puede
 usarse por error cuando la comprobación falla.
@@ -428,4 +432,20 @@ public void ApplyEffect(Tile tile)
 
      trapTile.Trigger();
 }
+
+    Código correcto (valor que solo puede ser nulo):
+if (requestedAt is null)
+{
+    return;
+}
+
+TimeSpan waited = now - requestedAt.Value;
+
+    Código incorrecto (valor que solo puede ser nulo):
+if (requestedAt is not DateTime requested)
+{
+    return;
+}
+
+TimeSpan waited = now - requested;
 ```

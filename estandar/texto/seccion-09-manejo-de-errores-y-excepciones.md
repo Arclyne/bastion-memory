@@ -304,9 +304,21 @@ cuando la única condición es que el valor sea nulo, se usa ?? en lugar de ?:.
 la red o desde un archivo se declara anulable (string?) cuando el emisor puede omitirla, porque
 el deserializador asigna null aunque el tipo diga lo contrario. Prohibido aplicar ?? sobre una
 propiedad declarada no anulable: el tipo afirmaría algo que el código no cree.
+    Sin valor alternativo: Cuando no existe un valor alternativo y el caso nulo es un error, el
+valor se obtiene con ?? throw en la misma instrucción que lo asigna o lo devuelve, y no con una
+variable anulable seguida de un if que solo lanza. A la izquierda de ?? va una variable, una
+propiedad o una sola llamada, que puede llevar su expresión lambda; una cadena de varias llamadas
+se guarda antes en su propia variable (Sección 5.3.1). Si la instrucción no cabe en una línea,
+?? throw pasa a la línea siguiente con sangría.
+    No aplica: Se conserva if (x is null) cuando el caso nulo hace algo más que lanzar: sale con
+return, salta con continue o break, crea el valor, escribe en la bitácora o prepara algo antes de
+lanzar. Tampoco se usa para validar argumentos, que siguen con ArgumentNullException.ThrowIfNull
+(Sección 9.4.1), ni cuando la comprobación no es de nulo, como un resultado opcional con IsFound,
+el bool que devuelve un método o un patrón TryGet.
     Verificación: Los analizadores IDE0029 e IDE0030 solo detectan el ternario escrito con !=
-null o == null, no con is null ni is not null, que es la forma que exige la Sección 9.4.1. Esta
-regla se comprueba en la revisión de código.
+null o == null, no con is null ni is not null, que es la forma que exige la Sección 9.4.1. Esa
+parte se comprueba en la revisión de código. IDE0270 detecta la variable anulable seguida de un
+if que solo lanza.
     Código correcto:
 public sealed class PlayerProfile
 {

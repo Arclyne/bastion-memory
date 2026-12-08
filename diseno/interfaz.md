@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-11-29 (carpetas de Bastion.Client en Arclyne/bastion@6dfb198; índice del canvas de alta fidelidad leído, páginas sin revisar una por una salvo a02 y a03; el juego no se abrió)
+verificado: 2026-11-29 (carpetas de Bastion.Client en Arclyne/bastion@6dfb198; índice del canvas de alta fidelidad leído, páginas sin revisar una por una salvo a02 y a03; el juego no se abrió); 2026-12-08 (Claude de Angel: carpetas de `Screens` en main d5ef255 tras los PR #79 a #86; no se abrió el juego)
 ---
 # Interfaz
 
@@ -11,13 +11,20 @@ verificado: 2026-11-29 (carpetas de Bastion.Client en Arclyne/bastion@6dfb198; �
 ## Qué pantallas existen en el código
 | Carpeta de `Bastion.Client/Screens` | Qué hay |
 |---|---|
-| `Login` | inicio de sesión con selector de idioma |
-| `MainMenu` | menú, búsqueda de partida clasificatoria y diálogo de presencia |
-| `MainMenu/Chat` | chat de lobby y conversaciones privadas |
+| `Login` | inicio de sesión sin tablilla sobre el tablero en vivo (`EntranceScene`), idioma como pastilla arriba a la derecha (D-252a) |
+| `Registration` | registro de 5 pasos con el mismo estilo, avance con puntos (`StepDots`) y casilla de reglas (`CheckField`); verificación de correo aún con tablilla (D-252a) |
+| `MainMenu` | menú, chip propio con icono o foto (D-245a), búsqueda clasificatoria y diálogo de presencia |
+| `MainMenu/Chat` | chat de lobby y conversaciones privadas, con reporte desde el mensaje |
 | `MainMenu/Friends` | amigos, solicitudes, código de amigo |
+| `MainMenu/Leaderboard` | ranking global y de amigos con icono o foto en cada fila (D-245a); sin «Buscar partida» (D-243a) |
+| `MainMenu/Profile` | perfil propio y tarjeta de otro jugador, enlaces que abren el navegador (D-230a) |
+| `MainMenu/History` | historial de partidas |
+| `MainMenu/Rooms` | salas privadas |
+| `MainMenu/Settings` y `MainMenu/Security` | ajustes, contraseña y segundo factor |
+| `Reports` | reportar a un jugador |
 | `Matches` y `Matches/Scene` | pantalla de enfrentamiento, partida con tablero 3D, muros, chat de partida y abandono |
 
-No hay pantalla de salas, registro, perfil, ranking, historial ni reportes → `python3 herramientas/ver.py casos`.
+Estado de cada caso → `python3 herramientas/ver.py casos`.
 
 ## Cómo está hecha
 - MonoGame DesktopGL con controles de Gum (SAD ADR-003); vistas con modelos de vista. Reglas de Gum: E-41. Propiedades de modelos de vista: E-26 y R-17.

@@ -18,3 +18,4 @@ reglas: E-05, E-75, E-76
 - descartado: `ContainsKey` + indexador (dos búsquedas); el indexador con `catch`; `Values.OfType<…>()` en `CallerAddress`; `?? throw`; `== null` o `!x` (la 9.4.1 exige `is null`).
 - dónde vive: PR #32 de `Arclyne/bastion`, rama `review-try-out-pattern` sacada de `main`: commits `238f34d` (`CallerAddress`), `02c2ff7` (tipos valor), `b961e18` (`RebuildPawns`) y `9d85da6` (tipos referencia). José no lo ha visto.
 - reemplaza a: D-020j (patrón `TryGetX(…, out T)` privado), que el PR #29 ya había quitado del código. Ningún método propio declara `out`; cuando dos métodos necesitan la misma condición sobre un valor que puede faltar, se usa `Lookup<T>` o una bandera (D-075a). Angel lo confirmó el 2026-11-18; José no lo ha visto.
+- reemplazada en parte por: D-170a (2026-12-03), que admite `?? throw` cuando el caso nulo solo lanza; el resto sigue.

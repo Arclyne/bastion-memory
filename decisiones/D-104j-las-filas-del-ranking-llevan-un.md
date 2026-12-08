@@ -3,7 +3,7 @@ tipo: decision
 id: D-104j
 fecha: 2026-11-28
 autor: jose
-estado: vigente
+estado: reemplazada por D-245a
 tema: interfaz
 ---
 # D-104j · Las filas del ranking llevan un avatar genérico
