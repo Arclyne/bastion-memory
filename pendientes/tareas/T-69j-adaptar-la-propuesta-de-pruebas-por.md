@@ -8,7 +8,7 @@ grupo: construir
 ---
 # T-69j · Adaptar la propuesta de pruebas por lotes a adaptadores de prueba
 - porqué: José pidió (2026-12-08) que las pruebas sigan el camino del hexágono con adaptadores de prueba que usen las mismas interfaces que los reales ([[D-157j-las-pruebas-entran-por-el-contrato|D-157j]]). El plan de [[D-156j-las-pruebas-de-comunicacion-se-proponen|D-156j]] se rehízo desde el lote 2.
-- estado (2026-12-08): propuesta entregada en `bastion2.0/context/revision-pruebas/propuesta-pruebas/plan-adaptadores-de-prueba.md`, con dos pruebas modelo probadas en una copia:
+- estado (2026-12-08): propuesta entregada, completa en [[propuesta-pruebas-adaptadores]]; la anterior en [[propuesta-pruebas-doble-generico]]. Dos pruebas modelo probadas en una copia:
   - lote 3, servidor: `MockDatabase`, repositorios en memoria y `TestMatchHistoryService` (4 pruebas);
   - lote 2, cliente: `TestMatchHistoryClient` con una fila por cada valor del motivo de rechazo.
 - plan, sin aprobar (Claude eligió):
