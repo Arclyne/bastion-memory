@@ -7,7 +7,7 @@ estado: pendiente
 grupo: ahora
 ---
 # T-88a · Quitar IServiceScopeFactory de los services del Host
-- para: José (prioridad alta; las pruebas del Host dependen de esto). Decisión: D-253a.
+- para: José. Orden: después de T-89a y antes de T-90a (las pruebas del Host dependen de esto). Decisión: D-253a.
 - qué: los 16 services `PerCall` de `src/Bastion.Server.Host` reciben su puerto de Application por constructor, sin `IServiceScopeFactory`, `CreateScope` ni `GetRequiredService`. Ejemplo: `MatchHistoryService` recibe `IPlayedMatchService` y `ListMatchHistoryInRequestScope` desaparece. Revisar aparte los singletons y `BackgroundService` de D-060j y decir si se quedan como están.
 - restricciones (pedido de Angel):
   - Cada cambio se basa en documentación oficial: CoreWCF (repositorio CoreWCF/CoreWCF, tag `v1.9.1`, y su documentación), Microsoft Learn de inyección de dependencias en .NET y de la vida del `DbContext` en EF Core. Nada de blogs ni de memoria.
