@@ -3,7 +3,7 @@ tipo: decision
 id: D-156j
 fecha: 2026-12-08
 autor: jose
-estado: vigente
+estado: reemplazada en parte por D-254a
 tema: estandar
 ---
 # D-156j · Las pruebas de comunicación se proponen por lotes

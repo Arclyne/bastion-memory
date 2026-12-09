@@ -3,7 +3,7 @@ tipo: decision
 id: D-060j
 fecha: 2026-11-11
 autor: jose
-estado: vigente
+estado: reemplazada por D-267j
 tema: estandar
 origen: journal R-46
 reglas: E-83

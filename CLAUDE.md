@@ -28,6 +28,7 @@ Este vault es la fuente de verdad de lo que el equipo sabe y decidió sobre **Ba
 | tablas y de dónde sale el modelo | `diseno/modelo-datos.md` |
 | operaciones de servicio y reglas de red | `diseno/protocolo.md` |
 | pantallas, estilo, Gum | `diseno/interfaz.md` |
+| pruebas: diagnóstico, plan, propuestas y revisiones | `diseno/pruebas/` |
 | una clase, método, operación, tabla o paquete | `grep` en `codigo/mapa-codigo.md` (generado) |
 | un número (límite, tiempo, puerto) | `grep` en `codigo/valores.md` (generado); en las notas se cita la clave, no el número |
 | qué hizo cada quien y cuándo | `bitacora/AAAA-MM-DD-autor.md` |

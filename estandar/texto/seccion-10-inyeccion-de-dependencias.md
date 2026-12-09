@@ -26,7 +26,7 @@ tiempo o el azar.
     Descripción: Principio de inversión de dependencias de Martin: los módulos de alto nivel
 dependen de abstracciones, no de módulos de bajo nivel (Martin, 2008). Las guías de .NET piden
 además evitar instanciar directamente las clases de las que depende un servicio, porque eso acopla
-el código a una implementación concreta (Microsoft, 2026i).
+el código a una implementación concreta (Microsoft, 2026l).
     Excepciones:
 
       Una clase de la capa de adaptadores puede recibir un tipo concreto del framework que ella
@@ -109,11 +109,15 @@ dentro de una clase; la dependencia se declara en el constructor.
     Descripción: El localizador de servicios oculta las dependencias de una clase: su constructor
 ya no dice qué necesita y una dependencia faltante solo falla al ejecutar el método (van Deursen
 & Seemann, 2019). Las guías de .NET recomiendan evitar este patrón cuando se puede usar
-inyección (Microsoft, 2026i).
-    Excepción: En la frontera de red, donde el framework crea el servicio y no permite inyectar
-dependencias con un ámbito por llamada, se recibe IServiceScopeFactory por constructor, se
-crea un ámbito por llamada y se resuelve de él el servicio de aplicación que atiende la petición
-(Microsoft, 2026i).
+inyección, y cuentan como una variante del mismo recibir una fábrica que resuelve dependencias
+al ejecutar (Microsoft, 2026l).
+    Excepción: Un singleton o un servicio en segundo plano que necesita un servicio con ámbito en
+cada operación recibe IServiceScopeFactory por constructor, crea un ámbito por operación y
+resuelve de él ese servicio. Ningún framework abre un ámbito para ellos, y si recibieran el
+servicio con ámbito por constructor lo retendrían mientras viva la aplicación (Microsoft, 2026l,
+2026m). Los servicios WCF PerCall no entran en la excepción: CoreWCF crea un ámbito por cada
+llamada y resuelve de él el servicio con sus dependencias, así que reciben por constructor el
+servicio de aplicación que atiende la petición (CoreWCF, 2026).
     Código correcto:
 public sealed class MatchService
 {

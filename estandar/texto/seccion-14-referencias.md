@@ -14,6 +14,8 @@ Apache Software Foundation. (s. f.-b). Layouts — Apache log4net. https://loggi
 Cleary, S. (2013, marzo). Async/Await: Best practices in asynchronous programming. MSDN Magazine,
   28 (3). https://learn.microsoft.com/en-us/archive/msdn-magazine/2013/march/async-await
   -best-practices-in-asynchronous-programming
+CoreWCF. (2026). CoreWCF (versión 1.9.1) [Software]. GitHub. https://github.com/CoreWCF/CoreWCF/
+  tree/v1.9.1
 Cwalina, K., & Abrams, B. (2008). Framework design guidelines: Conventions, idioms, and patterns for
   reusable .NET libraries (2.a ed.). Addison-Wesley Professional.
 Fowler, M. (2018). Refactoring: Improving the design of existing code (2.a ed.). Addison-Wesley.
@@ -111,14 +113,16 @@ Microsoft. (2026h, 20 de enero). ?? and ??= operators: Null-coalescing operators
   https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-c
   oalescing-operator
 Microsoft. (2026i, 14 de septiembre). Pattern matching overview. Microsoft Learn. https://learn.micr
-  osoft.com/en-us/dotnet/csharp/fundamentals/patterns/pattern-matching Microsoft. (2026i,
-  14 de enero). Dependency injection guidelines. Microsoft Learn. https://learn.microsoft.com/en-u
-  s/dotnet/core/extensions/dependency-injection/guidelines
+  osoft.com/en-us/dotnet/csharp/fundamentals/patterns/pattern-matching
 Microsoft. (2026j, 16 de enero). What is the TimeProvider class. Microsoft Learn. https://learn.micr
   osoft.com/en-us/dotnet/standard/datetime/timeprovider-overview
 Microsoft. (2026k, 4 de febrero). Object and collection initializers. Microsoft Learn. https://learn.micr
   osoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/object-and-col
   lection-initializers
+Microsoft. (2026l, 14 de enero). Dependency injection guidelines. Microsoft Learn. https://learn.mic
+  rosoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines
+Microsoft. (2026m, 28 de mayo). Use scoped services within a BackgroundService. Microsoft Learn.
+  https://learn.microsoft.com/en-us/dotnet/core/extensions/scoped-service
 MITRE. (2026). CWE-209: Generation of error message containing sensitive information (versión 4.20).
   https://cwe.mitre.org/data/definitions/209.html
 Osherove, R. (2013). The art of unit testing: With examples in C# (2.a ed.). Manning Publications.

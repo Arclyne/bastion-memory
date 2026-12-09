@@ -3,7 +3,7 @@ tipo: decision
 id: D-157j
 fecha: 2026-12-08
 autor: jose
-estado: vigente
+estado: reemplazada en parte por D-254a
 tema: estandar
 ---
 # D-157j · Las pruebas entran por el contrato y salen a un MockDatabase

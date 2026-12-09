@@ -1,0 +1,31 @@
+---
+tipo: decision
+id: D-272j
+fecha: 2026-12-09
+autor: jose
+estado: vigente
+tema: estandar
+reglas: E-45, E-46, E-74, E-89, E-90, E-91
+---
+# D-272j · Los services de salas y partidas del Host se prueban con el criterio de D-269j
+- sobre: 12, [[D-269j-cada-service-del-host-se-prueba|D-269j]], [[D-271j-los-services-sociales-del-host-se|D-271j]], [[D-254a-cada-capa-se-prueba-aislada-con|D-254a]], [[D-255j-los-fakes-de-application-no-copian|D-255j]], T-90a, T-69j
+- Jose decidió (2026-12-09): seguir con el lote 6 («Sí, sigue con el lote 6»).
+- Claude eligió (sin aprobar):
+  - 260 casos en `tests/Bastion.Server.Host.Tests`: `Rooms/TestRoomService` (83), `Rooms/TestRoomInvitationService` (42), `Matchmaking/TestMatchmakingService` (25) y `Matches/TestMatchService` (110).
+  - Corrige lo que anunciaba D-271j: estos services no usan `IRoomKeeper` ni `IMatchmakingPool`, sino `IPrivateRoomService`, `IFriendInvitationService` e `IMatchSearchService`. Esos dos fakes se quedan como están; el único fake anterior que se completó es `FakeMatchAbandonmentService` (abandonar y ver qué pasaría al abandonar).
+  - Siete fakes nuevos en `Fakes/` con la forma de D-255j, uno por puerto (`FakePrivateRoomService`, `FakeFriendInvitationService`, `FakeMatchSearchService`, `FakeMatchMoveService`, `FakeMatchConnectionService`, `FakeMatchDrawService` y `FakeMatchGate`), y tres ayudas: `FakeGameModes` (los tres modos con los valores de la base), `FakeRooms` y `FakeMatches`.
+  - `FakeMatchGate` corre la operación en el momento y guarda el id de la partida y cuántas veces se usó. Las pruebas revisan que cada operación de una partida pase por la puerta de esa partida (en el peón y el muro, el id que trae la jugada) y que `FindOngoingMatch` no pase por ninguna, porque todavía no sabe de qué partida se trata.
+  - Las salas y las partidas que responden los fakes son objetos reales del dominio: `RoomSnapshot` solo se crea con `RoomSnapshot.Capture` desde una `WaitingRoom`, y la vista de una partida necesita un `Match` jugado con sus propias reglas (peón, muros, oferta de tablas, desconexión). El id de la partida lo pone la base; `FakeMatches` lo asigna por reflexión, como `FakeMessages` en D-271j.
+  - Los segundos que le quedan a una invitación y la espera de un rechazo se redondean hacia arriba y nunca bajan de cero; el tiempo del turno y el tiempo fuera tampoco son negativos. Un jugador que volvió no muestra tiempo fuera, aunque el dominio conserve la hora en que se desconectó.
+  - Al preparar los cambios a propósito se vieron huecos: se agregaron cuatro pruebas y se ajustaron seis. Ahora se revisa que la sala que devuelve cada operación use la hora del reloj (con los segundos del invitado), que los muros por jugador cuenten solo los muros propios, que quien ya salió de la partida no tenga jugadas para tablas y que el tiempo del turno antes de que empiece sea cero.
+- porqué:
+  - [Specifying and Handling Faults in Contracts and Services](https://learn.microsoft.com/en-us/dotnet/framework/wcf/specifying-and-handling-faults-in-contracts-and-services), «Error Handling Overview», igual que en D-270j: cada `catch` tiene prueba y las fallas de la base revisan que no salga su mensaje.
+  - [Best practices for writing unit tests](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices), «Use helper methods instead of Setup and Teardown»: «create the objects you need in each test method», o llamar a un método de ayuda. Así se arman las salas y las partidas (`CreateRoomWithInvitees`, `PlayOpening`). «Unit testing terminology», igual que en D-271j: la puerta falsa y los contadores son mocks, porque la prueba hace su `Assert` contra ellos.
+  - [Math.Ceiling](https://learn.microsoft.com/en-us/dotnet/api/system.math.ceiling): devuelve «the smallest integral value that is greater than or equal to» el número. Por eso una espera de 29.3 s se muestra como 30, y la prueba lo revisa.
+  - [The with expression](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/with-expression): «creates a copy of its operand with the specified properties and fields modified». Cada prueba saca su variante de la vista de la partida (otra hora, otro final) sin tocar la que comparten.
+  - `PropertyInfo.SetValue`, «Generated Values» y `Enum.IsDefined`, igual que en D-271j: el id de `Match` lo genera la base, y el Host rechaza un modo de juego o una orientación que no existen antes de traducirlos.
+- se deja igual: el criterio y las convenciones de D-269j a D-271j (fake a mano, reloj fijo, una aserción, los datos de un mismo efecto en una tupla, los arreglos fuera de la tupla, una fila por valor de cada tabla de traducción, «no lanza nada» en las operaciones de un solo sentido, un contador por operación).
+- fuera de este lote: los traductores de avisos (sala actualizada o cerrada, avisos de invitación, partida encontrada, pedir presencia, fin de búsqueda, peón movido, muro colocado) y los services de fondo (`RoomCleanupService`, `RoomInvitationExpiryService`, `MatchmakingBackgroundService`, `MatchClock`, `MatchClosureRetry`, `MatchConnectionWatcher`). El aviso de fin de partida y el de salida sí entran, porque `RejoinMatch` los devuelve dentro de la vista de la partida.
+- descartado: completar `FakeRoomKeeper` y `FakeMatchmakingPool`, como decía D-271j; ningún service de este lote los usa.
+- comprobado (2026-12-09): la solución compila sin avisos y pasan 3,115 pruebas (Host 743). En una copia del código se hicieron 271 cambios a propósito en los cuatro services y sus traductores, y las pruebas detectaron 266. Los cinco que pasan no cambian nada que se pueda observar: las dos ramas `default` que traducen el modo pedido en sala y búsqueda (el service ya rechazó antes un modo que no existe), quitar el orden de los jugadores o de las jugadas (el dominio ya los guarda en orden) y un jugador desconectado sin hora de desconexión (el dominio pone las dos cosas juntas). Sin fuente oficial: que esos cinco sean equivalentes; se revisó en el código del dominio.
+- dónde vive: rama local `host-isolated-tests`; José aprobó el commit (2026-12-09), subida el 2026-12-09 en la rama `host-isolated-tests`, con el [PR 88](https://github.com/Arclyne/bastion/pull/88) hacia main.
