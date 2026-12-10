@@ -4,7 +4,7 @@ verificado: 2026-12-09 (cobertura medida por proyecto y prueba por prueba en una
 ---
 # Plan de pruebas rehecho
 
-Estado: plan sin aprobar ([[T-94j-rehacer-el-plan-de-pruebas-de|T-94j]]). José aprobó su criterio ([[D-275j-cada-lote-de-pruebas-decide-que|D-275j]]) y decidió que las pantallas no llevan pruebas nuevas ([[D-276j-las-pantallas-no-llevan-pruebas-nuevas|D-276j]]; falta confirmar si eran los modelos de vista o las vistas de Gum). Lo complementa la [[propuesta-abstracciones]] ([[T-95j-juntar-el-manejo-de-fallas-repetido|T-95j]]). Esta es la copia compartida. La de trabajo está en `bastion2.0/context/revision-pruebas/plan-pruebas-rehecho.md` y se vuelve a copiar aquí cada vez que cambia.
+Estado: plan sin aprobar ([[T-94j-rehacer-el-plan-de-pruebas-de|T-94j]]). José aprobó su criterio ([[D-275j-cada-lote-de-pruebas-decide-que|D-275j]]) y decidió que las vistas de Gum no llevan pruebas unitarias ([[D-277j-las-vistas-de-gum-no-llevan|D-277j]]). Lo complementa la [[propuesta-abstracciones]] ([[T-95j-juntar-el-manejo-de-fallas-repetido|T-95j]]). Esta es la copia compartida. La de trabajo está en `bastion2.0/context/revision-pruebas/plan-pruebas-rehecho.md` y se vuelve a copiar aquí cada vez que cambia.
 
 
 Fecha: 9 de diciembre de 2026. Base: la rama `host-isolated-tests`, la que ya está en GitHub con los lotes 1 a 8.
@@ -12,8 +12,7 @@ Las mediciones se hicieron sobre esa rama, sin cambiar nada del repositorio.
 
 Este plan retoma el [[diagnostico-pruebas|diagnóstico de pruebas del 8 de diciembre]] (sus 21 cambios) y lo hace con la misma forma de
 trabajo de los lotes 1 a 8. Esos lotes cubrieron el servidor de red y los clientes de red; aquí sigue el resto:
-dominio y aplicación. Las pantallas (modelos de vista) no llevan pruebas nuevas: decidiste el 9 de diciembre que no
-hacen falta. Desde el 9 de diciembre, cada lote decide qué prueba sobra y cuál
+dominio, aplicación y modelos de vista del cliente. Desde el 9 de diciembre, cada lote decide qué prueba sobra y cuál
 falta con una combinación de técnicas medida sobre una muestra del proyecto (sección 3).
 
 ## 1. Lo que se mantiene
@@ -27,8 +26,8 @@ falta con una combinación de técnicas medida sobre una muestra del proyecto (s
   4. Cada escenario tiene una prueba por tipo de efecto: lo que devuelve, lo que guarda, lo que registra y lo que
      avisa. Los datos de un mismo efecto van en una sola aserción, con el objeto completo o con una tupla.
   5. Cada lote se comprueba rompiendo el código a propósito en una copia, antes y después del cambio.
-- **Las pruebas de pantallas que ya existen se quedan como están** (814 métodos, 864 casos). No se agregan ni se
-  rehacen, y su cobertura deja de ser una meta.
+- **Las vistas de Gum no llevan pruebas unitarias.** Necesitan la tarjeta gráfica y se prueban abriendo el juego, como
+  decidiste el 9 de diciembre. Los modelos de vista sí llevan pruebas (lotes 13 y 14).
 - **La revisión de los objetos falsos de Application** (la rama local `review-application-fakes`, con 30 pruebas
   más en Application) entra primero, porque los lotes de Application trabajan sobre esos objetos falsos.
 
@@ -38,13 +37,13 @@ falta con una combinación de técnicas medida sobre una muestra del proyecto (s
 |---|---|---|---|---|
 | Dominio | 463 | 555 | 90.8 % | 87.3 % |
 | Aplicación | 756 | 781 | 95.8 % | 92.0 % |
-| Cliente: pantallas (modelos de vista) | 814 | 864 | 74.2 % (solo modelos de vista) | — |
+| Cliente: modelos de vista | 814 | 864 | 74.2 % (solo modelos de vista) | — |
 | Cliente: red y traductores (lotes 2 y 7) | 707 | 869 | 93.3 % | 96.5 % |
 | Host (lotes 3 a 8) | 773 | 901 | 93.0 % | 88.4 % |
 | Contratos (lote 1) | 4 | 4 | — | — |
 | Base de datos (`Bastion.Server.Adapters`) | 0 | 0 | 0 % | 0 % |
 
-En total son 3,974 casos. El cliente completo, con las pantallas de Gum, sigue en 37.5 %. Las pantallas, el tema
+En total son 3,974 casos. El cliente completo, con las vistas de Gum, sigue en 37.5 %. Las vistas, el tema
 y las escenas 3D necesitan la tarjeta gráfica y se prueban abriendo el juego.
 
 ### Lo que se repite
@@ -193,14 +192,13 @@ lote 12.
 
 ### Juntar el código que se repite (propuesta aparte, necesita tu aprobación)
 
-El manejo de fallas se repite en los 16 clientes de red y en los 16 servicios del Host. Mientras esté repetido,
-cubrirlo pide una prueba por cláusula `catch` y por clase. Si cada escalera se junta en una sola pieza (el canal del
-cliente, y un manejador de errores de CoreWCF con una frontera de sesión), se prueba una vez ahí y cada clase solo
-prueba lo que decide ella. La misma repetición está en las pantallas, pero como no llevan pruebas, esa parte se
-descartó.
+El manejo de fallas se repite en tres capas: los 16 clientes de red, los 16 servicios del Host y 50 bloques de 34
+modelos de vista. Mientras esté repetido, cubrirlo pide una prueba por cláusula `catch` y por clase. Si cada escalera
+se junta en una sola pieza (el canal del cliente, un manejador de errores de CoreWCF con una frontera de sesión, y un
+ejecutor de pedidos para los modelos de vista), se prueba una vez ahí y cada clase solo prueba lo que decide ella.
 
-Eso quitaría unos 130 casos más que el plan (entre 100 y 150): de unos 3,580 a unos 3,450, y de unos 2,800 a unos
-2,680 métodos. Cambia código de producción, así que va aparte, con su prueba en el juego. El detalle, el código y
+Eso quitaría unos 230 casos más que el plan (entre 180 y 260): de unos 3,620 a unos 3,390, y de unos 2,800 a unos
+2,580 métodos. Cambia código de producción, así que va aparte, con su prueba en el juego. El detalle, el código y
 las fuentes están en [[propuesta-abstracciones]].
 
 ## 4. Lotes
@@ -210,9 +208,9 @@ las fuentes están en [[propuesta-abstracciones]].
 | 9 | Juntar la revisión de los objetos falsos de Application y decidir qué pasa con el parche de Angel | los tres | 30 más en aplicación (ya escritas) | sin cambio |
 | 10 | Dominio | `Bastion.Domain.Tests` | 555 → unos 545 (unos 70 menos y 60 nuevos); métodos 463 → unos 365 | líneas 90.8 % → unos 93 %; ramas 87.3 % → unos 96 % |
 | 11 | Aplicación | `Bastion.Server.Application.Tests` | 811 → unos 720 (unos 120 menos y 30 nuevos); métodos 786 → unos 670 | líneas unos 96 %; ramas 92.0 % → unos 97 % |
-| 12 | Cliente: traductores, pruebas idénticas y `LanguagePreferenceStore` | `Bastion.Client.Tests` | unos 62 menos y 4 nuevos | se mantiene |
-| 13 | ~~Cliente: modelos de vista sin cubrir~~ descartado: las pantallas no llevan pruebas nuevas | — | — | modelos de vista se quedan en 74.2 % |
-| 14 | ~~Cliente: modelos de vista, una prueba por efecto~~ descartado: las pruebas de pantallas se quedan como están | — | — | — |
+| 12 | Cliente: traductores, chat y pruebas idénticas | `Bastion.Client.Tests` | unos 70 menos | se mantiene |
+| 13 | Cliente: modelos de vista sin cubrir | `Bastion.Client.Tests` | unos 130 nuevos | modelos de vista 74.2 % → unos 83 % |
+| 14 | Cliente: modelos de vista, una prueba por efecto y pruebas débiles | `Bastion.Client.Tests` | unos 105 menos y 30 nuevos | se mantiene o sube |
 | 15 | Host y clientes de red con el mismo criterio (necesita tu decisión) | `Bastion.Server.Host.Tests` y `Bastion.Client.Tests` | Host 901 → unos 745; red unos 110 menos | Host ramas 88.4 % → unos 96 %; red unos 99 % |
 | 16 | Consultas de la base de datos contra SQL Server | `Bastion.Server.Adapters.Tests` (nuevo) | unos 40 | Adapters 0 % → consultas de reglas cubiertas |
 | 17 | Que GitHub corra las pruebas en cada PR | `.github/workflows` | — | — |
@@ -220,16 +218,17 @@ las fuentes están en [[propuesta-abstracciones]].
 Las cifras son estimaciones: salen de las mediciones de la sección 2 y de la muestra de la sección 3. Cada lote da
 las suyas, medidas, al terminar.
 
-Con los lotes 9 a 12 y 15 se juntan o se quitan unas 510 pruebas que revisan algo que otra ya revisa, y se agregan
-unas 110 donde hoy hay ramas o clases sin prueba:
+Con los lotes 9 a 15 se juntan o se quitan unas 650 pruebas que revisan algo que otra ya revisa, y se agregan unas
+270 donde hoy hay ramas o clases sin prueba:
 
 | | Hoy | Con el plan (estimado) |
 |---|---|---|
-| Casos | 3,974 | unos 3,580 (entre 3,460 y 3,730) |
-| Métodos de prueba | 3,517 | unos 2,800 (el lote 13 agregaba unos 130 y el 14 quitaba más o menos los mismos) |
-| Cobertura | la de la sección 2 | no baja en ningún proyecto; sube en ramas. Los modelos de vista se quedan en 74.2 % |
+| Casos | 3,974 | unos 3,620 (entre 3,500 y 3,770) |
+| Métodos de prueba | 3,517 | unos 2,800 |
+| Cobertura | la de la sección 2 | no baja en ningún proyecto; sube en ramas y en modelos de vista |
 
-Sin el lote 15 serían unos 260 casos más.
+Sin el lote 13 (las pruebas nuevas de los modelos de vista) serían unos 3,490 casos, con la cobertura de los modelos
+de vista en 74.2 %. Sin el lote 15 serían unos 260 casos más.
 
 ### Lote 9: juntar lo pendiente
 
@@ -281,29 +280,41 @@ Sin el lote 15 serían unos 260 casos más.
 - **Completar las ramas a medias:** 55 líneas de aplicación.
 - **Las 7 constantes de producción** pasan a valores del requisito.
 
-### Lote 12: cliente, traductores, pruebas idénticas y preferencia de idioma
+### Lote 12: cliente, traductores y chat
 
 - **Las 99 pruebas de traductores.** De cada una se revisa si alguna prueba de su cliente de red ya detecta los mismos
   cambios. Se quedan solo las que revisan algo que ningún cliente ejercita, como los bordes de página del ranking o el
   orden del tablero en `MatchSnapshotTranslator`. Estimo que se quitan unas 60. Las pruebas de los clientes de red
   de los lotes 2 y 7 no se tocan: son las que se quedan.
+- **El envío de mensajes se prueba una sola vez**, en la clase base del chat. Cada chat se queda solo con lo suyo:
+  sobran 8 pruebas.
 - **Se quitan los dos pares de pruebas idénticas.**
-- **`LanguagePreferenceStore`** (vive en `Localization`, no es una pantalla) se prueba con una carpeta temporal:
-  unas 4 pruebas.
 
-### Lotes 13 y 14: descartados
+### Lote 13: cliente, modelos de vista sin cubrir
 
-Decidiste el 9 de diciembre que las pantallas no necesitan pruebas, así que estos dos lotes ya no se hacen. Las
-pruebas de pantallas que ya existen se quedan como están. Queda sin hacer lo siguiente, por si algún día se retoma:
+- **Amigos:** solicitudes, agregar amigo, el panel y las filas de jugador encontrado y de solicitud.
+- **Chat:** la pestaña de chat, el chat del lobby, la conversación privada y la fila de conversación.
+- **Preferencias:** `SearchChoiceStore` y `LanguagePreferenceStore`, probadas con una carpeta temporal.
+- **Partida:** `JoinedMatchViewModelSet`.
+- **`Navigator` queda aparte.** Para probarlo hay que sacar sus decisiones a métodos que se puedan llamar sin abrir
+  pantallas, y eso cambia código de producción. Va en su propio paso, con prueba en el juego.
 
-- las pruebas de amigos, chat, la búsqueda guardada (`SearchChoiceStore`) y `JoinedMatchViewModelSet`, y sacar las
-  decisiones de `Navigator`;
-- juntar las pruebas de un mismo efecto (por ejemplo, las 15 de la tarjeta del jugador) y pasar a `[Theory]` lo que
-  solo cambia el dato;
-- la guarda de `ReportDialogViewModel.Send`, que solo se prueba con el formulario inválido;
-- el caso contrario de las 61 pruebas que solo revisan que algo no pasó;
-- la espera con `Task.Delay` de `TestMainMenuViewModel`, que hace la prueba más lenta;
-- las 6 constantes de producción que usan las pruebas.
+### Lote 14: cliente, una prueba por efecto y pruebas débiles
+
+- **Una prueba por efecto en los modelos de vista**, por ejemplo:
+  - la tarjeta del jugador: 15 pruebas pasan a cinco;
+  - el fin de partida: 6 pasan a tres;
+  - la fila del ranking: 8 pasan a dos;
+  - reconectar: 4 pasan a dos.
+- **Juntar en `[Theory]` lo que solo cambia el dato**, por ejemplo los cuatro estados de error al buscar partida, y
+  los títulos y motivos del fin de partida (diez pruebas que pasan a dos teorías).
+- **Quitar lo que ya revisa otra prueba**, con el criterio de la sección 3.
+- **Completar las condiciones con MC/DC.** Por ejemplo, la guarda de `ReportDialogViewModel.Send` necesita una teoría
+  con el diálogo cerrado, enviando y con la respuesta en pantalla; hoy solo se prueba el formulario inválido.
+- **Las 61 que solo revisan que algo no pasó** reciben la prueba del caso contrario, cuando no la tienen. Por ejemplo,
+  que la fila propia del chat quede pendiente mientras el servidor no contesta.
+- **La espera con `Task.Delay`** de `TestMainMenuViewModel` pasa al reloj manual.
+- **Las 6 constantes de producción** pasan a valores del requisito.
 
 ### Lote 15: Host y clientes de red con el mismo criterio (necesita tu decisión)
 
@@ -343,22 +354,19 @@ tu permiso. Podría ir antes que los demás lotes.
 3. La cobertura de líneas y ramas de cada proyecto, medida solo con sus propias pruebas, no baja.
 4. Los cambios a propósito se corren antes y después en una copia. No se pierde ninguno, y los que se escapan se
    explican uno por uno.
-5. Son solo pruebas: no hace falta probar en el juego.
+5. Son solo pruebas, salvo `Navigator`: no hace falta probar en el juego.
 6. Cada lote lleva su decisión con citas, como los lotes 3 a 8, y se hace el commit solo con tu aprobación. Las
    técnicas de la sección 3 se citan de sus fuentes (libros y artículos), porque Microsoft y xUnit no las describen.
 
 ## 6. Lo que necesito que decidas
 
-1. **El parche de Angel:** esperarlo, o rehacer sus mismas reglas en los lotes 10 y 11 (recomendado). La parte de su
-   parche que toca pantallas ya no se rehace.
+1. **El parche de Angel:** esperarlo, o rehacer sus mismas reglas en los lotes 10, 11 y 14 (recomendado).
 2. **Quitar pruebas que repiten otra capa:** hay que preguntarle a Angel, porque su decisión lo descartó cuando el Host
    y la red no tenían pruebas.
 3. **Citar fuentes que no son documentación oficial:** la regla de Angel pide citar solo Microsoft Learn, xUnit y
    CoreWCF. Las técnicas de la sección 3 vienen de libros y artículos de pruebas de software; hay que avisarle.
 4. **El lote 15:** aplica el criterio a las pruebas de los lotes 1 a 8, que pediste mantener. Recomiendo hacerlo al
    final, cuando los demás lotes ya hayan probado el criterio.
-5. **Juntar el código que se repite** ([[propuesta-abstracciones]]): aprobar o no cada una de las dos partes que
-   quedan, la de la red y la del Host. Si se aprueban, van justo antes del lote 15.
-6. **Qué quisiste decir con «pantallas»:** leí que los modelos de vista no llevan pruebas nuevas y por eso quité los
-   lotes 13 y 14. Si te referías a las vistas de Gum, que nunca tuvieron pruebas, esos lotes regresan.
-7. **Por dónde empezar:** recomiendo el lote 9 y después el 10. Los lotes 16 y 17 esperan tu permiso.
+5. **Juntar el código que se repite** ([[propuesta-abstracciones]]): aprobar o no cada una de las tres partes. Si se
+   aprueban, la de los modelos de vista va antes de los lotes 13 y 14, y las del Host y la red, antes del lote 15.
+6. **Por dónde empezar:** recomiendo el lote 9 y después el 10. Los lotes 16 y 17 esperan tu permiso.

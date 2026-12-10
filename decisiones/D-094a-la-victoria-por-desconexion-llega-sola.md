@@ -3,7 +3,7 @@ tipo: decision
 id: D-094a
 fecha: 2026-11-19
 autor: angel
-estado: vigente
+estado: reemplazada en parte por D-289j
 tema: interfaz
 ---
 # D-094a · La victoria por desconexión llega sola y la reconexión no tiene botones

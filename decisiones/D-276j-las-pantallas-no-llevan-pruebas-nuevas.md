@@ -3,7 +3,7 @@ tipo: decision
 id: D-276j
 fecha: 2026-12-09
 autor: jose
-estado: vigente
+estado: reemplazada por D-277j
 tema: estandar
 ---
 # D-276j · Las pantallas no llevan pruebas nuevas

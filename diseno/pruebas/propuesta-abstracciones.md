@@ -4,30 +4,30 @@ verificado: 2026-12-09 (bloques catch contados en el código y pruebas contadas 
 ---
 # Propuesta: juntar el manejo de fallas que se repite, para necesitar menos pruebas
 
-Estado: propuesta sin aprobar ([[T-95j-juntar-el-manejo-de-fallas-repetido|T-95j]]). La parte C quedó fuera por [[D-276j-las-pantallas-no-llevan-pruebas-nuevas|D-276j]]. Complementa el [[plan-pruebas-rehecho|plan de pruebas rehecho]]. Esta es la copia compartida. La de trabajo está en `bastion2.0/context/revision-pruebas/propuesta-abstracciones.md` y se vuelve a copiar aquí cada vez que cambia.
+Estado: propuesta sin aprobar ([[T-95j-juntar-el-manejo-de-fallas-repetido|T-95j]]), en tres partes que se aprueban por separado. Complementa el [[plan-pruebas-rehecho|plan de pruebas rehecho]]. Esta es la copia compartida. La de trabajo está en `bastion2.0/context/revision-pruebas/propuesta-abstracciones.md` y se vuelve a copiar aquí cada vez que cambia.
 
 
 Fecha: 9 de diciembre de 2026. Base: la rama `host-isolated-tests`. Es una propuesta; no se cambió nada del
 repositorio.
 
-Actualización del mismo día: decidiste que las pantallas no necesitan pruebas, así que la parte C se descartó y las
-cifras de la sección 4 ya no la cuentan.
+Aquí, «modelo de vista» es la clase que decide qué hace cada pantalla (`LoginViewModel`), y «vista» es la que la
+dibuja con Gum (`LoginView`). Las vistas no llevan pruebas unitarias: se prueban abriendo el juego.
 
 ## 1. Qué se repite
 
 Busqué bloques iguales en todo el código de producción. El que más se repite es el que convierte una falla en otra:
-del servidor a la red, de la red al cliente y del cliente a la pantalla. Cada clase lo escribe por su cuenta, y cada
-operación lo prueba por su cuenta.
+del servidor a la red, de la red al cliente y del cliente al modelo de vista. Cada clase lo escribe por su cuenta, y
+cada operación lo prueba por su cuenta.
 
 | Capa | Lo que se repite | Pruebas que lo revisan hoy |
 |---|---|---|
 | Clientes de red | Los 16 clientes capturan `CommunicationException` y `TimeoutException` y llaman a la misma traducción; 12 lo hacen con un método `Call` privado idéntico | 66 casos en 17 clases de prueba (conexión perdida, tiempo agotado, falla sin tipo), operación por operación |
 | Host | Los 16 servicios de WCF tienen su propia escalera de `catch` para la sesión inválida, la base de datos y su repositorio; las últimas terminan igual: una línea en la bitácora y la misma falla sin tipo | 191 casos en 16 clases: base de datos (58), token nulo (57), sesión inválida (50), repositorios (25) |
-| Pantallas | 34 modelos de vista capturan las mismas tres fallas del servidor en 50 bloques; 28 también la sesión inválida | 52 casos con nombre de falla en 18 clases. De las 190 cláusulas `catch` de esas fallas, 67 no las cubre ninguna prueba |
+| Modelos de vista | 34 modelos de vista capturan las mismas tres fallas del servidor en 50 bloques; 28 también la sesión inválida | 52 casos con nombre de falla en 18 clases. De las 190 cláusulas `catch` de esas fallas, 67 no las cubre ninguna prueba |
 
-En 38 de los 50 bloques de las pantallas, la reacción a las tres fallas del servidor es la misma (por ejemplo,
-`ReportLoadFailure(ex)`); solo 12 muestran un mensaje distinto para cada una (inicio de sesión, verificación del
-correo, registro).
+En 38 de los 50 bloques de los modelos de vista, la reacción a las tres fallas del servidor es la misma (por
+ejemplo, `ReportLoadFailure(ex)`); solo 12 muestran un mensaje distinto para cada una (inicio de sesión,
+verificación del correo, registro).
 
 Otras repeticiones que revisé y no vale la pena juntar: la aplicación tiene 12 bloques `try` en 8 clases, con
 excepciones distintas; las tareas de fondo del Host capturan cada una lo suyo.
@@ -143,11 +143,39 @@ La frontera se crea por servicio con su traducción de rechazos y toma el nombre
 - **Alternativa:** solo la frontera, sin `IErrorHandler`. Es más fácil de probar, pero cada servicio sigue
   capturando la base de datos y sus repositorios. Quitaría unas 60 pruebas menos.
 
-### C. Pantallas: un ejecutor de pedidos al servidor (descartada)
+### C. Modelos de vista: un ejecutor de pedidos al servidor
 
-Juntaba en una clase las 190 cláusulas `catch` de las pantallas. Se descartó porque las pantallas no llevan pruebas:
-sin pruebas que ahorrar, el cambio tocaría 34 pantallas sin ganar nada en este plan. La repetición sigue en el
-código y el estándar la marca (4.4.1); quitarla por esa razón sería un cambio aparte.
+**Hoy**, cada modelo de vista repite algo así:
+
+```csharp
+catch (InvalidSessionException ex) { ... }
+catch (ServerErrorException ex) { ... }
+catch (ConnectionLostException ex) { ... }
+catch (ServerUnreachableException ex) { ... }
+catch (ObjectDisposedException) { ... }
+```
+
+**Propuesta:** una clase inyectada hace el pedido, escribe la bitácora y devuelve qué pasó: completado, error del
+servidor, conexión perdida, servidor inalcanzable, sesión terminada o pantalla cerrada.
+
+```csharp
+ServerRequestOutcome outcome = await _serverRequests.RunAsync(loadPage);
+```
+
+El modelo de vista decide qué mostrar:
+
+- En los 38 bloques que reaccionan igual, revisa una sola condición: si el pedido se completó.
+- En los otros 12, usa un `switch` con un método por caso (como pide la regla de retornos simples).
+- Sus rechazos propios, como `RankingRejectedException`, los sigue capturando él.
+
+- **Ventajas:** las 190 cláusulas se vuelven un ejecutor con unas 7 pruebas, más una o tres pruebas por bloque. Las
+  67 cláusulas sin cubrir desaparecen en lugar de necesitar pruebas nuevas.
+- **Desventajas:**
+  - Es el cambio más grande: toca 34 modelos de vista, y cada grupo se tiene que probar en el juego.
+  - La reacción a la sesión terminada no es igual en todos (34 formas distintas), así que el ejecutor solo la
+    informa y el modelo de vista sigue decidiendo.
+- **Técnica y fuente:** la misma de la propuesta A, más inyección por constructor (10.1.1).
+- **Alternativa descartada:** una clase base para los modelos de vista. Algunos ya heredan de otra clase.
 
 ## 4. Cuánto reduce las pruebas
 
@@ -158,9 +186,10 @@ de las pruebas y de la cobertura medida. Los de las columnas «con el plan» y �
 |---|---|---|---|
 | Clientes de red | 66 casos | unos 40 | unos 20 (unas 4 del canal y una por cliente) |
 | Host | 191 casos | unos 140 | unos 30 (unas 8 del manejador, 5 de la frontera y una por servicio) |
+| Modelos de vista | 52 casos con nombre de falla; 123 cláusulas cubiertas | 190 pruebas, una por cláusula, para cubrirlas todas | unas 80 (7 del ejecutor, 38 de un caso y 12 de tres casos) |
 
-En total serían **unos 130 casos menos que con el plan** (entre 100 y 150): de unos 3,580 a unos 3,450. Los
-métodos de prueba bajarían de unos 2,800 a unos 2,680.
+En total serían **unos 230 casos menos que con el plan** (entre 180 y 260): de unos 3,620 a unos 3,390. Los
+métodos de prueba bajarían de unos 2,800 a unos 2,580.
 
 La cobertura no baja: el código pierde las ramas repetidas, y las que quedan en la pieza común se cubren todas.
 
@@ -170,8 +199,11 @@ La cobertura no baja: el código pierde las ramas repetidas, y las que quedan en
    - Prueba en el juego: entrar, crear una sala, y apagar el servidor a mitad de una partida.
 2. **B, Host.** Antes hay que hablar con Angel por su tarea sobre la lógica del Host.
    - Prueba en el juego: forzar una falla de base de datos y una sesión vencida.
-A y B cambian código cuyas pruebas se escribieron en los lotes 1 a 8, igual que el lote 15 del plan. Si se aprueban,
-conviene hacerlas justo antes del lote 15.
+3. **C, modelos de vista.** Por grupos, cada grupo con su prueba en el juego.
 
-Cada paso cambia código de producción. Necesita tu aprobación y la prueba en el juego antes del commit. Las
+A y B cambian código cuyas pruebas se escribieron en los lotes 1 a 8, igual que el lote 15 del plan. Si se aprueban,
+conviene hacerlas justo antes del lote 15. C va antes de los lotes 13 y 14, para no escribir dos veces las pruebas de
+los modelos de vista.
+
+Cada paso cambia código de producción. Necesita tu aprobación y la prueba en el juego antes del commit. Las tres
 fuentes son de Microsoft Learn, así que cumplen la regla de Angel de citar solo documentación oficial.

@@ -1,0 +1,20 @@
+---
+tipo: decision
+id: D-287j
+fecha: 2026-12-09
+autor: jose
+estado: vigente
+tema: reglas
+---
+# D-287j · El servidor decide la conexión perdida sin elo
+- sobre: [[T-96j-decidir-la-partida-cuando-un-jugador|T-96j]] (lote 7), [[D-278j-solo-la-conexion-perdida-se-libra|D-278j]], [[D-281j-la-regla-de-la-desconexion-vive|D-281j]] (la regla que ahora se usa), [[D-095a-si-todos-pierden-la-conexion-decide|D-095a]] (en dos jugadores queda reemplazada), [[CU-17-abandonar-partida|CU-17]], [[CU-18-finalizar-partida|CU-18]] y [[CU-19-reconectar-partida|CU-19]].
+- José decidió (2026-12-09, «Sí, lote 7»): el servidor aplica la regla de D-281j cuando vence `MatchConnectionPolicy.ReturnDelay`.
+- qué cambia: el reloj del servidor ya no saca al ausente con el castigo de siempre. En dos jugadores, si nadie había jugado o los caminos son iguales, son tablas; si no, gana quien tiene el camino más corto a su meta. La partida termina por desconexión y nadie gana ni pierde elo, ni cambia su estadística del modo. En cuatro jugadores el ausente sale con el peor lugar libre, sin elo, y los demás siguen; al final solo se actualiza la estadística de quienes sí tienen elo. Las partidas de dos jugadores con los dos fuera también se deciden así. El texto de la tarjeta de espera decía qué pasa si el rival no vuelve; después quedó solo en «Reconectando...» ([[D-288j-la-tarjeta-de-espera-solo-dice|D-288j]]).
+- porqué: es el lote 7 de la propuesta; con los lotes 1 a 6 el dominio, la base, la red y las pantallas ya conocían el final por desconexión, pero el servidor seguía usando la regla vieja.
+- Claude eligió (sin aprobar): el tamaño del tablero se busca en una sola clase, `MatchBoardSize`, que usan la conexión, las jugadas y el cierre (antes cada servicio tenía su copia); los métodos se llaman `ResolveAbsence` y `ResolveAbsences`; el cierre busca el tamaño del tablero en lugar de recibirlo del reloj; la estadística se filtra por las participaciones que tienen elo final; el registro del servidor dice quién salió, de qué partida y si con eso terminó.
+- descartado: quitar al ausente del todo en cuatro jugadores sin lugar (el ranking y el historial necesitan su lugar).
+- probado (2026-12-09): pruebas del dominio, de la aplicación y del cliente sin fallas ni avisos de compilación; mutantes 10 de 11 mueren y el que vive es equivalente (pedir la estadística de todos no cambia nada, porque solo se actualizan las participaciones con elo). En el juego, con pedro_peon y marta_muros: sin jugadas y Marta fuera, tablas «Nadie había jugado» y la base con los dos en tablas, sin elo y sin tocar la estadística; Marta volvió antes del minuto y la partida siguió; con Marta más cerca de su meta, ganó ella sin elo; con caminos iguales y los dos fuera, tablas; en una sala privada Rápida (7×7), Pedro más lejos cayó y Marta ganó; un abandono con el botón siguió costando elo, partida y abandono. En cuatro jugadores (con luis_quo y sofia_salto), Marta cayó sin jugadas y salió cuarta sin elo; la partida siguió, Sofía y Luis abandonaron, Pedro ganó y el elo se repartió solo entre los tres; la estadística de cuatro de Marta no cambió y su historial dice «Derrota · Desconexión · Sin elo». Los registros de los clientes no tienen avisos ni errores.
+- encontrado (viene de main, no de este lote): en cuatro jugadores, cuando el ausente sale, la tarjeta de espera se queda en 0:00 hasta que termina la partida y tapa el aviso de que salió; `MatchConnectionViewModel` no escucha `ParticipationEnded`. Arreglado el mismo día en [[D-288j-la-tarjeta-de-espera-solo-dice|D-288j]].
+- no cuenta como prueba: una partida de la sesión de la bitácora que el arranque del servidor de prueba cerró por desconexión (las dos sesiones usaban la misma base local).
+- sin probar: una caída real de la red (se probó matando el proceso); el reloj que se agota durante la espera; la base de Angel todavía no tiene el script 19.
+- dónde vive: rama local `disconnection-outcome` en el worktree `bastion2.0/wt-desconexion`, octavo commit, sin push.

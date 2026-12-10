@@ -3,7 +3,7 @@ tipo: decision
 id: D-095a
 fecha: 2026-11-19
 autor: angel
-estado: vigente
+estado: reemplazada en parte por D-289j
 tema: reglas
 ---
 # D-095a · Si todos pierden la conexión decide el reloj de turno
