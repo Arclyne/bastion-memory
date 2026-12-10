@@ -7,9 +7,11 @@ generado: sí (herramientas/mapa_codigo.py; no editar a mano; ver herramientas/L
 Constantes (de cualquier visibilidad) y propiedades o campos estáticos con valor inicial de `src/` (`Clase.Nombre=expresión`, tal como está en el código) y configuración de `appsettings*.json` aplanada (`appsettings.Sección.Clave=valor`). Las notas citan la clave, nunca el número. Para cambiar un valor se edita el código y se regenera esta nota.
 
 # huella
-repo=bastion commit=5ce53f0 rama=main generado=2026-12-08
-huella: archivos=1365 lineas=114988 codigo=c8e987d9 sql=573b027e
+repo=bastion commit=acf0f97 rama=main generado=2026-12-09
+huella: archivos=1477 lineas=139128 codigo=896caa27 sql=2d2511be
 # configuracion
+appsettings.Logging.LogLevel.Default=Warning
+appsettings.Logging.LogLevel.Microsoft.EntityFrameworkCore=None
 appsettings.Server.NetTcpPort=8000
 appsettings.ProfilePhotos.FolderPath=ProfilePhotos
 appsettings.Mail.DeliveryMode=Smtp
@@ -646,7 +648,10 @@ Match.TwoPlayerCount=2
 Match.FirstMoveNumber=1
 Match.LastStandingPlayerCount=1
 Match.NotFoundIndex=-1
+Match.NoMoves=0
+Match.NoDuels=0
 Match.PlacementsTakenMessage="Every placement of the match is taken."
+Match.AbsenceNotDueMessage="Only a player away for the whole return delay can be taken out."
 MatchChatPanel.PanelWidth=320
 MatchChatPanel.PanelHeight=520
 MatchChatPanel.PaddingX=18
@@ -679,8 +684,6 @@ MatchConnectionViewModel.ReturnNoticeSeconds=6
 MatchConnectionViewModel.TakeOverGraceSeconds=10
 MatchConnectionViewModel.EndingCountdownSeconds=10
 MatchConnectionViewModel.RivalTickSeconds=1
-MatchConnectionViewModel.NoMissedMoves=0
-MatchConnectionViewModel.OneMissedMove=1
 MatchConnectionViewModel.FullPercent=100
 MatchConnectionViewModel._rivalTick=TimeSpan.FromSeconds(RivalTickSeconds)
 MatchConnectionViewModel._takeOverGrace=TimeSpan.FromSeconds(TakeOverGraceSeconds)
@@ -720,10 +723,12 @@ MatchEndText.PlayedTimeFormat="{0}:{1:00}"
 MatchEndText.SecondsPerMinute=60
 MatchEndText.OneWall=1
 MatchEndText.FourPlayerCount=4
+MatchEndText.NoMoves=0
 MatchEndText.NoPlacement="-"
 MatchEndText.UnsupportedEndReasonMessage="Unsupported match end reason."
 MatchEndViewModel.ReasonSeparator=' '
 MatchEndViewModel.NoLeaverTurnOrder=0
+MatchEndViewModel.TwoPlayerCount=2
 MatchHistoryContractTranslator.MissingEntriesMessage="The match history reply carries no entries."
 MatchHistoryContractTranslator.MissingEntryMessage="The match history reply carries a null entry."
 MatchHistoryContractTranslator.NoModeFilter=(MatchHistoryModeFilter)(-1)
@@ -942,6 +947,9 @@ PasswordHasher.SaltLength=32
 PasswordHasher.Pbkdf2IterationCount=210_000
 PasswordPolicy.MinimumLength=8
 PasswordPolicy.RequiredCharacterGroupCount=3
+PathPolicy.NoPath=-1
+PathPolicy.StartDistance=0
+PathPolicy.StepDistance=1
 PhotoSquareSampler.ChannelCount=4
 PhotoSquareSampler.RedChannel=0
 PhotoSquareSampler.GreenChannel=1
@@ -1150,6 +1158,8 @@ ProfileService.ServerFailureReason="The server could not read or save the profil
 ProfileService.IncidentIdFormat="N"
 ProfileTranslator.NoReason=(ProfileRejectionReason)(-1)
 Program.LogConfigurationFileName="log4net.config"
+Program.IncidentPattern="IncidentId=[0-9a-f]{32}"
+Program._incidentPattern=TextPattern.Create(IncidentPattern)
 Program.ConnectionStringName="Bastion"
 Program.NetTcpPortKey="Server:NetTcpPort"
 Program.TwoFactorKeyKey="Security:TwoFactorKey"
@@ -1348,6 +1358,17 @@ RoomSettingsSheetViewModel.UnsupportedPurposeMessage="Unsupported room sheet pur
 RoomTranslator.NoRemainingSeconds=0
 RoomTranslator.NoEndReason=(RoomInvitationEndReason)(-1)
 RoomTranslator.NoInvitationReason=(RoomInvitationRejectionReason)(-1)
+SafeExceptionRenderer.Indentation="    "
+SafeExceptionRenderer.PartSeparator="; "
+SafeExceptionRenderer.StepSeparator=" > "
+SafeExceptionRenderer.ClassSeparator="/"
+SafeExceptionRenderer.UnknownFailure="Failure=Unknown"
+SafeExceptionRenderer.ExceptionSuffix="Exception"
+SafeExceptionRenderer.GameAssemblyPrefix="Bastion."
+SafeExceptionRenderer.ConstructorName="Constructor"
+SafeExceptionRenderer.GeneratedNameStart='<'
+SafeExceptionRenderer.GeneratedNameEnd='>'
+SafeExceptionRenderer.GenericArityMarker='`'
 Sanction.StrikeReasonFormat="Strike {0}"
 SanctionConfiguration.ScopeLength=10
 SanctionConfiguration.ReasonLength=500
@@ -1407,8 +1428,6 @@ SettingsPanel.RowButtonHeight=40
 SettingsPanel.RowTextWidth=ContentWidth - RowButtonWidth - ContentSpacing
 SettingsPanel.LogoutButtonHeight=48
 SettingsPanel.HorizontalSideCount=2
-SettingsViewModel.NoSessions=0
-SettingsViewModel.OneSession=1
 ShapeFactory.FullPercentage=100
 ShapeFactory.BackgroundPartName="Background"
 ShapeFactory.FocusedIndicatorPartName="FocusedIndicator"

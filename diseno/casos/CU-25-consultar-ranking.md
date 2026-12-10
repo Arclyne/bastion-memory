@@ -6,7 +6,7 @@ prioridad: Must
 categoria: Obligatorio
 estado: con código
 decisiones: D-101j, D-102j, D-103j, D-104j, D-105j, D-106j, D-287j
-verificado: 2026-11-28 (José: PR Arclyne/bastion#43 compilado, con sus pruebas y una prueba en vivo con dos clientes; main sigue sin este código); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego); 2026-12-08 (Claude de José: nombres de tipos en main d5ef255, que compila y pasa las 2,372 pruebas; no se abrió el juego); 2026-12-09 (Claude de José: la desconexión en la rama local `disconnection-outcome`, probada en el juego; requisitos de GitHub del 2026-11-29; main sin ese cambio)
+verificado: 2026-11-28 (José: PR Arclyne/bastion#43 compilado, con sus pruebas y una prueba en vivo con dos clientes; main sigue sin este código); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego); 2026-12-08 (Claude de José: nombres de tipos en main d5ef255, que compila y pasa las 2,372 pruebas; no se abrió el juego); 2026-12-09 (Claude de José: la desconexión en la rama local `disconnection-outcome`, probada en el juego; requisitos de GitHub del 2026-11-29; main sin ese cambio); 2026-12-09 noche (Claude de José: la desconexión ya en main acf0f97, mapa regenerado desde ese commit)
 ---
 # CU-25 · Consultar el ranking
 Fuente: `requisitos-bastion/casos/CU-25-consultar-ranking.tex` (no se copia).
@@ -36,4 +36,4 @@ Después llegaron:
 
 Ninguno de los tres se ha probado en el juego.
 
-Desconexión (rama `disconnection-outcome`, PR Arclyne/bastion#89 abierto el 2026-12-09, T-96j): una partida que alguien terminó por desconexión no suma a su `ModeStatistic`, así que no cuenta para las cinco de RN-01 (D-287j). Falta decirlo en el caso: `bastion2.0/context/revision-desconexion/cambios-requisitos-sad.md` (D-289j).
+Desconexión (en main por el PR Arclyne/bastion#89, fusionado el 2026-12-09, T-96j, D-300j): una partida que alguien terminó por desconexión no suma a su `ModeStatistic`, así que no cuenta para las cinco de RN-01 (D-287j). Falta decirlo en el caso: `bastion2.0/context/revision-desconexion/cambios-requisitos-sad.md` (D-289j).

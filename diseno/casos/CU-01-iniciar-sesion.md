@@ -6,7 +6,7 @@ prioridad: Must
 categoria: Obligatorio
 estado: con código
 decisiones: REQ D-01, REQ D-25, D-098j, D-099j, D-110j, D-121a
-verificado: 2026-11-13 (nombres de contratos y carpetas de Arclyne/bastion@6dfb198; el caso no se leyó completo ni se probó, T-06a); 2026-11-28 (José: FA-08 en el PR Arclyne/bastion#44, probado en vivo); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego); 2026-12-08 (Claude de José: nombres de tipos en main d5ef255, que compila y pasa las 2,372 pruebas; prueba en vivo del 2026-12-04 en la bitácora 2026-12-08-jose)
+verificado: 2026-11-13 (nombres de contratos y carpetas de Arclyne/bastion@6dfb198; el caso no se leyó completo ni se probó, T-06a); 2026-11-28 (José: FA-08 en el PR Arclyne/bastion#44, probado en vivo); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego); 2026-12-08 (Claude de José: nombres de tipos en main d5ef255, que compila y pasa las 2,372 pruebas; prueba en vivo del 2026-12-04 en la bitácora 2026-12-08-jose); 2026-12-09 (Claude de José: nombres de tipos en main acf0f97 tras el PR #91, probado en el juego en su rama)
 ---
 # CU-01 · Iniciar sesión
 Fuente: `requisitos-bastion/casos/CU-01-iniciar-sesion.tex` (no se copia).
@@ -34,5 +34,7 @@ FA-10 (segundo factor): PR Arclyne/bastion#42, fusionado en main 05c564b el 2026
 FA-08 (cuenta pendiente): PR Arclyne/bastion#44, fusionado en main b3b1275 el 2026-11-28. Abre `EmailVerificationView` con el identificador escrito (D-110j).
 
 Desde los PR Arclyne/bastion#69 a #73, un código del segundo factor equivocado responde `LoginCodeRejectedFault`. El PR Arclyne/bastion#80 simplificó cómo se abre la sesión al entrar con cuenta y como invitado (cambio de estructura). El PR Arclyne/bastion#83 cambia el estilo de la pantalla: una columna sobre el tablero, con un ojo para ver la contraseña y sin botón de salir.
+
+Desde el PR Arclyne/bastion#91 (2026-12-09, T-98j), la contraseña equivocada que inicia el bloqueo responde `RestrictionReason.TooManyAttempts` y el cliente dice «Demasiados intentos»; mientras dure el bloqueo, cualquier contraseña recibe «Cuenta bloqueada por N minutos» ([[D-298j-demasiados-intentos-solo-sale-al-iniciar|D-298j]]). Los demás rechazos del inicio de sesión usan los textos genéricos de D-296j.
 
 José probó los dos en vivo (bitácoras del 2026-11-27 y 2026-11-28). El 2026-12-04 se volvió a entrar en vivo sobre main d5ef255. Pendientes: T-21j; del FA-08, T-30j. En español los textos dicen «nombre de usuario» (D-122a).
