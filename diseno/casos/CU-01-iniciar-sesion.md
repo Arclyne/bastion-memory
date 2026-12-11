@@ -6,7 +6,7 @@ prioridad: Must
 categoria: Obligatorio
 estado: con código
 decisiones: REQ D-01, REQ D-25, D-098j, D-099j, D-110j, D-121a
-verificado: 2026-11-13 (nombres de contratos y carpetas de Arclyne/bastion@6dfb198; el caso no se leyó completo ni se probó, T-06a); 2026-11-28 (José: FA-08 en el PR Arclyne/bastion#44, probado en vivo); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego); 2026-12-08 (Claude de José: nombres de tipos en main d5ef255, que compila y pasa las 2,372 pruebas; prueba en vivo del 2026-12-04 en la bitácora 2026-12-08-jose); 2026-12-09 (Claude de José: nombres de tipos en main acf0f97 tras el PR #91, probado en el juego en su rama)
+verificado: 2026-11-13 (nombres de contratos y carpetas de Arclyne/bastion@6dfb198; el caso no se leyó completo ni se probó, T-06a); 2026-11-28 (José: FA-08 en el PR Arclyne/bastion#44, probado en vivo); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego); 2026-12-08 (Claude de José: nombres de tipos en main d5ef255, que compila y pasa las 2,372 pruebas; prueba en vivo del 2026-12-04 en la bitácora 2026-12-08-jose); 2026-12-09 (Claude de José: nombres de tipos en main acf0f97 tras el PR #91, probado en el juego en su rama); 2026-12-10 (Claude de Angel: espacios de Application tras partir Accounts, D-304a, en la rama `split-accounts-folder` sobre main 7d6e112, sin fusionar; compila y pasan Application.Tests y Host.Tests); 2026-12-10 (Claude de Angel: espacios tras partir el proyecto por subfunción, D-306a, en la rama `split-accounts-folder` sobre main 7d6e112, sin fusionar; compila y pasan las pruebas de Client, Domain, Contracts, Application y Host)
 ---
 # CU-01 · Iniciar sesión
 Fuente: `requisitos-bastion/casos/CU-01-iniciar-sesion.tex` (no se copia).
@@ -18,10 +18,14 @@ Fuente: `requisitos-bastion/casos/CU-01-iniciar-sesion.tex` (no se copia).
 - `IAccountSettingsService.LogOut` (cerrar sesión, RN-17, desde Ajustes; D-121a)
 - `LogoutService`
 - `Bastion.Contracts.Accounts`
+- `Bastion.Contracts.Accounts.Login`
 - `Bastion.Server.Host.Accounts`
 - `Bastion.Server.Application.Accounts`
+- `Bastion.Server.Application.Accounts.Login`
+- `Bastion.Server.Application.Accounts.TwoFactor`
 - `Bastion.Domain.Accounts`
 - `Bastion.Client.Networking.Accounts`
+- `Bastion.Client.Networking.Accounts.Login`
 - `Bastion.Client.Screens.Login`
 - `LoginCodeView`
 - `EmailVerificationView`

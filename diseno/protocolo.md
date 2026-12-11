@@ -8,7 +8,7 @@ No hay mensajes TCP propios. El curso pide TCP sin WebSockets y el equipo lo cum
 
 ## Cómo funciona (según los contratos)
 - `IAccountService.LogIn` devuelve la sesión con su token. Casi todas las demás operaciones reciben `sessionToken` como primer parámetro.
-- `ISessionService.Subscribe` abre el canal de notificaciones; el servidor avisa al cliente por `INotificationCallback.ReceiveNotification`. Los tipos de aviso están en `Bastion.Contracts.Notifications`.
+- `ISessionService.Subscribe` abre el canal de notificaciones; el servidor avisa al cliente por `INotificationCallback.Notify` (D-325a). Los tipos de aviso están en `Bastion.Contracts.Notifications`.
 - Un rechazo llega como falla tipada (`FaultException<TDetail>`); las de cada operación aparecen tras `!` en el mapa.
 - Las operaciones marcadas `oneway` no devuelven nada ni fallas al cliente.
 

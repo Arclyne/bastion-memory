@@ -6,7 +6,7 @@ prioridad: Must
 categoria: Jugabilidad
 estado: con código
 decisiones: REQ D-01, REQ D-24, REQ D-29, D-147a, D-148a, D-156a, D-157a, D-158a
-verificado: 2026-11-30 (CU-09-buscar-partida.tex leído completo y código del PR Arclyne/bastion#54, fusionado en main f7aa741); 2026-11-30 noche (main b424d0b con los PR #58 y #61; mapa regenerado; probado en el juego en parte, T-69a y T-70a)
+verificado: 2026-11-30 (CU-09-buscar-partida.tex leído completo y código del PR Arclyne/bastion#54, fusionado en main f7aa741); 2026-11-30 noche (main b424d0b con los PR #58 y #61; mapa regenerado; probado en el juego en parte, T-69a y T-70a); 2026-12-10 (Claude de Angel: espacios de Application tras partirlo por subfunción, D-305a, en la rama `split-accounts-folder` sobre main 7d6e112, sin fusionar; compila y pasan Application.Tests y Host.Tests)
 ---
 # CU-09 · Elegir modo y buscar partida clasificatoria
 Fuente: `requisitos-bastion/casos/CU-09-buscar-partida.tex` (no se copia).
@@ -18,6 +18,9 @@ Fuente: `requisitos-bastion/casos/CU-09-buscar-partida.tex` (no se copia).
 - `Bastion.Contracts.Matchmaking`
 - `Bastion.Server.Host.Matchmaking`
 - `Bastion.Server.Application.Matchmaking`
+- `Bastion.Server.Application.Matchmaking.Search`
+- `Bastion.Server.Application.Matchmaking.Pool`
+- `Bastion.Server.Application.Matchmaking.Creation`
 - `Bastion.Domain.Matchmaking`
 - `Bastion.Server.Adapters.Matchmaking`
 - `Bastion.Client.Networking.Matchmaking`

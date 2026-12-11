@@ -22,7 +22,7 @@ Prototipo: canvas de alta fidelidad, página «04 · Perfil», tarjetas p02 (com
 - `ProfileClient`
 - `ProfileEditViewModel`
 - `ProfileEditDialogView`
-- `IProfileService.UploadPhoto`
+- `IProfileService.ChangePhoto` (D-326a)
 - `ProfilePhotoService`
 - `ProfilePhotoViewModel`
 
