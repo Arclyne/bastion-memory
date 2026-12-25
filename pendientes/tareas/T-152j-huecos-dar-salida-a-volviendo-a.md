@@ -1,0 +1,16 @@
+---
+tipo: tarea
+id: T-152j
+fecha: 2026-12-24
+autor: jose
+estado: pendiente
+grupo: construir
+---
+# T-152j · Huecos: dar salida a «Volviendo a tu partida»
+- origen: revisión de huecos y mensajes del 2026-12-24 (`bastion2.0/context/revision-huecos/huecos-y-mensajes.md`, área 7); un agente lo encontró y Fable lo confirmó leyendo main 42f324ec; no se probó en el juego.
+- gravedad: media
+- qué pasa: si volver a la partida falla una y otra vez (cierre pendiente, base caída), se reintenta sin límite tras un velo sin botones que dice «Tu reloj sigue corriendo.», aunque la partida ya tenga resultado; dentro de la partida pasa lo mismo con «Reconectando...». CU-19 FA-01 pide «Volver a la partida» y «Más tarde», y EX-03 volver al menú con un error tras tres fallos.
+- propuesta (Claude eligió, sin aprobar): «No pudimos volver a tu partida. Seguimos intentando.», con un botón «Ir al menú».
+- código (desde `bastion/src/`): `Bastion.Client/Screens/MainMenu/MainMenuViewModel.cs:264-313`; `Bastion.Client/Screens/MainMenu/ReturningToMatchOverlay.cs:16-31`; `Bastion.Client/Screens/Matches/Connection/MatchConnectionViewModel.cs:322-325, 380-397`.
+- hecho cuando: el jugador puede salir del velo y sabe qué está pasando
+- bloqueada por: nada

@@ -1,0 +1,20 @@
+---
+tipo: tarea
+id: T-119j
+fecha: 2026-12-24
+autor: jose
+estado: pendiente
+grupo: construir
+---
+# T-119j · Huecos: aclarar los mensajes menores de cuenta y sesión
+- origen: revisión de huecos y mensajes del 2026-12-24 (`bastion2.0/context/revision-huecos/huecos-y-mensajes.md`, área 1); un agente lo encontró y Fable lo confirmó leyendo main 42f324ec; no se probó en el juego.
+- gravedad: baja
+- «Escribe el código de 6 dígitos que enviamos a {correo}.» al entrar con una cuenta pendiente, sin haber enviado nada: «Tu cuenta espera el código que enviamos a {correo} al registrarte. Si no lo encuentras o ya pasó un día, pide otro con “Reenviar código”.» (en parte T-30j).
+- «No hay conexión / Revisa tu conexión a internet…» cuando el que no responde es el juego: «No pudimos conectar con el juego. Revisa tu internet; si funciona, vuelve a intentarlo en un rato.»
+- «Tu sesión terminó» no dice que se cambió la contraseña desde otro equipo; el servidor guarda el motivo y no lo devuelve: «Se cambió la contraseña de tu cuenta desde otro equipo. Inicia sesión con la nueva.»
+- «Se acabó el tiempo. Empieza de nuevo.» cuando el paso se invalidó por otra causa: «Este intento ya no es válido. Vuelve a escribir tu contraseña para empezar de nuevo.» (en parte T-26j y T-109j).
+- falla justo después de crear la cuenta y luego «nombre ocupado» por su propia cuenta (raro).
+- al invitado se le promete volver a iniciar sesión (sanción con fecha, sesión terminada) y un invitado no puede.
+- textos propuestos: Claude eligió, sin aprobar. El segundo paso que no revisa la sanción ya está en T-21j.
+- hecho cuando: cada mensaje dice lo que pasó y qué puede hacer el jugador
+- bloqueada por: nada

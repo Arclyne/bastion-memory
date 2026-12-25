@@ -1,0 +1,19 @@
+---
+tipo: tarea
+id: T-124j
+fecha: 2026-12-24
+autor: jose
+estado: pendiente
+grupo: construir
+---
+# T-124j · Huecos: aclarar los mensajes menores de seguridad
+- origen: revisión de huecos y mensajes del 2026-12-24 (`bastion2.0/context/revision-huecos/huecos-y-mensajes.md`, área 2); un agente lo encontró y Fable lo confirmó leyendo main 42f324ec; no se probó en el juego.
+- gravedad: baja
+- «No pudimos cambiar la contraseña» cuando sí se cambió: la base falla entre guardar la contraseña y la bitácora (muy poco probable).
+- «No pudimos confirmar el cambio» deja el diálogo listo para reintentar; si el cambio sí se aplicó, reintentar con la contraseña vieja cuenta como fallo.
+- el aviso de bloqueo es impersonal; falta decir que quizá no fue él (ver [[T-115j-huecos-frenar-el-bloqueo-de-una|T-115j]]).
+- en el diálogo del segundo factor dice «Tu sesión terminó. Inicia sesión de nuevo.» pero no lo saca.
+- cada activación crea una llave nueva con la misma etiqueta y nada dice que hay que borrar la entrada vieja de la app; no se comprobó cómo trata Google Authenticator dos entradas con el mismo nombre.
+- relacionado: T-20j (el bloqueo desde el segundo factor no cierra sesiones), T-26j.
+- hecho cuando: cada mensaje dice lo que pasó y qué puede hacer el jugador
+- bloqueada por: nada

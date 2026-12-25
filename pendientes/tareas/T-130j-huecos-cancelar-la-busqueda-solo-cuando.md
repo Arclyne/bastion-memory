@@ -1,0 +1,16 @@
+---
+tipo: tarea
+id: T-130j
+fecha: 2026-12-24
+autor: jose
+estado: pendiente
+grupo: construir
+---
+# T-130j · Huecos: cancelar la búsqueda solo cuando el servidor confirma
+- origen: revisión de huecos y mensajes del 2026-12-24 (`bastion2.0/context/revision-huecos/huecos-y-mensajes.md`, área 4); un agente lo encontró y Fable lo confirmó leyendo main 42f324ec; no se probó en el juego.
+- gravedad: alta
+- qué pasa: el panel se cierra al enviar «Cancelar». El servidor puede seguir con el jugador en la cola: ya lo había emparejado, rechazó la cancelación o la llamada se perdió. Si llega la partida, el cliente entra aunque ya no buscaba; si el jugador se fue, pierde por tiempo con elo. Si la cancelación falla, el panel se cierra con «Se perdió la conexión.»
+- propuesta (Claude eligió, sin aprobar): cerrar el panel cuando el servidor confirme, como pide CU-09; si falla, «No pudimos confirmar que saliste de la cola. Puede que sigas buscando.», con el panel abierto y «Cancelar» activo.
+- código (desde `bastion/src/`): `Bastion.Contracts/Matchmaking/IMatchmakingService.cs:38-39`; `Bastion.Client/Screens/MainMenu/MatchSearchViewModel.cs:216-217, 255-266, 332-337`.
+- hecho cuando: el panel solo se cierra cuando el jugador ya no está en la cola
+- bloqueada por: nada
