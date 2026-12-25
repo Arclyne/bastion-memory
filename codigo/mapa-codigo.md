@@ -7,8 +7,8 @@ generado: sí (herramientas/mapa_codigo.py; no editar a mano; ver herramientas/L
 Formato. proyectos: `Proyecto | framework | ref:proyectos | paq:paquetes`. tipos: `Nombre TipoLíneas | miembros públicos` (C clase, R record, I interfaz, E enum, S struct; `~` interno; `+N` = N más sin listar). contratos: `Operación(parámetros) -> retorno [oneway] !fallas`. tablas: `Tabla | script | columnas`. Qué hace cada proyecto: [[sistemas]]. Valores: [[valores]]. Qué caso de uso usa cada cosa: `python3 herramientas/ver.py casos`.
 
 # huella
-repo=bastion-main commit=fe1ae49 rama=main generado=2026-12-10
-huella: archivos=1483 lineas=142755 codigo=c3b7eabb sql=5a823b41
+repo=bastion commit=42f324ec rama=main generado=2026-12-24
+huella: archivos=1489 lineas=143760 codigo=39555957 sql=5a823b41
 # solucion
 Bastion.slnx
 # proyectos
@@ -30,7 +30,7 @@ Bastion.Server.Application.Tests | heredado | ref:Bastion.Server.Application | p
 Bastion.Server.Host.Tests | heredado | ref:Bastion.Contracts,Bastion.Server.Host | paq:System.ServiceModel.NetTcp
 Bastion.Server.Integration.Tests | heredado | ref:Bastion.Server.Host | paq:Testcontainers.MsSql
 # pruebas
-Bastion.Client.Tests | clases=93 pruebas=1676
+Bastion.Client.Tests | clases=93 pruebas=1681
 Bastion.Contracts.Tests | clases=1 pruebas=4
 Bastion.Domain.Tests | clases=45 pruebas=527
 Bastion.Logging.Tests | clases=1 pruebas=6
@@ -127,13 +127,16 @@ Subscribe(sessionToken) -> void !InvalidSessionFault
 KeepAlive() -> void oneway
 # tipos
 ## Bastion.Client
-BastionGame C311
+BastionGame C323
 Program C62 | Main
 ## Bastion.Client.Controls
 AvatarView C86
 CheckField C27
 CountBadge C37
+HoverHint C32
+IconPillButton C56
 LanguagePicker C19
+LoadingSpinner C53 | Activity
 ModalLayer C42
 NoticeBox C138
 PasswordField C20
@@ -414,6 +417,7 @@ PhotoDefect E9 | None,UnsupportedFile,TooLarge,Unreadable
 PhotoDroppedEventArgs C15
 PlayerNameConverter C23 | Convert,ConvertBack
 PreparedPhoto R37 | Ready,Rejected
+SceneBackdrop E8 | None,Entrance,MainMenu
 ScreenView C35
 UiThread C20 | Run
 ViewFactory C352 | CenterHorizontally,CenterVertically,ClearRows,CreateBoundButton,CreateBoundLabel,CreateBoundNotice,CreateBoundPlayerNameLabel,CreateBoundUntranslatedButton,CreateBoundUntranslatedLabel,CreateButton,CreateCenteredLines,CreateCloseButton,CreateLabel,CreateLoadFailure,+10
@@ -424,13 +428,14 @@ LoginView C317
 LoginViewModel C508 | AskToEnterAsGuest,CancelGuestEntry,CloseDialog,ConfirmGuestEntry,LogIn,OpenRegistration,RetryLogIn,ShowAccountVerified,ShowSanction,ShowSessionEnded
 ServerFailureDialogView C70
 ## Bastion.Client.Screens.MainMenu
+FindMatchButton C171
 ISearchChoiceStore I10 | LoadChoice,SaveChoice
-MainMenuView C987 | DismissTopmost
+MainMenuView C980 | DismissTopmost
 MainMenuViewModel C319 | ConnectNotifications,Dispose,ReturnToOngoingMatch
 MatchResumedEventArgs C16
-MatchSearchPanel C60
+MatchSearchPanel C142
 MatchSearchStage E8 | Idle,Searching,MatchFound
-MatchSearchViewModel C420 | CancelSearch,ConfirmChoice,ConfirmPresence,Dispose,OpenChoice,RefreshChoiceText,StartSearch
+MatchSearchViewModel C440 | CancelSearch,ConfirmChoice,ConfirmPresence,Dispose,OpenChoice,RefreshChoiceText,StartSearch
 PresenceDialogView C45
 RankedModes C85 | Describe,FormatChoice,ParseChoice,ToRankedMode,ToRoomMode
 ReturningToMatchOverlay C33
@@ -609,7 +614,7 @@ MatchDrawViewModel C464 | AcceptDraw,Dispose,OfferDraw,RejectDraw
 BoardScene C315 | Dispose,Draw,FindGrooveUnderCursor,FindSquareUnderCursor
 BoardSceneLayout C157 | FindCoordinates,FindGroove,GetCameraPosition,GetCellCenter,GetGoalMeshName,GetWallTransform,IsGoalMesh
 BoxFace R5
-EntranceScene C191 | Dispose,Draw
+EntranceScene C211 | Dispose,Draw,DrawStill
 FloatingPiece R5
 SceneCamera R5
 SceneModel C84 | DrawMesh,TintMesh
@@ -638,9 +643,9 @@ ReportEvidence R3
 ReportReasonOptionViewModel C30
 ## Bastion.Client.Theme
 AvatarTextures C99 | GetIcon,GetPhoto,Initialize
-ButtonLook R32
-ButtonLookCatalog C78
-ButtonSkin C106 | CreateAndAttach,ShowState
+ButtonLook R38
+ButtonLookCatalog C81
+ButtonSkin C127 | CreateAndAttach,ShowState
 CardSkin C42 | Apply
 CheckBoxSkin C112 | CreateAndAttach,ShowState
 DialogMetrics C17
@@ -651,10 +656,11 @@ FieldSkin C101 | CreateAndAttach,ShowState
 FontCatalog C9
 HowToPlayArt C37 | GetPicture,Initialize
 HowToPlayPicture E16 | GoalRow,OneStep,WallGroove,StandingWall,CrossedWalls,Jump,TrappedPawn,StepCount,Detour,WallSupply,FourPlayers
-IconCatalog C72 | GetSocialNetwork,Initialize
+IconCatalog C104 | GetSocialNetwork,Initialize
 InteractionStates E14 | None,Hovered,Pressed,Focused,Disabled,Checked
 InteractiveSkin C74 | ShowState
-Palette C127 | GetPawnColor
+MenuBackdrop C47 | Apply
+Palette C150 | GetPawnColor
 PanelMetrics C17
 PickerSkin C107 | CreateAndAttach,ShowState
 QrCodeTextureFactory C56 | Create,Initialize
@@ -664,7 +670,7 @@ ScrollBarSkin C27 | ApplyTo
 ShapeFactory C107 | CreateAvatar,CreateCircle,CreateHalo,CreateRaisedSurface,CreateRounded,HideDefaultParts,InsertBehindContent
 SkinState C22 | Show
 TextStyle R53 | ApplyTo,CreateFixedWidthLabel
-TextStyleCatalog C196
+TextStyleCatalog C218
 TextureFiles C17 | Load
 ThemeInitializer C44 | Initialize
 ## Bastion.Contracts

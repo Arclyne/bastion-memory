@@ -3,7 +3,7 @@ tipo: decision
 id: D-098j
 fecha: 2026-11-27
 autor: jose
-estado: vigente
+estado: reemplazada en parte por D-330j
 tema: seguridad
 ---
 # D-098j · El segundo factor usa una app autenticadora en una pantalla aparte
