@@ -14,5 +14,7 @@ grupo: construir
 - tras un reinicio con los dos fuera, el juego culpa al jugador 1 porque el empate lo decide el orden de turno (`Bastion.Domain/Matches/Match.cs:214-215, 643-650`): «Ninguno de los dos volvió a tiempo.»
 - un cierre que sí se guardó pero se reportó como fallido se reintenta completo: con jugada final la base la rechaza cada minuto; sin jugada suma otra vez partida y elo (`Bastion.Server.Application/Matches/Closure/MatchCloser.cs:51-58, 242-264, 279-292`). Viene de CU-18 EX-02.
 - textos propuestos: Claude eligió, sin aprobar. T-63a prueba los avisos de sanción, no este texto.
+- precisión (segunda revisión, caso 07, confirmada por Fable): con una sanción, el rival ve «{0} se desconectó.» solo si el sancionado ya estaba ausente (`Bastion.Client/Screens/Matches/Closure/MatchEndViewModel.cs:189-191`); si estaba conectado ve «{0} abandonó la partida.».
+- otro texto (segunda revisión, caso 08): en partida privada, la confirmación de abandono muestra primero «Calculando cuánto elo perderías...» (`MatchAbandonmentViewModel.cs:136`) antes de «Partida privada: no cambia el elo ni las estadísticas de nadie.»; un invitado no tiene elo.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
 - bloqueada por: nada

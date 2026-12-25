@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): al cerrar una sesión (contraseña, bloqueo, sanción, vencimiento) el servidor corta su canal; ese equipo vuelve al inicio con «Tu sesión terminó» y el que conserva la sesión se vuelve a suscribir.
 - código (desde `bastion/src/`): `Bastion.Server.Application/Accounts/Passwords/PasswordChangeService.cs:58-60, 159-164`; `Bastion.Server.Host/Sessions/NotificationChannelRegistry.cs:432-436`.
 - relacionado: T-20j (cerrar sesiones al bloquear), T-37a.
+- más (segunda revisión, caso 42, confirmado por Fable, media en lo social): al vencer las 24 h no corre nada (el vencimiento es solo una comparación y `KeepAlive` está vacío), así que el equipo sigue recibiendo el chat general y los privados, y sus amigos lo ven «Conectado», mientras el menú siga abierto (`Bastion.Server.Host/Sessions/SessionService.cs:41-59`; `NotificationChannelRegistry.cs:106-108, 117-145, 432-468`; `Bastion.Domain/Sessions/Session.cs:18, 54-57`).
 - hecho cuando: una sesión cerrada ya no recibe avisos; probado cambiando la contraseña con dos equipos
 - bloqueada por: nada

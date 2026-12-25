@@ -15,5 +15,7 @@ grupo: construir
 - «Estás buscando partida. Cancela la búsqueda primero.» sin panel ni botón: mostrar el panel, o «Sigues en la cola de búsqueda. Pulsa Buscar partida y luego Cancelar para salir.»
 - baja: si falla la creación de la partida, todos salen de la cola y pierden su espera; «Se canceló la búsqueda porque no respondiste a tiempo.» aunque el jugador respondió cerca del límite.
 - textos propuestos: Claude eligió, sin aprobar. Iniciar la búsqueda con tiempo agotado está en [[T-114j-huecos-preguntar-como-quedo-una-accion|T-114j]].
+- ojo (segunda revisión, caso 14): tras un corte corto la búsqueda puede seguir viva en el servidor; el texto propuesto «…se canceló tu búsqueda…» sería falso ahí. Ver [[T-212j-huecos-2-recuperar-la-busqueda-y|T-212j]].
+- más (segunda revisión, caso 33, confirmado por Fable, baja-media, común con el servidor caído): sin red, la búsqueda dice «La búsqueda de partida no está disponible en este momento.» en vez de culpar a la conexión (`MatchSearchViewModel.cs:365-368`).
 - hecho cuando: cada mensaje dice lo que pasó y qué puede hacer el jugador
 - bloqueada por: nada

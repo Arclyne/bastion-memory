@@ -13,5 +13,6 @@ grupo: construir
 - también: si el cliente se reconecta justo al crearse la partida, antes de que el servidor note la caída, el servidor lo cuenta como conectado; el aviso de partida encontrada se perdió y no aplica la regla de desconexión.
 - propuesta (Claude eligió, sin aprobar): reintentar la consulta con las mismas esperas que el resto, repetirla al reconectar en el menú y que esos rechazos ofrezcan «Volver a la partida» (lo pide CU-09).
 - código (desde `bastion/src/`): `Bastion.Client/Screens/Navigator.cs:114-121`; `Bastion.Client/Screens/MainMenu/MainMenuViewModel.cs:102-110, 131-137, 220-254`.
+- otro caso (segunda revisión, caso 13, confirmado por Fable): si el servidor cae entre guardar una partida y avisarla, tras el reinicio nadie la ve; con cuatro jugadores el reloj los saca uno a uno con elo (lo que decide D-289j), con dos sale tablas sin elo. CU-09 EX-05 pide ofrecer volver.
 - hecho cuando: un jugador con partida en curso siempre encuentra cómo volver; probado cortando la red al entrar
 - bloqueada por: nada

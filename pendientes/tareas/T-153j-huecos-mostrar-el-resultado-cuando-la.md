@@ -12,5 +12,6 @@ grupo: construir
 - qué pasa: si el aviso de fin no llegó y el jugador intenta mover, el cliente termina la partida sin ganador ni pantalla de fin: «Partida terminada». El botón «Salir de la partida» abre «Cuenta como derrota» y «Vas a perder elo.». CU-18 EX-03 pide mostrar el resultado leído del servidor.
 - propuesta (Claude eligió, sin aprobar): pedir el estado y mostrar la pantalla de fin; si no se puede, «La partida ya terminó. El resultado está en tu historial.» con «Ir al menú» en lugar de la confirmación de abandono.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/Matches/MatchPlayViewModel.cs:444-450, 623-627`; `Bastion.Client/Screens/Matches/MatchViewModel.cs:204-209`; `Bastion.Client/Screens/Matches/Abandonment/MatchAbandonmentViewModel.cs:60, 262-265, 321-325`.
+- para invitados (segunda revisión, caso 08, confirmado por Fable): la propuesta manda al historial, pero el invitado no tiene: el servidor se lo niega y ve «Esta opción es solo para cuentas registradas.»; tras cerrar el juego tampoco puede volver a su cuenta. Hace falta un texto aparte para invitados.
 - hecho cuando: una partida terminada sin aviso muestra su resultado o dice dónde verlo
 - bloqueada por: nada

@@ -11,4 +11,5 @@ grupo: estandar
 - qué hay que decidir: si `TwoFactorVerifier.SendEmailCode`, `IAccountService.SendLoginEmailCode`, `ITwoFactorService.SendRemovalEmailCode` y la cadena `EmailCodeNotSentReason` → `EmailCodeNotSentFault` → `EmailCodeNotSentException` cumplen [[D-315a-los-nombres-del-codigo-no-dicen|D-315a]], que prohíbe los `Send…` de algo que el jugador no envía.
 - qué se sabe: quien envía el correo es el juego; el registro conserva `SendVerificationCode`, `ResendVerificationCode`, `RecordVerificationSent` y `VerificationCodeDelivery.NotSent`, que el repaso de nombres no marcó. La alternativa era el verbo `Issue` (`IssueLoginEmailCode`), que el proyecto usa en `IssuedVerification`.
 - para Angel: la regla es suya. Jose aceptó dejar `Send…` hasta que Angel lo confirme.
+- actualización (segunda revisión, caso 30, rama del PR #120, confirmado por Fable): el lote 3 ya está hecho en la rama con los nombres `Send…`; esta pregunta ya no lo bloquea, solo queda un posible renombrado antes de unir el PR.
 - bloquea: el lote 3 del código por correo.

@@ -7,6 +7,7 @@ estado: pendiente
 grupo: estandar
 ---
 # T-22j · Quitar las repeticiones del segundo factor
+- estado con el PR #120 (segunda revisión, caso 30, rama del PR #120, confirmado por Fable): resuelta en parte; el cliente comparte validación y texto (`Bastion.Client/Screens/TwoFactorCodeEntry.cs:11-51`), pero en el servidor siguen repetidos los `catch`, `RejectPassword`, `FindAccount`, la escritura de la bitácora y un inicio nuevo en `TwoFactorVerifier.cs:92-95, 121-124, 154-157`.
 - hecho cuando: el código repetido del segundo factor queda en un solo lugar (E-46, §4.4.1):
   - `RejectPassword` y la escritura de `AccessLog`, hoy copiados en `LoginService`, `TwoFactorSettingsService` y `TwoFactorVerifier`;
   - `FindAccount`, en el verificador y en Ajustes;

@@ -15,5 +15,7 @@ grupo: construir
 - en el diálogo del segundo factor dice «Tu sesión terminó. Inicia sesión de nuevo.» pero no lo saca.
 - cada activación crea una llave nueva con la misma etiqueta y nada dice que hay que borrar la entrada vieja de la app; no se comprobó cómo trata Google Authenticator dos entradas con el mismo nombre.
 - relacionado: T-20j (el bloqueo desde el segundo factor no cierra sesiones), T-26j.
+- más (segunda revisión, caso 24, confirmado por Fable): si otra persona bloquea la cuenta con el diálogo abierto, el dueño lee «Demasiados intentos…» sin haber fallado y la entrada recién escaneada queda inútil porque al reintentar se genera otra llave (`TwoFactorVerifier.cs:77-85`). Con la sesión cerrada desde fuera, la salida real es «Cerrar sesión» en el mismo panel y el texto no la nombra; al desactivar a medias el segundo factor sigue activo, así que el texto debe depender de la dirección (no decir «borra la entrada» al desactivar).
+- más (segunda revisión, caso 26, confirmado por Fable, baja): «La verificación en dos pasos quedó desactivada.» podría decir que ya se puede borrar la entrada de Bastión de la app (`TwoFactorSettingsViewModel.cs:427-433`).
 - hecho cuando: cada mensaje dice lo que pasó y qué puede hacer el jugador
 - bloqueada por: nada

@@ -16,5 +16,6 @@ grupo: construir
 - falla justo después de crear la cuenta y luego «nombre ocupado» por su propia cuenta (raro).
 - al invitado se le promete volver a iniciar sesión (sanción con fecha, sesión terminada) y un invitado no puede.
 - textos propuestos: Claude eligió, sin aprobar. El segundo paso que no revisa la sanción ya está en T-21j.
+- cambia con el PR #120 (segunda revisión, caso 30, rama del PR #120, confirmado por Fable): «Se acabó el tiempo» sale también al pedir y al verificar el código del correo (`TwoFactorVerifier.cs:190-204`; `TwoFactorSettingsService.cs:229-242`).
 - hecho cuando: cada mensaje dice lo que pasó y qué puede hacer el jugador
 - bloqueada por: nada

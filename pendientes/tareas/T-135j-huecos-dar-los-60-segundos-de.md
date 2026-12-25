@@ -11,5 +11,6 @@ grupo: construir
 - gravedad: media
 - qué pasa: un corte breve lo saca de la sala al instante, aunque CU-10 pide esperar 60 s y conservar la plaza. Si el cliente se reconecta antes de que el servidor note la caída, el servidor lo sigue teniendo en la sala pero su pantalla dice «Saliste de la sala porque se perdió la conexión.»
 - propuesta (Claude eligió, sin aprobar): esperar los 60 s; mientras, «Se perdió la conexión. Estamos comprobando si sigues en la sala.»; al reconectar, preguntar por la sala y por la partida en curso.
+- otra parte (segunda revisión, caso 14, confirmado por Fable, media): tras un corte corto, el miembro ve «Saliste de la sala porque se perdió la conexión.», la pantalla tira los avisos de la sala y «Salir» exige estar en sala, así que no tiene cómo salir: lee «Ya estás en una sala.» o «Sal de tu sala privada antes de buscar partida.» (`PrivateRoomViewModel.cs:527, 867-870, 961-975`). La causa común (el servidor no limpia al reemplazar la suscripción) es [[T-212j-huecos-2-recuperar-la-busqueda-y|T-212j]].
 - hecho cuando: un corte breve no saca al jugador de la sala y la pantalla coincide con el servidor
 - bloqueada por: nada
