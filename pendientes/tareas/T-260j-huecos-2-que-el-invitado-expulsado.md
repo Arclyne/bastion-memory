@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): según [[Q-38j-huecos-2-como-frenar-al-invitado|Q-38j]] (cómo frenar al invitado que vuelve): vetar también por la dirección de quien entró como invitado, o ajustar el texto a lo que el juego puede cumplir.
 - código (desde `bastion/src/`): `Bastion.Domain/Rooms/WaitingRoom.cs:13, 58-61, 126, 185`; `Bastion.Server.Application/Rooms/RoomRegistry.cs:363-367, 377, 390-400`; `Accounts/Guests/GuestEntryService.cs:53, 89-95`; `Bastion.Domain/Accounts/GuestPolicy.cs:10`; `Bastion.Client/Screens/MainMenu/Rooms/KickPlayerDialogView.cs:26`.
 - relacionado: [[T-137j-huecos-avisar-y-vetar-bien-al|T-137j]], [[T-183j-huecos-2-que-un-invitado-sancionado|T-183j]].
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#124, sin fusionar: el anfitrión lee que el veto es de esa cuenta. Falta: el texto del expulsado.
 - hecho cuando: el texto de expulsión dice lo que el juego cumple, también con invitados
 - bloqueada por: [[Q-38j-huecos-2-como-frenar-al-invitado|Q-38j]]

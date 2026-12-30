@@ -5,8 +5,8 @@ nombre: Registrar cuenta
 prioridad: Must
 categoria: Obligatorio
 estado: con código
-decisiones: REQ D-02, REQ D-06, REQ D-25, D-109j, D-110j, D-111j, D-112j, D-113j, D-114j, D-252a
-verificado: 2026-11-28 (José: PR Arclyne/bastion#44 compilado, con sus pruebas y una prueba en vivo con dos clientes; main 034adc9 sigue sin este código); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego); 2026-12-08 (Claude de Angel: PR #83 en main d5ef255 por nombres; no se compiló ni se abrió el juego en el Mac); 2026-12-10 (Claude de José: solo la revisión del nombre de usuario, en main 59e9a42 que compila sin avisos; no se abrió el juego)
+decisiones: REQ D-02, REQ D-06, REQ D-25, D-109j, D-110j, D-111j, D-112j, D-113j, D-114j, D-252a, D-351j, D-353j, D-354j
+verificado: 2026-11-28 (José: PR Arclyne/bastion#44 compilado, con sus pruebas y una prueba en vivo con dos clientes; main 034adc9 sigue sin este código); 2026-11-29 (Claude de Angel: nombres en Arclyne/bastion main b3b1275 y mapa regenerado desde ese commit; no se compiló, no se corrieron las pruebas ni se abrió el juego); 2026-12-08 (Claude de Angel: PR #83 en main d5ef255 por nombres; no se compiló ni se abrió el juego en el Mac); 2026-12-10 (Claude de José: solo la revisión del nombre de usuario, en main 59e9a42 que compila sin avisos; no se abrió el juego); 2026-12-30 (Claude de José: el caso completo contra la rama del PR #123, compilada, con sus pruebas sin Docker y probada en el juego; main sigue sin esos cambios)
 ---
 # CU-02 · Registrar cuenta
 Fuente: `requisitos-bastion/casos/CU-02-registrar-cuenta.tex` (no se copia).
@@ -39,3 +39,5 @@ Para arrancar el servidor, cada computadora necesita:
 - la sección `Mail`. En Development basta el modo carpeta en `appsettings.Development.json`, que el repositorio ignora; el texto está en la descripción del PR.
 
 José lo probó en vivo el 2026-11-28 sobre la rama del PR, con el alta completa y una partida después; no se ha probado sobre main. Lo que faltó probar está en T-29j, lo pendiente en T-30j, y en español los textos dicen «nombre de usuario» (D-122a). `diseno/protocolo.md` aún no incluye `IRegistrationService`.
+
+Revisión completa de diciembre (Claude de José, 2026-12-30): siete lotes en el PR Arclyne/bastion#123, **abierto y sin fusionar**, que sale del #122. Cambia el teclado, los avisos, el reenvío del código (D-353j), el filtro de apodos (D-354j) y revisa la versión del juego antes de crear la cuenta (D-351j). No trae scripts. Queda por decidir el correo mal escrito (Q-44j). Documentos en `bastion2.0/context/revision-crear-cuenta/`.

@@ -14,5 +14,6 @@ grupo: construir
 - código (desde `bastion/src/`): `Bastion.Server.Application/Accounts/Passwords/PasswordChangeService.cs:58-60, 159-164`; `Bastion.Server.Host/Sessions/NotificationChannelRegistry.cs:432-436`.
 - relacionado: T-20j (cerrar sesiones al bloquear), T-37a.
 - más (segunda revisión, caso 42, confirmado por Fable, media en lo social): al vencer las 24 h no corre nada (el vencimiento es solo una comparación y `KeepAlive` está vacío), así que el equipo sigue recibiendo el chat general y los privados, y sus amigos lo ven «Conectado», mientras el menú siga abierto (`Bastion.Server.Host/Sessions/SessionService.cs:41-59`; `NotificationChannelRegistry.cs:106-108, 117-145, 432-468`; `Bastion.Domain/Sessions/Session.cs:18, 54-57`).
+- avance (2026-12-30, cotejado leyendo el código): resuelta en el código del PR Arclyne/bastion#122, sin fusionar; borrar esta tarea cuando se fusione. El corte por una sanción solo lo cubren pruebas.
 - hecho cuando: una sesión cerrada ya no recibe avisos; probado cambiando la contraseña con dos equipos
 - bloqueada por: nada

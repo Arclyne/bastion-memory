@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): que una falla de red en cualquier llamada del menú avise al menú, que muestre el velo y empiece los reintentos de una vez.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/MainMenu/MainMenuViewModel.cs:68, 159-175, 211-218`; `Bastion.Client.Networking/Notifications/NotificationClient.cs:304-312`; `Bastion.Client.Networking/Channels/ChannelLifecycle.cs:14`.
 - relacionado: [[T-132j-huecos-reconectar-el-menu-cuando-el|T-132j]], [[T-149j-huecos-no-abrir-la-partida-sin|T-149j]], [[T-231j-huecos-2-dar-salida-al-aviso|T-231j]].
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, sin fusionar: una llamada sin servidor pone el menú a reconectar. Falta: la primera llamada tras un corte espera 20 segundos.
 - hecho cuando: la primera llamada que falla por la red pone el menú en reconexión
 - bloqueada por: nada

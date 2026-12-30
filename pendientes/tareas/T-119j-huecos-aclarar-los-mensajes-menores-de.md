@@ -17,5 +17,6 @@ grupo: construir
 - al invitado se le promete volver a iniciar sesión (sanción con fecha, sesión terminada) y un invitado no puede.
 - textos propuestos: Claude eligió, sin aprobar. El segundo paso que no revisa la sanción ya está en T-21j.
 - cambia con el PR #120 (segunda revisión, caso 30, rama del PR #120, confirmado por Fable): «Se acabó el tiempo» sale también al pedir y al verificar el código del correo (`TwoFactorVerifier.cs:190-204`; `TwoFactorSettingsService.cs:229-242`).
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, sin fusionar: texto de la cuenta pendiente, «Se acabó el tiempo» solo cuando es cierto y textos propios del invitado (#124). Falta: «No hay conexión» sigue culpando al internet del jugador y «Tu sesión terminó» no dice que se cambió la contraseña.
 - hecho cuando: cada mensaje dice lo que pasó y qué puede hacer el jugador
 - bloqueada por: nada

@@ -13,5 +13,6 @@ grupo: proyecto
   - `ConnectedPlayer` gana `IsGuest` (`init`), que llena `SessionVerifier.Verify`.
   - El registro guarda qué cuentas son de invitado, y `Broadcast` y `CountListeners` las saltan.
   - Al registrar, reemplazar y quitar un canal, el conjunto de invitados se mantiene en orden.
+- avance (2026-12-30, cotejado leyendo el código): resuelta en el código del PR Arclyne/bastion#124, sin fusionar; borrar esta tarea cuando se fusione.
 - hecho cuando: un invitado suscrito no recibe `ChatMessageNotification` del chat global, el conteo de conectados del chat no lo incluye, y hay pruebas del registro de canales.
 - bloqueada por: nada. Va después de [[T-48j-construir-cu-03-en-ocho-lotes|T-48j]].

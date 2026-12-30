@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): tras unos intentos, mostrar «No pudimos reconectar.» con «Reintentar» y «Cerrar sesión», y que el velo diga cuándo es el próximo intento.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/MainMenu/MainMenuView.cs:923, 961-971`; `Controls/ModalLayer.cs:14-19`; `MainMenuViewModel.cs:28, 177-188, 211-218`.
 - relacionado: [[T-152j-huecos-dar-salida-a-volviendo-a|T-152j]] y [[T-185j-huecos-2-reintentar-la-vuelta-antes|T-185j]] (velos de la partida).
+- avance (2026-12-30, cotejado leyendo el código): resuelta en el código del PR Arclyne/bastion#122, sin fusionar; borrar esta tarea cuando se fusione.
 - hecho cuando: el jugador con el servidor caído puede salir del menú o cerrar sesión sin cerrar el juego
 - bloqueada por: nada

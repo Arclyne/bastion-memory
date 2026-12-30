@@ -13,5 +13,6 @@ grupo: construir
 - qué piden los casos de uso: CU-21, CU-24 y CU-27 EX-01 y casi todos los demás (CU-01, 02, 07, 08, 22, 25, 26) piden mostrar el identificador. En el vault solo está para el registro ([[T-30j-pendientes-menores-del-registro|T-30j]]) y el cierre de partida ([[T-141j-huecos-mostrar-bien-el-cierre-pendiente|T-141j]], [[D-117a-el-cierre-que-falla-se-reintenta|D-117a]]).
 - propuesta (Claude eligió, sin aprobar): que `ServerErrorException` lleve el identificador y que los textos de falla técnica tengan una segunda línea «Código de incidencia: {0}».
 - código (desde `bastion/src/`): `Bastion.Server.Host/Common/ServiceFailureHandler.cs:59-63`; `Bastion.Client.Networking/Channels/ServiceFailureTranslator.cs:18`; `Bastion.Client/Program.cs:47-55`.
+- avance (José, 2026-12-29): descartado en el inicio de sesión y el registro ([[D-352j-los-avisos-de-cuenta-no-dan|D-352j]]); sin decidir en las demás pantallas.
 - hecho cuando: toda falla técnica muestra el identificador que pide su caso de uso
 - bloqueada por: nada

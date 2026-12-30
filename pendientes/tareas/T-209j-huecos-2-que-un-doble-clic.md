@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): ignorar clics en la pantalla de revisión durante un instante tras mostrarla, o poner «Crear cuenta» en otro lugar.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/Registration/RegistrationViewModel.cs:253, 324-357, 396-413, 777-793`; `RegistrationView.cs:105-124, 511-526`.
 - relacionado: [[T-171j-huecos-2-que-cerrar-un-dialogo|T-171j]] (mismo patrón del segundo clic).
+- avance (2026-12-30, cotejado leyendo el código): resuelta en el código del PR Arclyne/bastion#123, sin fusionar; borrar esta tarea cuando se fusione.
 - hecho cuando: un doble clic en «Siguiente» nunca envía la cuenta
 - bloqueada por: nada

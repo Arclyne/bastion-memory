@@ -17,3 +17,5 @@ Recomendación de Claude (sin aprobar): A en los chats y B en el apodo, porque e
 Qué se sabe (segunda revisión de huecos, caso 36, confirmado por Fable leyendo main 42f324ec): `Bastion.Domain/Chat/ChatWordFilter.cs:18-22`; la lista son 8 términos de prueba (`bastion/database/03_insert_test_data.sql:57-65`); los enlaces del perfil no pasan por el filtro.
 
 Bloquea: T-239j.
+
+Respondida en parte (José, 2026-12-30): el apodo usa la forma estricta de [[D-354j-el-filtro-de-apodos-reconoce-la|D-354j]]. Sigue abierto el chat.

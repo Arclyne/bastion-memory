@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): que el servidor compare la versión al iniciar sesión, registrarse o entrar como invitado y responda un rechazo propio con el texto «Hay una versión nueva del juego. Actualízalo para seguir jugando.».
 - código (desde `bastion/src/`): `Bastion.Client.Networking/Channels/DeviceIdentity.cs:22-26`; `Bastion.Domain/Sessions/Session.cs:21`; `Bastion.Server.Application/Sessions/SessionVerifier.cs:68-85`; `Bastion.Client.Networking/Channels/ServiceFailureTranslator.cs:14-21`.
 - con el PR #120 (segunda revisión, caso 30, rama del PR #120, confirmado por Fable): un cliente nuevo contra un servidor viejo vería «Algo salió mal. Vuelve a intentarlo.» (`Channels/ServiceFailureTranslator.cs:18`; `LoginCodeViewModel.cs:313-317`); falta comprobar qué devuelve CoreWCF ante una operación desconocida.
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, sin fusionar: el servidor exige la versión 0.2.0 ([[D-351j-el-servidor-rechaza-los-juegos-con|D-351j]]). Falta: un juego nuevo contra un servidor viejo.
 - hecho cuando: un cliente viejo lee que debe actualizar
 - bloqueada por: nada

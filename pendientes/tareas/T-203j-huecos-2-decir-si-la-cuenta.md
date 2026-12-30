@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): que el servidor distinga «no se creó nada» de «la cuenta existe», y un texto para cada caso.
 - código (desde `bastion/src/`): `Bastion.Server.Application/Registrations/AccountRegistrationService.cs:79-94, 191-204, 405-426`; `Bastion.Server.Adapters/Persistence/UnitOfWork.cs:124-143`; `Bastion.Client/Screens/Registration/RegistrationViewModel.cs:838-847`; `EmailVerificationViewModel.cs:181-191`.
 - relacionado: [[T-119j-huecos-aclarar-los-mensajes-menores-de|T-119j]] (falla justo después de crear la cuenta), [[T-199j-huecos-2-decir-que-solo-sirve|T-199j]].
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#123, sin fusionar: si la cuenta se creó y falló el correo, lo dice y ofrece reenviar. Falta: cualquier otro error del servidor manda a revisar un correo que quizá no salió.
 - hecho cuando: tras una falla al registrarse, el jugador sabe si tiene cuenta y qué hacer
 - bloqueada por: nada

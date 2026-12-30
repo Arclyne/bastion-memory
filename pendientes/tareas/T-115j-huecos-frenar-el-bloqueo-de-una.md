@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): según la pregunta; el aviso de bloqueo podría decir «Hubo varios intentos fallidos en tu cuenta. Si no fuiste tú, cambia tu contraseña cuando entres.»
 - código (desde `bastion/src/`): `Bastion.Domain/Accounts/LockoutPolicy.cs:7-27`; `Bastion.Server.Application/Accounts/Login/LoginService.cs:71-80`; `Bastion.Server.Host/Accounts/AccountService.cs:42-56`.
 - relacionado: T-100j (el código por correo no se envía con la cuenta bloqueada).
+- avance (José, 2026-12-29): descartados el límite por dirección ([[D-343j-el-inicio-de-sesion-no-lleva|D-343j]]) y explicar el bloqueo en el aviso ([[D-352j-los-avisos-de-cuenta-no-dan|D-352j]]). Queda aceptar el riesgo o la salida por correo.
 - hecho cuando: hay una decisión y lo que se cambie queda probado
 - bloqueada por: [[Q-28j-huecos-que-hacer-con-el-bloqueo|Q-28j]]

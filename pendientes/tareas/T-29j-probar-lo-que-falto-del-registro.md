@@ -13,3 +13,4 @@ grupo: probar
   - se vio el servidor caído con «Reintentar» y la conexión perdida;
   - se vieron un código vencido y el tercer código equivocado.
 - bloqueada por: nada. Las pruebas automáticas cubren estos casos. La prueba en vivo del 2026-11-28 cubrió el resto (bitácora de ese día).
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#123, sin fusionar: se vieron en el juego el correo en uso y las sugerencias de apodo. Falta: un correo real por SMTP, un menor de edad, el servidor caído con «Reintentar», el código vencido y el tercer código equivocado.

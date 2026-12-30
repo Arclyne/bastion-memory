@@ -17,5 +17,6 @@ grupo: construir
 - relacionado: T-20j (el bloqueo desde el segundo factor no cierra sesiones), T-26j.
 - más (segunda revisión, caso 24, confirmado por Fable): si otra persona bloquea la cuenta con el diálogo abierto, el dueño lee «Demasiados intentos…» sin haber fallado y la entrada recién escaneada queda inútil porque al reintentar se genera otra llave (`TwoFactorVerifier.cs:77-85`). Con la sesión cerrada desde fuera, la salida real es «Cerrar sesión» en el mismo panel y el texto no la nombra; al desactivar a medias el segundo factor sigue activo, así que el texto debe depender de la dirección (no decir «borra la entrada» al desactivar).
 - más (segunda revisión, caso 26, confirmado por Fable, baja): «La verificación en dos pasos quedó desactivada.» podría decir que ya se puede borrar la entrada de Bastión de la app (`TwoFactorSettingsViewModel.cs:427-433`).
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, sin fusionar: con la sesión terminada, el diálogo del segundo factor lleva al inicio; explicar el bloqueo se descartó ([[D-352j-los-avisos-de-cuenta-no-dan|D-352j]]). Siguen igual los puntos de la contraseña y los de la entrada vieja en la app.
 - hecho cuando: cada mensaje dice lo que pasó y qué puede hacer el jugador
 - bloqueada por: nada

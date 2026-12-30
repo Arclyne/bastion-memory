@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): reintentar la consulta con las mismas esperas que el resto, repetirla al reconectar en el menú y que esos rechazos ofrezcan «Volver a la partida» (lo pide CU-09).
 - código (desde `bastion/src/`): `Bastion.Client/Screens/Navigator.cs:114-121`; `Bastion.Client/Screens/MainMenu/MainMenuViewModel.cs:102-110, 131-137, 220-254`.
 - otro caso (segunda revisión, caso 13, confirmado por Fable): si el servidor cae entre guardar una partida y avisarla, tras el reinicio nadie la ve; con cuatro jugadores el reloj los saca uno a uno con elo (lo que decide D-289j), con dos sale tablas sin elo. CU-09 EX-05 pide ofrecer volver.
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, sin fusionar: la consulta al entrar se repite hasta tener respuesta; hay tarjeta y aviso para volver a la partida. Falta: la tarjeta no sale si el menú ya estaba abierto, y crear sala o unirse con código no ofrecen volver.
 - hecho cuando: un jugador con partida en curso siempre encuentra cómo volver; probado cortando la red al entrar
 - bloqueada por: nada

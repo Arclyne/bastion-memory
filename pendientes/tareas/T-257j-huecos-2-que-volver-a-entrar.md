@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): hacer en serie la suscripción y la vuelta a la partida en el menú, como ya hace la reconexión dentro de la partida; arregla también [[T-149j-huecos-no-abrir-la-partida-sin|T-149j]].
 - código (desde `bastion/src/`): `Bastion.Client/Screens/Navigator.cs:114-121`; `Screens/MainMenu/MainMenuViewModel.cs:131-144, 246-249, 284`; `Bastion.Server.Host/Sessions/NotificationChannelRegistry.cs:450-467`; `MatchConnectionWatcher.cs:66-73`; `MatchConnectionService.cs:128-148, 210-218`; `MatchCloser.cs:92-110`; para comparar, `MatchConnectionViewModel.cs:333-338`.
 - relacionado: [[T-227j-huecos-2-casos-menores-del-canal|T-227j]] (misma inversión para la presencia), [[T-212j-huecos-2-recuperar-la-busqueda-y|T-212j]].
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, sin fusionar: la partida se asocia al equipo que vuelve. Falta: una conexión que tarda más de tres segundos y sí llega puede dejar al juego sin avisos.
 - hecho cuando: volver a entrar con una partida en curso deja al jugador conectado en ella en cualquier orden de llegada
 - bloqueada por: nada
