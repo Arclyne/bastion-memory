@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): ante un fallo al guardar, consultar si la partida quedó escrita; si existe, avisar la partida encontrada en lugar del fallo.
 - código (desde `bastion/src/`): `Bastion.Server.Application/Matchmaking/RankedMatchCreator.cs:72-76, 92`; `MatchmakingPool.cs:124-127`; `Rooms/RoomRegistry.cs:209-226`; `Rooms/PrivateMatchCreator.cs:43-50`; `Bastion.Domain/Rooms/Room.cs:69-76, 102-108`; `Bastion.Server.Adapters/AdaptersRegistration.cs:45, 103-106`.
 - relacionado: [[T-113j-huecos-reintentar-la-vuelta-a-la|T-113j]] (sin botón para volver a la partida).
+- avance (2027-01-01, comprobado con una base real): la clasificatoria está resuelta en la rama local `match-search-keep-place` de Jose, sin subir ([[D-375j-si-la-partida-no-se-guarda|D-375j]]). Falta la partida privada.
 - hecho cuando: una partida que quedó guardada nunca se anuncia como fallida
 - bloqueada por: nada

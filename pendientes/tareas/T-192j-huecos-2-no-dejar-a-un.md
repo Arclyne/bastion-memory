@@ -16,5 +16,6 @@ grupo: construir
 - relacionado: [[T-130j-huecos-cancelar-la-busqueda-solo-cuando|T-130j]], [[T-131j-huecos-no-buscar-otro-modo-con|T-131j]].
 - variante con sanción (segunda revisión, caso 16, confirmado por Fable, media, muy raro): si la sanción cae entre emparejar y guardar la partida, ni la salida de la cola ni el abandono por sanción encuentran al sancionado y la partida se crea igual; él evita la pena de abandono y, si cortó antes de guardar, el rival espera el reloj completo (`Bastion.Server.Host/Reports/ReportService.cs:107`; `Matches/Abandonment/MatchAbandonmentService.cs:55-59`). El mismo arreglo de raíz lo cubre si la sanción también pasa por el candado común.
 - avance (2027-01-01): en la rama local `match-search-latest-choice` de Jose la búsqueda revisa otra vez la sala y la partida después de entrar a la cola ([[D-373j-la-ultima-busqueda-reemplaza-a-la|D-373j]]). Falta lo mismo del lado de las salas, los retos pendientes y la variante con sanción.
+- avance (2027-01-01): los emparejados ya no salen de la cola antes de que exista su partida (rama local `match-search-keep-place`, [[D-375j-si-la-partida-no-se-guarda|D-375j]]).
 - hecho cuando: un jugador nunca está a la vez en sala, en cola o en dos partidas
 - bloqueada por: nada
