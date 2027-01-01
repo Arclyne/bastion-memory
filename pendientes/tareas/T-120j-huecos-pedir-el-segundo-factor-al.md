@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): pedir el código del segundo factor si está activo, y avisar por correo al cambiar la contraseña y al activar el segundo factor.
 - código (desde `bastion/src/`): `Bastion.Server.Application/Accounts/Passwords/PasswordChangeService.cs:43-64`; `Bastion.Server.Application/Accounts/TwoFactor/TwoFactorSettingsService.cs:68-77, 111-120`.
 - relacionado: T-36a (aviso por correo al cambiar la contraseña), T-100j.
+- avance (2026-12-31, cotejado leyendo el código): resuelto en parte en los PR Arclyne/bastion#125 y #126, sin fusionar: llega un correo al cambiar la contraseña y al activar el segundo factor. Falta decidir si se pide el código; Claude recomienda verlo con Angel porque cambia CU-04.
 - hecho cuando: quien tiene la sesión y la contraseña no puede quitarle la cuenta a un dueño con segundo factor sin que se entere
 - bloqueada por: nada

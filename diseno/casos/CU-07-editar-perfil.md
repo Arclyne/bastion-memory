@@ -5,8 +5,8 @@ nombre: Editar el perfil y las preferencias
 prioridad: Must
 categoria: Obligatorio
 estado: parcial
-decisiones: D-118a, D-119a, D-123a, D-124a, D-125a, D-129a, D-130a, D-230a
-verificado: 2026-11-30 (Claude de Angel: nombres de tipos en Arclyne/bastion@cfc35ae, que compila y pasa las pruebas; el caso no se leyó completo ni se abrió el juego); 2026-12-10 (Claude de José: solo el idioma de la cuenta, en main 59e9a42 que compila sin avisos; no se abrió el juego)
+decisiones: D-118a, D-119a, D-123a, D-124a, D-125a, D-129a, D-130a, D-230a, D-363j, D-364j, D-365j, D-366j
+verificado: 2026-11-30 (Claude de Angel: nombres de tipos en Arclyne/bastion@cfc35ae, que compila y pasa las pruebas; el caso no se leyó completo ni se abrió el juego); 2026-12-10 (Claude de José: solo el idioma de la cuenta, en main 59e9a42 que compila sin avisos; no se abrió el juego); 2026-12-31 (Claude de José: rama del PR Arclyne/bastion#127, compilada, con sus pruebas y probada en el juego; main sigue sin esos cambios)
 ---
 # CU-07 · Editar el perfil y las preferencias
 Fuente: `requisitos-bastion/casos/CU-07-editar-perfil.tex` (no se copia).
@@ -36,3 +36,5 @@ El idioma se cambia solo en Ajustes (D-129a). Los dibujos de los iconos y la fot
 Desde el PR Arclyne/bastion#110 (main 59e9a42, 2026-12-10) el idioma elegido en Ajustes también se guarda en la cuenta con `IAccountSettingsService.ChangePreferredLanguage`, para que el juego abra en ese idioma en cualquier computadora; los invitados también pueden cambiarlo, y un código que el juego no ofrece da `UnsupportedLanguageFault`. Compila y tiene pruebas; nadie lo ha probado en el juego.
 
 Los enlaces solo aceptan redes de una lista (D-230a, reemplaza la lista de acortadores de D-125a); está en un parche sin aplicar en main.
+
+Revisión de diciembre, PR Arclyne/bastion#127, sin fusionar: no se puede guardar un perfil que no cargó, el aviso dice qué se guardó (D-363j), el servidor vuelve a escribir la foto (D-364j), los enlaces se completan solos (D-365j), gana el último equipo que guarda (D-366j) y el idioma se puede reintentar. La foto ya se probó en el juego.

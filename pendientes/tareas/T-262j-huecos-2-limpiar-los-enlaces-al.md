@@ -12,5 +12,6 @@ grupo: construir
 - qué pasa: al abrir la tarjeta de perfil de B después de la de A, la tarjeta reinicia apodo, icono, foto y acciones, pero no los enlaces, ni siquiera al cerrarla. Se ven un instante los enlaces de A con el apodo de B, y si la carga de B falla se quedan junto a «Este jugador ya no está disponible.» o «No pudimos cargar el perfil. Inténtalo de nuevo en un momento.»; el clic sigue vivo y abre la dirección de A (el diálogo sí muestra la dirección antes de abrir). Contradice CU-08 FA-03 paso 3 y POST-03.
 - propuesta (Claude eligió, sin aprobar): limpiar los enlaces en `OpenFor` y en `Close`, y mostrar la fila solo cuando el perfil cargó.
 - código (desde `bastion/src/Bastion.Client/Screens/MainMenu/`): `Profile/PlayerCardViewModel.cs:213-219, 233-237, 414-420`; `Profile/PlayerCardView.cs:145, 198`.
+- avance (2026-12-31, cotejado leyendo el código): resuelta en el código del PR Arclyne/bastion#128, sin fusionar; borrar esta tarea cuando se fusione.
 - hecho cuando: la tarjeta de un jugador nunca muestra datos de otro
 - bloqueada por: nada

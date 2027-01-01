@@ -15,5 +15,6 @@ grupo: construir
 - código (desde `bastion/src/`): `Bastion.Server.Adapters/Persistence/Configurations/AccountConfiguration.cs:45`; `Bastion.Server.Application/Accounts/TwoFactor/TwoFactorSettingsService.cs:56-76`; `TwoFactorVerifier.cs:106-113`; `Bastion.Domain/Accounts/Account.cs:275, 290-293`; `database/09_add_two_factor_key.sql:56-58`.
 - relacionado: [[T-109j-cerrar-dos-huecos-del-paso-del|T-109j]], [[T-207j-huecos-2-que-abandonar-la-activacion|T-207j]]. El código por correo (PR #120) daría una salida; revisarlo en el caso 30.
 - con el PR #120 (segunda revisión, caso 27, rama del PR #120, confirmado por Fable): hay salida; el jugador entra con el código del correo y quita la app (hace falta el buzón). Baja a media si se une el PR.
+- avance (2026-12-31, cotejado leyendo el código): resuelta en el código del PR Arclyne/bastion#126, sin fusionar; borrar esta tarea cuando se fusione.
 - hecho cuando: dos activaciones a la vez nunca dejan una llave distinta a la que el jugador confirmó
 - bloqueada por: nada

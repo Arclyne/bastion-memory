@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): mostrar en el diálogo la hora de vencimiento o una cuenta regresiva, como en el inicio de sesión.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/MainMenu/Security/TwoFactorSettingsViewModel.cs:324-328, 405-410`; `Screens/Login/LoginCodeViewModel.cs:39-41` (para comparar); `Bastion.Server.Application/Accounts/TwoFactor/TwoFactorVerifier.cs:39-40, 51, 125-129`.
 - relacionado: [[T-26j-pendientes-menores-del-segundo-factor|T-26j]] (cuenta regresiva), [[T-124j-huecos-aclarar-los-mensajes-menores-de|T-124j]] (entrada vieja en la app).
+- avance (2026-12-31, cotejado leyendo el código): resuelta en el código del PR Arclyne/bastion#126, sin fusionar; borrar esta tarea cuando se fusione.
 - hecho cuando: el diálogo de Ajustes dice cuánto tiempo queda para escribir el código
 - bloqueada por: nada

@@ -13,5 +13,6 @@ grupo: construir
 - qué pide: CU-02 RN-03 (ni apodo ni correo). D-121a dejó al cliente sin el correo (Claude eligió, sin aprobar) pero no decidió el texto.
 - propuesta (Claude eligió, sin aprobar): una cuarta regla visible «Sin tu correo», o que el servidor diga qué regla falló.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/MainMenu/Settings/PasswordChangeViewModel.cs:242, 250, 275-279`; `PasswordChangeDialogView.cs:101-109`; `Bastion.Server.Application/Accounts/Passwords/PasswordChangeService.cs:112-118`; `Bastion.Domain/Accounts/PasswordPolicy.cs:34-37`.
+- avance (2026-12-31, cotejado leyendo el código): resuelta en el código del PR Arclyne/bastion#125, sin fusionar; borrar esta tarea cuando se fusione.
 - hecho cuando: el jugador sabe qué regla rompió su contraseña nueva
 - bloqueada por: nada

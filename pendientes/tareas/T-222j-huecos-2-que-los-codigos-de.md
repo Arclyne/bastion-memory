@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): que los fallos al activar solo invaliden el paso, sin sumar al bloqueo; y que la etiqueta de la llave sea distinta en cada intento (por ejemplo con la fecha).
 - código (desde `bastion/src/`): `Bastion.Server.Application/Accounts/TwoFactor/TwoFactorVerifier.cs:39-40, 141-158`; `TwoFactorSettingsService.cs:68-77, 170-175`; `Bastion.Domain/Accounts/LockoutPolicy.cs:7-27`; `Bastion.Server.Adapters/Security/TotpTwoFactorProvider.cs:92-98`.
 - relacionado: [[T-124j-huecos-aclarar-los-mensajes-menores-de|T-124j]] (entradas viejas en la app), [[D-342j-los-codigos-equivocados-del-segundo-factor|D-342j]].
+- avance (2026-12-31, cotejado leyendo el código): con el PR Arclyne/bastion#125, sin fusionar, la contraseña correcta que se pide al empezar borra los errores, así que equivocarse nueve veces al activar ya no bloquea. Solo bloquea si además hay fallos de otro equipo, y entonces cierra las sesiones ([[D-362j-bloquearse-con-codigos-en-ajustes-tambien|D-362j]]). Falta que la etiqueta de la llave cambie en cada intento.
 - hecho cuando: equivocarse al probar el código al activar nunca bloquea la cuenta
 - bloqueada por: nada

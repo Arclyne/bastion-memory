@@ -1,0 +1,14 @@
+---
+tipo: tarea
+id: T-278j
+fecha: 2026-12-31
+autor: jose
+estado: pendiente
+grupo: proyecto
+---
+# T-278j · Unir en orden los PR 125 a 128 y correr el script 26
+- porqué: siguen la misma cadena que los de la [[T-274j-unir-en-orden-los-cuatro-pr|T-274j]] y van después: Arclyne/bastion#125 (contraseña), #126 (dos pasos), #127 (perfil) y #128 (tarjeta y arreglos de la revisión general). Antes de unir cada uno hay que revisar que apunte a main.
+- cada quien corre en su base el script 26, además del 22 al 25, y actualiza juntos el servidor y el juego.
+- tres pruebas de partidas completas, que piden una base real, se rompen al unir el #121 y se arreglan al unir el #128. En GitHub nadie las corre.
+- hecho cuando: los cuatro están en main, las tareas marcadas «resuelta» se borraron, y el mapa y las fichas de CU-04 a CU-08 se actualizaron desde main.
+- bloqueada por: la T-274j.
