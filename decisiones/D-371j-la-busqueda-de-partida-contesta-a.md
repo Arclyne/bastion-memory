@@ -15,4 +15,4 @@ tema: interfaz
 - Enter presiona el botón principal de la ventana de buscar, de «¿Sigues ahí?» y de «Tienes una partida en curso». Con «Conexión perdida» encima, ni Enter ni Escape hacen nada.
 - Claude eligió (sin aprobar uno por uno, vistos en el juego): medio segundo sin aceptar clics al abrir la ventana de buscar; Escape no cierra «¿Sigues ahí?»; el cursor regresa a su campo al cerrarse la última ventana.
 - ojo: el último texto es cierto en todos los casos hasta que la búsqueda se recupere al reconectar (lote 5 de la misma propuesta). Por eso los lotes 2 a 5 van en el mismo PR.
-- dónde vive: rama local `match-search-form` de Jose, con commit y sin subir; va después del PR Arclyne/bastion#128. Detalle en `bastion2.0/context/revision-buscar-partida/02-propuesta.md`.
+- dónde vive: el PR Arclyne/bastion#129, abierto y sin fusionar (rama `match-search-form`); va después del #128. Detalle en `bastion2.0/context/revision-buscar-partida/02-propuesta.md`.

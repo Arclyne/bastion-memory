@@ -8,7 +8,7 @@ grupo: proyecto
 ---
 # Q-46j · Si el servidor sigue después de un error que nadie previó
 Qué hay que decidir (con Angel, porque toca los servicios de fondo y roza el estándar): Jose aprobó que una revisión que falla por algo no previsto se anote en la bitácora y que la siguiente corra igual. Falta el visto bueno de Angel.
-- A. Anotar y seguir (aprobada por Jose y ya en su rama local `match-search-background-failures`).
+- A. Anotar y seguir (aprobada por Jose y ya en el PR Arclyne/bastion#129, cuya descripción se lo pregunta a Angel).
 - B. `BackgroundServiceExceptionBehavior.Ignore`: una línea, pero el servicio que falló queda detenido sin que nada lo avise.
 - C. Dejar que el servidor se apague y que otro programa lo levante: arranca limpio, pero corta todas las partidas y hoy no hay quien lo levante.
 

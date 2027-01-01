@@ -14,4 +14,4 @@ tema: servidor
 - descartado: pedirle a .NET que ignore la falla (B) y dejar que otro programa levante el servidor (C).
 - visto con dos copias del servidor que fallan a pedido: con el código anterior se apaga en un segundo; con este lote la partida en curso siguió, los que buscaban esperaron y la bitácora guardó el tipo y el origen del error, sin su texto.
 - límite: si el error se repite, la bitácora recibe un mensaje por segundo. En vivo solo se provocó en la búsqueda; los otros cuatro tienen prueba automática.
-- dónde vive: rama local `match-search-background-failures` de Jose, con commit y sin subir. Detalle en `bastion2.0/context/revision-buscar-partida/09-lote-7-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#129, abierto y sin fusionar (rama `match-search-background-failures`). Detalle en `bastion2.0/context/revision-buscar-partida/09-lote-7-codigo.md`.

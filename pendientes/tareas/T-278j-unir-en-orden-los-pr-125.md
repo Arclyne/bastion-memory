@@ -6,9 +6,9 @@ autor: jose
 estado: pendiente
 grupo: proyecto
 ---
-# T-278j · Unir en orden los PR 125 a 128 y correr el script 26
-- porqué: siguen la misma cadena que los de la [[T-274j-unir-en-orden-los-cuatro-pr|T-274j]] y van después: Arclyne/bastion#125 (contraseña), #126 (dos pasos), #127 (perfil) y #128 (tarjeta y arreglos de la revisión general). Antes de unir cada uno hay que revisar que apunte a main.
-- cada quien corre en su base el script 26, además del 22 al 25, y actualiza juntos el servidor y el juego.
+# T-278j · Unir en orden los PR 125 a 129 y correr el script 26
+- porqué: siguen la misma cadena que los de la [[T-274j-unir-en-orden-los-cuatro-pr|T-274j]] y van después: Arclyne/bastion#125 (contraseña), #126 (dos pasos), #127 (perfil), #128 (tarjeta y arreglos de la revisión general) y #129 (buscar partida). Antes de unir cada uno hay que revisar que apunte a main.
+- cada quien corre en su base el script 26, además del 22 al 25, y actualiza juntos el servidor y el juego. En el #129 no hay aviso si se olvida: la versión sigue en 0.2.0, y «Cancelar» y «Sigo aquí» fallan.
 - tres pruebas de partidas completas, que piden una base real, se rompen al unir el #121 y se arreglan al unir el #128. En GitHub nadie las corre.
-- hecho cuando: los cuatro están en main, las tareas marcadas «resuelta» se borraron, y el mapa y las fichas de CU-04 a CU-08 se actualizaron desde main.
+- hecho cuando: los cinco están en main, las tareas marcadas «resuelta» se borraron, y el mapa y las fichas de CU-04 a CU-09 se actualizaron desde main.
 - bloqueada por: la T-274j.
