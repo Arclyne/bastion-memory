@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): no cobrar al turno el tiempo en que no se pudo guardar (reiniciar el inicio del turno como al arrancar); mientras dure, «El servidor no puede guardar jugadas en este momento. Tu reloj sigue corriendo.» o pausar el reloj.
 - código (desde `bastion/src/`): `Bastion.Server.Host/Common/ServiceFailureHandler.cs:88`; `Bastion.Server.Host/Matches/MatchClockBackgroundService.cs:41-51`; `Bastion.Server.Adapters/Persistence/Repositories/MatchRepository.cs:348-359`; `Bastion.Domain/Matches/Match.cs:219-235, 386-406`.
 - relacionado: D-091a.
+- avance (2027-01-01): si la base guardó la jugada y solo falló la respuesta, el servidor ya lo comprueba y avisa a los dos ([[D-390j-si-falla-el-guardado-de-una|D-390j]], rama local de Jose, sin subir). Falta lo principal: no cobrar el reloj mientras la base no guarda.
 - hecho cuando: una caída de la base no hace perder a nadie por tiempo
 - bloqueada por: nada
