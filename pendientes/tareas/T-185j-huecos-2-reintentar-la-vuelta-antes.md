@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): reintentar cada pocos segundos mientras corran los 60 s y decir en la capa cuánto queda.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/Matches/Connection/MatchConnectionViewModel.cs:31, 202, 380-397`; `Bastion.Client.Networking/Channels/ChannelLifecycle.cs:12`; `Connection/LostConnectionOverlay.cs:20-25`.
 - relacionado: [[T-152j-huecos-dar-salida-a-volviendo-a|T-152j]], [[T-146j-huecos-notar-a-tiempo-la-caida|T-146j]].
+- avance (2027-01-02, visto en el juego): resuelta en el PR Arclyne/bastion#133, abierto y sin fusionar ([[D-399j-el-juego-vuelve-solo-a-la|D-399j]]). Borrar esta tarea cuando se fusione.
 - hecho cuando: quien recupera la red dentro de los 60 s vuelve a su partida
 - bloqueada por: nada

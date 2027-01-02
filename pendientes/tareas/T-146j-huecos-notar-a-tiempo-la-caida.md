@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): notar la falta de señal de vida en unos 60 s, menos que el reloj más corto.
 - código (desde `bastion/src/`): `Bastion.Server.Host/Sessions/NotificationChannelRegistry.cs:106-108, 450-468`; `Bastion.Server.Host/ServiceBindings.cs:11, 33-36`; `Bastion.Contracts/Sessions/ISessionService.cs:25-26`; `Bastion.Server.Host/Matches/MatchClockBackgroundService.cs:58-59`; `Bastion.Domain/Matches/Match.cs:369-384`.
 - relacionado: D-278j, D-287j (la caída real no se probó).
+- avance (2027-01-02, visto en el juego): resuelta en el PR Arclyne/bastion#133, abierto y sin fusionar ([[D-402j-una-senal-cada-15-segundos-y|D-402j]]), falta Angel en la [[Q-33j-huecos-acortar-el-plazo-en-que|Q-33j]]. Borrar esta tarea cuando se fusione.
 - hecho cuando: probado en vivo quitando la red a un cliente: la tarjeta de ausencia sale a tiempo
 - bloqueada por: [[Q-33j-huecos-acortar-el-plazo-en-que|Q-33j]]
