@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): aplicar la respuesta de «volver» solo si su número de jugada no es menor que el que ya tiene la pantalla, o pedir el estado otra vez después de suscribirse.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/Matches/MatchPlayViewModel.cs:261-276, 395-400, 565`; `Matches/Connection/MatchConnectionViewModel.cs:300-301, 333-338, 351`; `Bastion.Client/Screens/Navigator.cs:119-120, 359-373`; `Bastion.Server.Application/Matches/Connection/MatchConnectionService.cs:85-113`.
 - relacionado: [[T-149j-huecos-no-abrir-la-partida-sin|T-149j]] (la suscripción y el «volver» corren a la vez), [[T-113j-huecos-reintentar-la-vuelta-a-la|T-113j]].
+- avance (2027-01-01, visto en el juego): resuelta en la rama local `match-state-refresh` de Jose, sin subir ([[D-389j-el-juego-pregunta-al-servidor-cuando|D-389j]]). Borrar esta tarea cuando se fusione.
 - hecho cuando: volver a la partida nunca deja un turno o un tablero más viejo que el del servidor
 - bloqueada por: nada

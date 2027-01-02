@@ -14,6 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): ignorar el clic del tablero en el mismo cuadro en que se cerró un diálogo, o soltar el peón elegido al abrir un diálogo.
 - código (desde `bastion/src/`): `Bastion.Client/BastionGame.cs:267-289`; `Platform/ScreenHost.cs:65-70`; `Screens/Matches/Abandonment/MatchAbandonmentViewModel.cs:147-157`; `Screens/Matches/MatchPlayViewModel.cs:152-158, 557-560`; `Screens/Matches/MatchView.cs:73-80`.
 - otro lugar (segunda revisión, caso 20, confirmado por Fable, baja): `Bastion.Client/Platform/ScreenHost.cs:38-53, 65-70` quita pantalla y diálogos en el mismo clic y no descarta el siguiente; en cuenta el segundo clic solo puede abrir «¿Cerrar sesión?», marcar campos vacíos, caer en la espera del reenvío o volver al inicio de sesión. Un arreglo común en `ScreenHost` cubriría también este caso; el doble clic del registro es [[T-209j-huecos-2-que-un-doble-clic|T-209j]].
-- avance (2027-01-01): resuelta en la rama local `match-board-input` de Jose, sin subir ([[D-387j-el-tablero-no-recibe-clics-ni|D-387j]]). En el juego se vio con un muro por colocar; falta verlo con el peón elegido. Borrar esta tarea cuando se fusione.
+- avance (2027-01-01): resuelta en la rama local `match-board-input` de Jose, sin subir ([[D-387j-el-tablero-no-recibe-clics-ni|D-387j]]). En el juego se vio con un muro por colocar y con el peón elegido. Borrar esta tarea cuando se fusione.
 - hecho cuando: ningún clic que cierra un diálogo llega al tablero; comprobado en el juego
 - bloqueada por: nada
