@@ -12,5 +12,6 @@ grupo: construir
 - qué pasa: en partidas de cuatro la regla del camino ignora los peones y no existe «pasar turno». Ejemplo en 9×9: A en e1 sin muros, B en e2, C en e3 y muros verticales en los surcos d1 y e1; A no puede moverse y los muros eran legales. Mientras corre su reloj nadie juega (hasta 10 minutos); A solo puede abandonar con castigo completo o perder por tiempo. Cada clic dice «No puedes mover ahí.» y el peón queda seleccionado sin casillas resaltadas.
 - propuesta (Claude eligió, sin aprobar): según la pregunta, y avisar «No tienes jugadas posibles: tu turno pasa.»
 - código (desde `bastion/src/`): `Bastion.Domain/Matches/Boards/PathPolicy.cs:51-58`; `Bastion.Domain/Matches/Moves/PawnMovePolicy.cs:25-46`; `Bastion.Domain/Matches/Match.cs:457-483, 850-864`; `Bastion.Client/Screens/Matches/MatchPlayViewModel.cs:152-156, 562-575`.
+- avance (2027-01-01, visto en el juego): resuelta en la rama local `match-skipped-turn` de Jose, sin subir ([[D-392j-el-turno-de-quien-no-tiene|D-392j]]). Borrar esta tarea cuando se fusione.
 - hecho cuando: la posición del ejemplo tiene una salida y una prueba de dominio
 - bloqueada por: [[Q-30j-huecos-que-hace-un-peon-que|Q-30j]]
