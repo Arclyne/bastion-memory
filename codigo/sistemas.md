@@ -20,7 +20,7 @@ Casos de uso del servidor y sus puertos: servicios (`LoginService`, `MatchSearch
 Implementa los puertos: EF Core sobre SQL Server (`Persistence`, configuraciones por entidad, repositorios), seguridad (`PasswordHasher`, `SessionTokenGenerator`, y para el segundo factor `AesGcmSecretProtector` y `Base32Encoder`), correo con MailKit (`Mail`, D-111j), código de sala (`RoomCodeGenerator`) y orden de turnos (`TurnOrderShuffler`). Las fotos de perfil se guardan en una carpeta del servidor (`ProfilePhotoFolder`, D-130a). Los errores de la base se traducen en un solo lugar (R-36, R-37).
 
 ## Bastion.Server.Host
-Arranque del servidor y raíz de composición. Servicios CoreWCF sobre net.tcp que traducen contratos a llamadas de aplicación y fallas tipadas; cada service recibe por constructor el puerto de la aplicación que usa (D-265j). Configuración en `appsettings.json` (`appsettings.Server.NetTcpPort`).
+Arranque del servidor y raíz de composición. Servicios CoreWCF sobre net.tcp que traducen contratos a llamadas de aplicación y fallas tipadas; cada service recibe por constructor el puerto de la aplicación que usa (D-265j). Configuración en `appsettings.json` (`appsettings.Server.NetTcpPort`). Antes de arrancar los servicios y abrir el puerto espera a la base (`DatabaseStartupWaiter`, D-333a).
 
 ## Bastion.Logging
 Biblioteca propia de la bitácora, usada por el Host y el cliente ([[D-292j-el-renderizador-de-la-bitacora-vive|D-292j]]). `SafeExceptionRenderer` escribe cada excepción en una línea corta, sin rutas, SQL ni datos del jugador (T-97j, D-291j, D-293j, D-294j).

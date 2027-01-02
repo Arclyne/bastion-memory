@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-11-29 (carpetas de Bastion.Client en Arclyne/bastion@6dfb198; índice del canvas de alta fidelidad leído, páginas sin revisar una por una salvo a02 y a03; el juego no se abrió); 2026-12-08 (Claude de Angel: carpetas de `Screens` en main d5ef255 tras los PR #79 a #86; no se abrió el juego)
+verificado: 2026-11-29 (carpetas de Bastion.Client en Arclyne/bastion@6dfb198; índice del canvas de alta fidelidad leído, páginas sin revisar una por una salvo a02 y a03; el juego no se abrió); 2026-12-08 (Claude de Angel: carpetas de `Screens` en main d5ef255 tras los PR #79 a #86; no se abrió el juego); 2026-12-21 (Claude de Angel: fondo del menú en la rama del PR #119, visto en el juego)
 ---
 # Interfaz
 
@@ -13,7 +13,7 @@ verificado: 2026-11-29 (carpetas de Bastion.Client en Arclyne/bastion@6dfb198; �
 |---|---|
 | `Login` | inicio de sesión sin tablilla sobre el tablero en vivo (`EntranceScene`), idioma como pastilla arriba a la derecha (D-252a) |
 | `Registration` | registro de 5 pasos con el mismo estilo, avance con puntos (`StepDots`) y casilla de reglas (`CheckField`); verificación de correo aún con tablilla (D-252a) |
-| `MainMenu` | menú, chip propio con icono o foto (D-245a), búsqueda clasificatoria y diálogo de presencia |
+| `MainMenu` | menú sobre el tablero 3D quieto (D-332a), chip propio con icono o foto (D-245a), botones de icono con nombre al pasar el cursor para ranking, chat, amigos y ajustes (D-330a), búsqueda clasificatoria y diálogo de presencia |
 | `MainMenu/Chat` | chat de lobby y conversaciones privadas, con reporte desde el mensaje |
 | `MainMenu/Friends` | amigos, solicitudes, código de amigo |
 | `MainMenu/Leaderboard` | ranking global y de amigos con icono o foto en cada fila (D-245a); sin «Buscar partida» (D-243a) |

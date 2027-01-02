@@ -7,7 +7,7 @@ estado: vigente
 tema: reglas
 ---
 # D-310a · En Cuatro el reloj agotado se muestra como reloj y el aviso de salida se quita solo
-- Angel decidió (2026-12-10): «haz todos los arreglos» de la prueba completa ([[T-104a-mostrar-en-cuatro-el-reloj-agotado|T-104a]]): la fila del jugador (`MatchPlayerViewModel.DescribeDeparture`) y la hoja final (`MatchEndText.DescribeResult`) dicen «Sin reloj»/«Out of time» cuando su `EndReason` es `Timeout`; el aviso de arriba dice «Se agotó el reloj de {0}.» y `MatchAbandonmentViewModel` lo quita a los 6 s con un `ITimer` del `TimeProvider`.
+- Angel decidió (2026-12-10): «haz todos los arreglos» de la prueba completa (B-5 del informe de la prueba completa): la fila del jugador (`MatchPlayerViewModel.DescribeDeparture`) y la hoja final (`MatchEndText.DescribeResult`) dicen «Sin reloj»/«Out of time» cuando su `EndReason` es `Timeout`; el aviso de arriba dice «Se agotó el reloj de {0}.» y `MatchAbandonmentViewModel` lo quita a los 6 s con un `ITimer` del `TimeProvider`.
 - porqué: el servidor ya mandaba el motivo de cada participante; el cliente lo trataba todo como salida.
 - Claude eligió (sin aprobar): los 6 s y los textos; pruebas nuevas en TestMatchAbandonmentViewModel, TestMatchViewModel y TestMatchEndText.
 - descartado: dejar el aviso hasta la siguiente jugada.

@@ -7,7 +7,7 @@ estado: vigente
 tema: interfaz
 ---
 # D-311a · El diálogo de reporte cabe en 1280x720
-- Angel decidió (2026-12-10): «haz todos los arreglos» de la prueba completa ([[T-105a-hacer-que-el-dialogo-de-reporte|T-105a]]): el diálogo de reporte baja de alto: separación 8 → 6, motivos 50 → 46 y descripción 92 → 64.
+- Angel decidió (2026-12-10): «haz todos los arreglos» de la prueba completa (B-6 del informe de la prueba completa): el diálogo de reporte baja de alto: separación 8 → 6, motivos 50 → 46 y descripción 92 → 64.
 - porqué: en 1280×720 se cortaban el borde de arriba y los botones.
 - Claude eligió (sin aprobar): recortar alturas en lugar de hacer el diálogo desplazable.
 - descartado: un `ScrollViewer` dentro del diálogo.

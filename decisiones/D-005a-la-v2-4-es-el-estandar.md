@@ -3,7 +3,7 @@ tipo: decision
 id: D-005a
 fecha: 2026-11-13
 autor: angel
-estado: vigente
+estado: reemplazada por D-404j
 tema: estandar
 ---
 # D-005a · La v2.4 es el estándar vigente
