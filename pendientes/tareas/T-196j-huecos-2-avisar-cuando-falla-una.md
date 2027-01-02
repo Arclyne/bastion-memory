@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): que esas tres operaciones respondan (o que el servidor avise el fallo por el canal de avisos) y que el cliente solo cambie la pantalla al confirmar.
 - código (desde `bastion/src/`): `Bastion.Contracts/Matchmaking/IMatchmakingService.cs:38-39, 45-46`; `Bastion.Contracts/Rooms/IRoomService.cs:129-130`; `Bastion.Server.Host/Matchmaking/MatchmakingService.cs:93-102`; `Bastion.Server.Host/Rooms/RoomService.cs:119-137`; `Bastion.Client/Screens/MainMenu/MatchSearchViewModel.cs:216-217, 232-237`; `Rooms/PrivateRoomViewModel.cs:532`.
 - relacionado: [[T-130j-huecos-cancelar-la-busqueda-solo-cuando|T-130j]] (la misma propuesta para cancelar), [[T-133j-huecos-aclarar-los-mensajes-de-la|T-133j]], [[T-134j-huecos-preguntar-por-la-sala-tras|T-134j]], [[T-187j-huecos-2-resincronizar-la-sala-del|T-187j]].
+- avance (2027-01-01): resuelta en el PR Arclyne/bastion#130, abierto y sin fusionar ([[D-380j-salir-de-la-sala-espera-la|D-380j]]). Se borra cuando se fusione. «Sigo aquí» y «Cancelar» ya estaban en el #129.
 - hecho cuando: ninguna de las tres operaciones cambia la pantalla sin saber que el servidor la aplicó
 - bloqueada por: nada

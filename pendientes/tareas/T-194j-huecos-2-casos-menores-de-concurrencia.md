@@ -13,5 +13,6 @@ grupo: construir
 - la base puede guardar ajustes de sala que en memoria se rechazan si alguien entra en ese instante; nadie más los lee (`RoomKeeper.cs:94-101`).
 - «Cerrar sala» del anfitrión solo, justo cuando alguien entra, pasa la sala al recién llegado sin texto (D-153a); el aviso del reto conserva ajustes viejos (`Rooms/Invitations/RoomInvitationViewModel.cs:331-344`).
 - aceptar un reto mientras se busca solo dice «Estás buscando partida. Cancela la búsqueda primero.»; CU-23 FA-09 pide ofrecer cancelar la búsqueda ahí mismo.
+- avance (2027-01-01): resuelto en parte en el PR Arclyne/bastion#130, sin fusionar. Los ajustes ya no quedan distintos en la base y en la memoria ([[D-384j-un-jugador-esta-en-una-sala|D-384j]]). Falta lo demás.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
 - bloqueada por: nada

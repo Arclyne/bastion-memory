@@ -11,5 +11,6 @@ grupo: construir
 - gravedad: media
 - qué pasa: el inicio de la partida privada no revisa quién sigue conectado. Si el jugador ya estaba «listo», le llega la partida y le corre el reloj aunque su pantalla le dijo «Saliste de la sala porque se perdió la conexión.»
 - propuesta (Claude eligió, sin aprobar): revisar la conexión de todos antes de iniciar.
+- avance (2027-01-01): resuelta en el PR Arclyne/bastion#130, abierto y sin fusionar ([[D-383j-empezar-la-partida-no-detiene-a|D-383j]]). Se borra cuando se fusione.
 - hecho cuando: la partida privada solo arranca con jugadores conectados
 - bloqueada por: nada

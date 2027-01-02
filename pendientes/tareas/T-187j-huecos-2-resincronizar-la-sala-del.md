@@ -15,5 +15,6 @@ grupo: construir
 - código (desde `bastion/src/`): `Bastion.Server.Application/Rooms/RoomKeeper.cs:85-86, 101-102, 113-114, 175-176`; `RoomRegistry.cs:124-133, 237-241`; `Bastion.Contracts/Rooms/RoomState.cs`; `Bastion.Client/Screens/MainMenu/Rooms/PrivateRoomViewModel.cs:437-442, 598-606, 650-653, 675-679, 697-716, 865-878`.
 - relacionado: [[T-134j-huecos-preguntar-por-la-sala-tras|T-134j]] (tiempo agotado en la sala), [[T-138j-huecos-aclarar-los-casos-menores-de|T-138j]], [[T-135j-huecos-dar-los-60-segundos-de|T-135j]].
 - otra causa (segunda revisión, caso 41, confirmado por Fable, baja, muy raro): retar a un amigo abre la sala y luego invita; si el amigo entró a otra sala entre ambos pasos, la invitación falla y nadie cierra la sala recién abierta, así que el retador queda en una sala del servidor que su pantalla no muestra (`FriendInvitationService.cs:52-64`; `Bastion.Server.Host/Rooms/RoomInvitationService.cs:80-101`).
+- avance (2027-01-01): resuelta en el PR Arclyne/bastion#130, abierto y sin fusionar ([[D-380j-salir-de-la-sala-espera-la|D-380j]], [[D-381j-tras-una-respuesta-perdida-el-juego|D-381j]] y [[D-384j-un-jugador-esta-en-una-sala|D-384j]]). Se borra cuando se fusione.
 - hecho cuando: la sala que ve cada jugador coincide con la del servidor tras una respuesta perdida o avisos cruzados
 - bloqueada por: nada

@@ -13,5 +13,6 @@ grupo: construir
 - qué pide el caso de uso: CU-23 FA-04 («sin crear la sala»).
 - propuesta (Claude eligió, sin aprobar): reservar al amigo antes de abrir la sala, o cerrar la sala si el reto se rechaza.
 - código (desde `bastion/src/`): `Bastion.Server.Application/Rooms/Invitations/FriendInvitationService.cs:52-64`; `RoomKeeper.cs:47-58`; `RoomRegistry.cs:243-246`.
+- avance (2027-01-01): resuelta en el PR Arclyne/bastion#130, abierto y sin fusionar ([[D-384j-un-jugador-esta-en-una-sala|D-384j]]). Se borra cuando se fusione.
 - hecho cuando: un reto rechazado nunca deja al retador en una sala que no ve
 - bloqueada por: nada

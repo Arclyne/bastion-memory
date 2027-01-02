@@ -15,5 +15,6 @@ grupo: construir
 - el retado que prueba el código en una sala de dos lee «Revisa el código», porque su propia invitación ocupa la plaza.
 - relacionado: el cambio de anfitrión en silencio ya está decidido (D-153a, T-68a).
 - más (segunda revisión, casos 16 y 17, confirmado por Fable, baja): el invitado que hereda la sala puede cambiar ajustes, expulsar, iniciar y cerrar, porque solo se pide ser anfitrión; D-131j («nunca es anfitrión») quedó vieja con D-153a. Si el anfitrión es invitado, nadie puede retar: el registrado lee «Solo el anfitrión puede retar amigos a esta sala.» y el invitado no puede retar (`WaitingRoom.cs:193-205`; `FriendInvitationService.cs:49`). Y «La sala se cerró. {0} salió de la sala.» ya no le llega a nadie, porque la sala solo se cierra con el anfitrión solo (`NotificationChannelRegistry.cs:333-341`; `PrivateRoomViewModel.cs:909-911`). Ver [[D-356j-el-invitado-sigue-sin-crear-salas|D-356j]].
+- avance (2027-01-01): resuelto en parte en el PR Arclyne/bastion#130, sin fusionar. La sala sin actividad se cierra ([[D-386j-una-sala-sin-cambios-en-treinta|D-386j]]). Falta revisar los demás casos contra esa rama.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
 - bloqueada por: nada

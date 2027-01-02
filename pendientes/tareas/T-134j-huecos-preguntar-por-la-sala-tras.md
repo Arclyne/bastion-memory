@@ -13,5 +13,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): después del tiempo agotado, preguntar por su sala (la consulta ya existe y solo se usa al abrir el menú) y mostrarla.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/MainMenu/Rooms/PrivateRoomViewModel.cs:525-549, 638-679`; `Bastion.Client/Screens/Navigator.cs:306`.
 - ampliación (segunda revisión, caso 10, confirmada por Fable): también expulsar, «Listo» y «Cambiar ajustes» dejan la sala vieja si se pierde la respuesta, porque quien origina no recibe su propio aviso; y un reto sin respuesta deja al amigo esperando en una sala que el anfitrión no ve. La causa común va en [[T-187j-huecos-2-resincronizar-la-sala-del|T-187j]].
+- avance (2027-01-01): resuelta en el PR Arclyne/bastion#130, abierto y sin fusionar ([[D-381j-tras-una-respuesta-perdida-el-juego|D-381j]]). Se borra cuando se fusione.
 - hecho cuando: la pantalla siempre muestra la sala donde el servidor tiene al jugador
 - bloqueada por: nada

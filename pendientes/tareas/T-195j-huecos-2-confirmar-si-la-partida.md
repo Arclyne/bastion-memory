@@ -15,5 +15,6 @@ grupo: construir
 - código (desde `bastion/src/`): `Bastion.Server.Application/Matchmaking/RankedMatchCreator.cs:72-76, 92`; `MatchmakingPool.cs:124-127`; `Rooms/RoomRegistry.cs:209-226`; `Rooms/PrivateMatchCreator.cs:43-50`; `Bastion.Domain/Rooms/Room.cs:69-76, 102-108`; `Bastion.Server.Adapters/AdaptersRegistration.cs:45, 103-106`.
 - relacionado: [[T-113j-huecos-reintentar-la-vuelta-a-la|T-113j]] (sin botón para volver a la partida).
 - avance (2027-01-01, comprobado con una base real): la clasificatoria está resuelta en el PR Arclyne/bastion#129, abierto y sin fusionar ([[D-375j-si-la-partida-no-se-guarda|D-375j]]). Falta la partida privada.
+- avance (2027-01-01): resuelta en el PR Arclyne/bastion#130, abierto y sin fusionar ([[D-383j-empezar-la-partida-no-detiene-a|D-383j]]). Se borra cuando se fusione. La clasificatoria ya estaba en el #129.
 - hecho cuando: una partida que quedó guardada nunca se anuncia como fallida
 - bloqueada por: nada
