@@ -1,18 +1,16 @@
 ---
 tipo: referencia
-verificado: 2027-01-02 (rama match-move-tests de Arclyne/bastion, e3416551, contra el estándar v2.8; solo se leyó el código, nada se corrigió)
+verificado: 2027-01-02 (rama match-return-tests de Arclyne/bastion, 3fd94050, contra el estándar v2.8; solo se leyó el código, nada se corrigió en el repositorio)
 ---
-# Faltas al estándar en los 85 commits de José
+# Faltas al estándar en los 98 commits de José
 
-Un agente leyó los 85 commits que José tenía sobre el `main` de GitHub, del primero del inicio de sesión (CU-01) al último de las jugadas (CU-13 y CU-14). En cada uno revisó las 12 secciones del estándar v2.8, y Fable comprobó cada informe antes de seguir.
+Un agente leyó los 98 commits que José tenía sobre el `main` de GitHub, del primero del inicio de sesión (CU-01) al último de la reconexión (CU-19). En cada uno revisó las 12 secciones del estándar v2.8, y Fable comprobó cada informe antes de seguir.
 
-- **Siguen 233 faltas:** 108 tocan el código ([[T-285j-corregir-las-108-faltas-al-estandar|T-285j]]) y 125 están solo en las pruebas ([[T-286j-corregir-las-125-faltas-al-estandar|T-286j]]). Otras 10 ya se corrigieron en commits posteriores.
+- **Siguen 269 faltas:** 132 tocan el código ([[T-285j-corregir-las-108-faltas-al-estandar|T-285j]]) y 137 están solo en las pruebas ([[T-286j-corregir-las-125-faltas-al-estandar|T-286j]]). Otras 11 ya se corrigieron en commits posteriores.
 - **Casi todas son de forma:** condiciones, nombres y `return`. Ninguna cambia lo que ve quien juega, según la lectura del código.
-- **Ninguna está corregida.** Al corregir una se borra su renglón de esta nota.
+- **Ninguna está corregida en el repositorio.** José tiene una propuesta con el código de once lotes en `bastion2.0/context/revision-estandar`, sin aprobar. Deja fuera solo las clases de prueba por tema, que esperan la Q-48j. Al corregir una falta se borra su renglón de esta nota.
 - **Los números de sección son de la v2.8,** la versión final, que está en [[reglas]]. El estándar no se modifica: se corrige el código.
-- **Los renglones son de la versión e3416551.** Después cambiaron 14 de los 151 archivos citados, así que ahí pueden haberse movido.
-- **Faltan los 13 commits del final de la partida y de la reconexión** ([[T-287j-revisar-contra-el-estandar-el-final|T-287j]]).
-- **Qué más se comprobó:** que existan los archivos y renglones citados, y que sean ciertas 12 faltas tomadas al azar y parte de las cinco primeras de abajo.
+- **Los renglones** de los primeros 85 commits son de la versión e3416551, y los de la tabla de los últimos 13, de la 3fd94050.
 - **Dudas para el equipo:** [[Q-48j-que-reglas-del-estandar-alcanzan-a|Q-48j]] para las pruebas y [[Q-49j-como-se-leen-las-reglas-del|Q-49j]] para lo demás. Los casos sueltos tienen su tarea ([[T-288j-mirar-los-nueve-casos-sueltos-que|T-288j]]).
 
 ## Las que conviene ver primero
@@ -25,7 +23,7 @@ Un agente leyó los 85 commits que José tenía sobre el `main` de GitHub, del p
 6. **Acciones que devuelven un `bool` que su nombre no explica,** por ejemplo `RecordFailedTwoFactorCode` en `Account.cs:265` o `RegisterChannel` en `INotificationChannelRegistry.cs:11`. Quien las llama tiene que abrir el método para saber qué significa el resultado.
 7. **Las clases de prueba por tema** (`TestPrivateRoomKicks`, `TestMatchRefresh` y otras). Son 23 y se resuelven con una sola decisión del equipo; es la primera pregunta de la lista de dudas.
 
-## Las reglas que más fallaron
+## Las reglas que más fallaron en los primeros 85
 
 | Regla | Faltas | Commits |
 |---|---|---|
@@ -94,8 +92,11 @@ La 12.1.1 empezó a repetirse en las salas privadas: desde el commit 68, muchos 
 11. **Nombres.** ¿Se aceptan participios solos como `rejected` (33 informes), palabras que son sustantivo y verbo como `check` o `search` cuando el tipo ya dice qué es, un delegado con verbo que se suscribe a un evento, una clase estática de ayuda en plural como `ActiveSessions`, `Try…` que no devuelve `bool` y `Server` dentro de un nombre?
 12. **Forma.** ¿Puede ir en un renglón el inicializador de un objeto? ¿Puede una lambda de una sola llamada partirse en varios renglones? ¿El número de un campo estático con nombre necesita su propia constante? ¿Y el `0` o el `1` sueltos?
 13. **Lo que ya venía de antes.** El orden de los métodos privados (39 informes), el `catch` y el registro de accesos repetidos y el orden de miembros en archivos que ya lo tenían cambiado. ¿Se arregla aparte o se deja?
-
-
+14. **¿Una propiedad con `=>` vale cuando la declara una interfaz propia?** El estándar pone un ejemplo que parece permitirlo. `NotificationClient.IsConnected` se contó como falta en el commit 16, y el mismo caso quedó como duda en el 95.
+15. **¿Cómo se registra un rechazo esperado del servidor?** La 11.1.1 pide el nivel `Warn` y la excepción. El juego escribe los rechazos de salas, retos, tablas y reportes en `Info`, sin ella.
+16. **¿Se permite `volatile` para un solo `bool`,** o siempre va un `Lock`? (commit 95).
+17. **¿`TryAdd` y `TryRemove` pueden ir directo en el `if`?** La 9.4.4 solo habla de `TryGetValue` (commit 95).
+18. **¿Se comparte el tamaño del botón** de `LostConnectionOverlay`, que es igual al de `LeaveSessionFooter`? (commit 94).
 
 ### Casos sueltos que vale la pena mirar
 
@@ -108,6 +109,12 @@ La 12.1.1 empezó a repetirse en las salas privadas: desde el commit 68, muchos 
 - **Si dos parejas fallan a la vez** al crear su partida, se registra un solo renglón que no dice de qué pareja es cada falla (commit 65).
 - **Pruebas que descartan la excepción** con `_ = Record.Exception(…)` sin comprobar que ocurrió (commits 65, 67 y 81).
 - **Dos textos que quedaron viejos:** el encabezado «22 of 22» del script 22 (ya hay 26) y el resumen de `RejoinMatch` en `IMatchConnectionService`, que desde el commit 80 ya no es del todo cierto.
+- **La bitácora cuenta una salida que no pasó.** `MatchAbandonmentViewModel.EndSession` (:455) escribe que el jugador no pudo salir de la partida. También lo llama `LoadPreview` (:340), cuando el jugador solo abrió la pregunta (commit 87).
+- **La base caída llena la bitácora.** `MatchConnectionWatcher.RecoverMatchesAfterRestart` (:72) escribe un error por segundo mientras no puede recuperar las partidas. La misma clase calla las fallas repetidas de una desconexión (commit 95).
+- **Una falla con dos significados.** Mientras las partidas no se recuperan, `MatchGate.EnsureOpen` (:75) lanza `MatchRepositoryException`, la misma excepción que cuando falla la base. Quien la atrapa no puede distinguirlas (commit 95).
+- **Tres contratos con la documentación corta:** `FindOngoingMatch`, que ya dice también qué partida terminó sin que la vieras; `RejoinMatch`, que guarda que ya viste el final; y `ExpireRunOutClocks`, que perdona las pausas del servidor (commits 91, 95 y 97).
+- **Tiempos escritos a mano en las pruebas.** `TestMatchConnectionCatchUp` usa 64 y 65 segundos en lugar de calcularlos con `MatchConnectionPolicy.ReturnDelay` (commit 93).
+- **Más pruebas que descartan la excepción** con `_ = Record.Exception(…)` (commits 90, 91 y 95).
 
 ## Faltas que siguen, por regla
 
@@ -511,7 +518,51 @@ Cada renglón es una falta. La ruta y el número son de la última versión; cua
 |---|---|---|---|
 | tests/Bastion.Client.Tests/Accounts/TestLoggedInSession.cs:20 | Action para comprobar que un constructor lanza | 03 | Func<LoggedInSession> create = () => new LoggedInSession(…); |
 
-## Los 85 commits
+## Los últimos 13 commits
+
+Son los del final de la partida y de la reconexión. Tienen 36 faltas: 24 en el código y 12 solo en las pruebas. Los números de renglón son los de la versión 3fd94050.
+
+| Commit | Regla | Dónde | Qué pasa |
+|---|---|---|---|
+| 86 | 4.4.1 y 4.4.2 | AnswerPause.cs:7 | la clase `AnswerPause` ya existe, pero `RivalPickerViewModel.cs:29`, `SearchChoiceSheetViewModel.cs:32` y `RoomInvitationViewModel.cs:21 y 218` siguen con su propia pausa de medio segundo |
+| 87 | 2.14.4 | DrawRequest.cs:3 | el `enum` `DrawRequest` nombra la llamada al servidor que se quedó sin respuesta, no un objeto del juego |
+| 87 | 4.2.1 | MatchDrawViewModel.cs:293 | todo el cuerpo de `AskForEndAfterAccepting` va dentro de `if (isAccepted)` |
+| 89 | 2.1.5 | ConfirmedMatchSave.cs:21 y 43, MatchConnectionService.cs:220 y MatchDrawService.cs:128 | parámetros con un delegado nombrados con verbo o pregunta: `save` e `isSaved` |
+| 89 | 4.4.1 | MatchAbandonmentService.cs:139 y MatchCloser.cs:124 y 250 | la salida de un jugador se guarda y se confirma con los mismos renglones en dos clases |
+| 89 | Acuerdo sobre los `return` | ConfirmedMatchSave.cs:48 | `return` con `GetValue()` dentro de la llamada a `isSaved` |
+| 89 | 5.1.1 | MatchAbandonmentService.cs:142; MatchCloser.cs:63, 224 y 251; MatchConnectionService.cs:191 y 278; MatchDrawService.cs:66 y 94 | lambda pasada directo a un método propio |
+| 89 | 10.1.1 y 10.2.1 | MatchAbandonmentService.cs:36, MatchCloser.cs:39, MatchConnectionService.cs:46, MatchDrawService.cs:39 y MatchMoveService.cs:46 | `ConfirmedMatchSave` trabaja con la base de datos y cinco servicios la crean con `new` |
+| 90 | 2.1.4 | Match.cs:213 | `bool hadTurn`: `had` no está entre los prefijos |
+| 90 | 4.2.1 | Match.cs:809 | todo el cuerpo de `StartTurnNoEarlierThan` va dentro de un `if` |
+| 91 | 2.1.4 | TestMatchReviewLog.cs:24 | parámetro `bool expectedHasFallenBehind`, que no empieza con un prefijo de la lista |
+| 91 | 9.4.1 | MatchCloser.cs:86 | `SettleOverdue` público sin revisar `match` |
+| 91 | 11.1.1 | MatchClockService.cs:111 | `catch (MatchClosurePendingException)` que registra en Info y sin la excepción |
+| 92 | 2.1.5 | TestMatchDrawViewModel.cs:888 | `PawnMovedEventArgs move`, una de las palabras que la regla no deja usar para un dato |
+| 92 | 5.1.1 | TestMatchAbandonmentViewModel.cs:849 | lambda con cuerpo de bloque y otra lambda dentro |
+| 92 | 5.1.2 | TestMatchAbandonmentViewModel.cs:754, 765, 776 y 849, TestMatchDrawViewModel.cs:596, 607 y 658 y TestMatchEndViewModel.cs:782 | lambdas que asignan una variable de fuera |
+| 93 | 2.14.4 | TestMatchConnectionCatchUp.cs:495 | `WaitForQuestionsAsync`, método propio que termina en `Async` |
+| 93 | 3.2.1 | TestMatchConnectionCatchUp.cs:36 | campo de cuatro renglones pegado al de arriba |
+| 93 | 4.4.1 | MatchConnectionViewModel.cs:467-475 y 694-701 | el mismo bloque y las mismas dos llamadas en `FinishReconnecting` y `ApplyRefreshedMatch` |
+| 93 | Acuerdo sobre los `return` | MatchConnectionViewModel.cs:375 y MatchConnectionService.cs:155 | resta con comparación en el `return`, y llamada con `with` |
+| 93 | 9.4.4 | DeviceDirectory.cs:68 | `TryGetValue` con un tipo de referencia en `HasChosenOtherThan` |
+| 93 | 12.1.1 | TestMatchConnectionCatchUp.cs:17 | clase de prueba con el nombre de un tema, no de la clase examinada (`MatchConnectionViewModel`) |
+| 94 | 2.14.4 | TestMatchConnectionCatchUp.cs:443 | `FailAfterAsync`, método propio que termina en `Async` |
+| 94 | Acuerdo sobre los `return` | MatchConnectionViewModel.cs:539 | `return` con `?:` |
+| 95 | 2.14.4 | TestMatchConnectionWatcher.cs:244 | `ReviewOnceAsync`, método propio que termina en `Async` |
+| 95 | 4.2.1 | MatchConnectionWatcher.cs:116 y 126 | todo el cuerpo dentro de un `if` en `KeepUnrecordedDisconnection` y `ForgetUnrecordedDisconnection` |
+| 95 | 9.7.3 | MatchGate.cs:16 | `volatile bool _isClosed` en lugar de un campo `Lock` |
+| 95 | 11.1.1 | MatchConnectionWatcher.cs:103 | `catch (MatchClosurePendingException)` que registra en Info y sin la excepción |
+| 96 | 4.2.1 | NotificationClient.cs:438 | todo el cuerpo de `ScheduleKeepAliveFor` dentro de un `if` |
+| 97 | 2.11.4 | FoundOngoingMatch.cs:13 | `HasMissedMatch` calcula su valor con `=>` fuera de un modelo de vista |
+| 97 | 4.5.1 | MainMenuViewModel.cs:404-406 | `?:` cuyas dos ramas llaman a métodos que preguntan al servidor y abren la partida |
+| 97 | 5.1.2 | TestMainMenuViewModel.cs:368, 379 y 1129 | lambdas suscritas que asignan una variable o un campo de fuera |
+| 97 | Acuerdo sobre los `return` | MainMenuViewModel.cs:421, MatchService.cs:117, TestMatchViewModel.cs:472 y FakeMatchRepository.cs:266 | `return` con `?:` |
+| 97 | 5.1.1 | MatchRepository.cs:397-398 | consulta de EF con dos condiciones unidas con `&&` en cada `.Where` |
+| 98 | 2.1.4 | TestMatchConnectionViewModel.cs:546 | `bool wasAway`, con un prefijo que no está en la lista |
+| 98 | 3.5.1 | TestMatchConnectionWatcher.cs:221-222 | el argumento de `.Do(` partido en dos renglones sin terminar en el paréntesis |
+
+
+## Los 98 commits
 
 | # | Commit |
 |---|---|
@@ -600,3 +651,16 @@ Cada renglón es una falta. La ruta y el número son de la última versión; cua
 | 83 | Skip the turn of a player who has nothing to play |
 | 84 | Show what the last move changed on the board |
 | 85 | Cover the remaining move rules with tests |
+| 86 | Always show how a match ended and ignore stray clicks |
+| 87 | Find out how a match ended when an answer is lost |
+| 88 | Count the moves between draw offers as the server does |
+| 89 | Check whether the end of a match was saved before retrying |
+| 90 | Close what has already run out before applying an action |
+| 91 | Do not charge players for the time the server could not work |
+| 92 | Cover the rules of the end of a match that had no test |
+| 93 | Return to the match in time and only on the chosen device |
+| 94 | Tell the truth about a match while the connection is lost |
+| 95 | Keep trying to record who left a match when the database fails |
+| 96 | Notice a dead connection in less than a minute |
+| 97 | Show how a match ended to the player who missed it |
+| 98 | Cover the rules of the return to a match that had no test |
