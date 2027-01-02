@@ -13,5 +13,6 @@ grupo: interfaz
 - con la partida abierta ya hay arreglo: [[D-391j-al-volver-a-la-partida-vale|D-391j]], en el PR Arclyne/bastion#131, abierto y sin fusionar (`bastion2.0/context/revision-jugadas/10-ajuste-tarjeta-codigo.md`).
 - código (desde `bastion/src/`): `Bastion.Client/Screens/MainMenu/MainMenuViewModel.cs:525`; `Bastion.Client/Screens/Navigator.cs:437-453`.
 - relacionado: [[T-149j-huecos-no-abrir-la-partida-sin|T-149j]] (mismo camino). Conviene verlas juntas al revisar CU-19.
+- otro caso de la misma tarjeta (2027-01-02, visto en el juego): después de una falla del servidor, el rival ausente tiene otro minuto ([[D-398j-el-tiempo-de-una-falla-del|D-398j]]), pero la tarjeta se queda en 0:00 porque el servidor no avisa que volvió a contar.
 - hecho cuando: al entrar desde el menú, la tarjeta se quita si el rival ya regresó
 - bloqueada por: nada

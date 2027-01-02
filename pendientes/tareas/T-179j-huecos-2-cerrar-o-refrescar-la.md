@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): volver a pedir la vista previa cuando sale un jugador o al volver a la partida, y cerrar la confirmación cuando la partida termina o el jugador queda fuera.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/Matches/Abandonment/MatchAbandonmentViewModel.cs:50, 127-158, 179-211, 255-322`; `AbandonmentText.cs:37-60`; `Screens/Matches/MatchView.cs:74, 91`; `Screens/Matches/MatchPlayViewModel.cs:338-353`.
 - relacionado: [[T-155j-huecos-aclarar-los-casos-menores-de|T-155j]] («Vas a perder elo.» en partida privada), [[T-145j-huecos-aclarar-los-casos-menores-de|T-145j]].
+- avance (2027-01-02): resuelta en el PR Arclyne/bastion#132, abierto y sin fusionar ([[D-394j-el-final-de-una-partida-siempre|D-394j]]). En el juego se vio que la pregunta se cierra al terminar la partida; que se actualice cuando sale otro en una de cuatro solo tiene prueba automática. Borrar esta tarea cuando se fusione.
 - hecho cuando: la confirmación de abandono nunca muestra un estado viejo ni queda abierta sobre una partida terminada
 - bloqueada por: nada

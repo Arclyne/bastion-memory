@@ -20,3 +20,5 @@ Fuente: `requisitos-bastion/casos/CU-15-ofrecer-aceptar-tablas.tex` (no se copia
 
 ## Nota
 PR Arclyne/bastion#39 (`match-reconnection-and-draws`, fusionado el 2026-11-19). Usa la tabla DrawOffer. Sin bitácora de esa sesión.
+
+Revisión de enero, PR Arclyne/bastion#132, sin fusionar: si se pierde la respuesta, el juego pregunta en qué quedó la partida; la tarjeta espera medio segundo antes de aceptar un clic ([[D-394j-el-final-de-una-partida-siempre|D-394j]]); el botón cuenta desde la oferta ([[D-395j-el-boton-de-tablas-cuenta-desde|D-395j]]); el servidor comprueba si la oferta se guardó ([[D-396j-si-falla-el-guardado-del-final|D-396j]]) y cierra primero lo que ya había vencido ([[D-397j-antes-de-mover-pedir-tablas-o|D-397j]]). Lo que el documento dice distinto está en la T-279j.

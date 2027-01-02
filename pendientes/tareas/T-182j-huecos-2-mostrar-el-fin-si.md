@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): que la pantalla de fin revise al crearse si la partida ya terminó, o que el aviso de fin se guarde hasta que exista.
 - código (desde `bastion/src/`): `Bastion.Client/Screens/Navigator.cs:163-171, 470-486`; `Screens/Matches/MatchViewModel.cs:40, 213-215`; `MatchPlayViewModel.cs:86, 539-543`; `Closure/MatchEndViewModel.cs:43-44`; `Abandonment/MatchAbandonmentViewModel.cs:262-264, 309-312`.
 - relacionado: [[T-153j-huecos-mostrar-el-resultado-cuando-la|T-153j]], [[T-179j-huecos-2-cerrar-o-refrescar-la|T-179j]].
+- avance (2027-01-02, visto en el juego): resuelta en el PR Arclyne/bastion#132, abierto y sin fusionar ([[D-394j-el-final-de-una-partida-siempre|D-394j]]). Borrar esta tarea cuando se fusione.
 - hecho cuando: una partida que termina durante el versus muestra su pantalla de fin
 - bloqueada por: nada

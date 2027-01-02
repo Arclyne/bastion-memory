@@ -14,5 +14,6 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): que el resumen de una partida en tablas no busque un perdedor, y agregar la prueba de volver a unas tablas acordadas.
 - código (desde `bastion/src/`): `Bastion.Server.Application/Matches/Connection/MatchConnectionService.cs:96-99, 194-207`; `Bastion.Domain/Matches/Match.cs:693-701`; `Participation.cs:105-113`; `Bastion.Client/Screens/Matches/Connection/MatchConnectionViewModel.cs:322-325, 393`; prueba `bastion/tests/Bastion.Server.Application.Tests/Matches/TestMatchConnectionService.cs:176-217`.
 - relacionado: [[T-152j-huecos-dar-salida-a-volviendo-a|T-152j]] (la capa sin salida), [[T-151j-huecos-mostrar-al-volver-el-resultado|T-151j]].
+- avance (2027-01-02, visto en el juego): resuelta en el PR Arclyne/bastion#132, abierto y sin fusionar ([[D-394j-el-final-de-una-partida-siempre|D-394j]]). Borrar esta tarea cuando se fusione.
 - hecho cuando: volver a unas tablas acordadas muestra el empate; probado con dos clientes
 - bloqueada por: nada

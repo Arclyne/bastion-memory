@@ -16,5 +16,6 @@ grupo: construir
 - textos propuestos: Claude eligió, sin aprobar. T-63a prueba los avisos de sanción, no este texto.
 - precisión (segunda revisión, caso 07, confirmada por Fable): con una sanción, el rival ve «{0} se desconectó.» solo si el sancionado ya estaba ausente (`Bastion.Client/Screens/Matches/Closure/MatchEndViewModel.cs:189-191`); si estaba conectado ve «{0} abandonó la partida.».
 - otro texto (segunda revisión, caso 08): en partida privada, la confirmación de abandono muestra primero «Calculando cuánto elo perderías...» (`MatchAbandonmentViewModel.cs:136`) antes de «Partida privada: no cambia el elo ni las estadísticas de nadie.»; un invitado no tiene elo.
+- avance (2027-01-02): el cierre que se guardaba dos veces está resuelto en el PR Arclyne/bastion#132, abierto y sin fusionar ([[D-396j-si-falla-el-guardado-del-final|D-396j]]), y el texto del elo cambió ([[D-395j-el-boton-de-tablas-cuenta-desde|D-395j]]). Faltan los demás casos.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
 - bloqueada por: nada

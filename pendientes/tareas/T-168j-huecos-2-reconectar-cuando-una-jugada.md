@@ -16,5 +16,6 @@ grupo: construir
 - relacionado: [[T-146j-huecos-notar-a-tiempo-la-caida|T-146j]] (el servidor tarda en notar la caída), [[T-144j-huecos-no-decir-que-la-jugada|T-144j]] (texto de la jugada que quizá llegó), [[T-143j-huecos-pedir-el-estado-de-la|T-143j]].
 - también el chat (segunda revisión, caso 39, confirmado por Fable, baja, media en partida): enviar con el canal caído y aún no notado solo marca la fila («Tu mensaje no se envió. Inténtalo de nuevo.»), sin insignia de conexión ni reconexión; el campo ya se vació. CU-20 EX-03 pide barra de conexión, envío deshabilitado y conservar el texto (`ModeratedChatViewModel.cs:76-87`; `MatchChatViewModel.cs:72, 97-108`).
 - avance (2027-01-01, visto en el juego): en el PR Arclyne/bastion#131, abierto y sin fusionar, si no llega el aviso de la propia jugada, el juego se reconecta ([[D-389j-el-juego-pregunta-al-servidor-cuando|D-389j]]). Si la jugada no pudo salir, solo se ve el aviso. Faltan las tablas y el chat.
+- avance (2027-01-02, visto en el juego): ofrecer tablas, contestarlas o abandonar sin respuesta ya pregunta al servidor, en el PR Arclyne/bastion#132, abierto y sin fusionar ([[D-394j-el-final-de-una-partida-siempre|D-394j]]). Falta el chat de la partida.
 - hecho cuando: una jugada, un muro o unas tablas que fallan por conexión llevan a la reconexión con el tablero al día
 - bloqueada por: nada
