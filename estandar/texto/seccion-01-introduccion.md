@@ -1,13 +1,15 @@
 ---
 tipo: estandar-texto
 seccion: 1
-verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]])
+verificado: 2027-01-02 (copia literal de pdftotext del PDF v2.8; ver [[estandar-v2.8]])
 ---
 # 1. Introducción
 
+> **No se modifica.** Es el texto del estándar v2.8, la versión final ([[estandar-v2.8]]). Si el código no coincide, cambia el código.
+
 ```text
 1.     Introducción
-1.1.       Problemática
+1.1.     Problemática
     Cuando varias personas desarrollan simultáneamente un mismo videojuego, cada integrante
 tiende a resolver problemas equivalentes — nombrar una variable, estructurar una clase, registrar
 un error, escribir una prueba — de una manera distinta. En ausencia de un criterio compartido,
@@ -22,8 +24,6 @@ que deben interactuar de forma predecible. Sin reglas explícitas de nombrado, m
 complejidad y pruebas unitarias, el equipo no cuenta con un criterio objetivo para decidir si una
 porción de código está lista para integrarse al resto del proyecto.
 
-
-                                                    4
 1.2.     Propósito
     Este documento define el estándar de codificación en C# para el desarrollo de un videojuego
 de mesa en tres dimensiones. Su propósito es establecer un conjunto único de reglas de nombrado,
@@ -39,17 +39,29 @@ para que el equipo comprenda no solo qué debe hacer, sino por qué conviene hac
 1.3.1.    Regla: todo el contenido del programa en inglés
     Regla: Todo elemento que forme parte del programa se escribe en inglés: clases, interfaces,
 métodos, propiedades, eventos, variables, constantes, parámetros genéricos, espacios de nombres,
-comentarios, documentación XML, mensajes de excepción, mensajes de bitácora, elementos de la
-base de datos (tablas, columnas, restricciones, procedimientos almacenados) y cualquier cadena
-visible para la persona usuaria. El estándar se redacta en español, pero el código y sus textos
-permanecen íntegramente en inglés (Microsoft, 2025c).
-    Código correcto:
+comentarios, documentación XML, mensajes de excepción, mensajes de bitácora y elementos de
+la base de datos (tablas, columnas, restricciones, procedimientos almacenados). El estándar se
+redacta en español, pero el código y sus textos permanecen íntegramente en inglés (Microsoft,
+2025c).
+    Textos para la persona jugadora: Un texto que ve la persona jugadora no se escribe en el
+código. Se guarda en el archivo de recursos en inglés (Strings.resx), y su traducción va en el
+archivo de recursos de cada idioma, como Strings.es.resx; el código lo lee por su clave. Los
+mensajes de excepción y de bitácora los leen las personas desarrolladoras, así que se quedan en
+inglés dentro del código. La guía de localización de .NET (Microsoft, 2026w) lo establece así:
+
+       The primary mechanism for isolating localizable strings is with resource files. (sección
+       Resource files, párr. 1)
+
+     Código correcto:
 public int CalculatePlayerScore(Player player)
 {
     if (!player.IsActive)
     {
-        throw new InvalidOperationException("The player is not active.");
-    }
+
+
+                                                  5
+           throw new InvalidOperationException("The player is not active.");
+     }
 
      return player.BaseScore + player.BonusScore;
 }
@@ -64,4 +76,10 @@ public int calcularPlayerScore(Player jugador)
 
      return jugador.BaseScore + jugador.BonusScore;
 }
+
+     Código correcto (texto para la persona jugadora):
+titleLabel.Text = Strings.MainMenuTitle;
+
+     Código incorrecto (texto para la persona jugadora):
+titleLabel.Text = "Main menu";
 ```

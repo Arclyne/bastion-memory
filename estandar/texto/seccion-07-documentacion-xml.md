@@ -1,16 +1,16 @@
 ---
 tipo: estandar-texto
 seccion: 7
-verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]])
+verificado: 2027-01-02 (copia literal de pdftotext del PDF v2.8; ver [[estandar-v2.8]])
 ---
 # 7. Documentación XML
 
+> **No se modifica.** Es el texto del estándar v2.8, la versión final ([[estandar-v2.8]]). Si el código no coincide, cambia el código.
+
 ```text
 7.     Documentación XML
-   Los comentarios de documentación XML se escriben íntegramente en inglés y son obligatorios
+    Los comentarios de documentación XML se escriben íntegramente en inglés y son obligatorios
 únicamente en los servicios. Un servicio es toda interfaz pública cuyo nombre termina en Service,
-
-                                                 46
 junto con la clase que la implementa, en cualquier proyecto de la solución. Un contrato de red (por
 ejemplo, una interfaz marcada con [ServiceContract]) es un servicio. Ningún otro tipo agrega
 documentación XML. El código generado por una herramienta, como Strings.Designer.cs,
@@ -46,7 +46,10 @@ constructores no se documentan, porque no forman parte de la interfaz (Microsoft
     Ejemplo correcto: CalculateFinalScore documenta primero su propósito; después describe
 baseScore y tile; luego el valor devuelto; y finalmente ArgumentOutOfRangeException. Todo
 el contenido está en inglés.
-    Ejemplo incorrecto: El método coloca returns antes de param, omite parámetros o combina
+
+
+                                                63
+   Ejemplo incorrecto: El método coloca returns antes de param, omite parámetros o combina
 descripciones en español con identificadores en inglés.
 
 7.2.2.    Regla: qué excepciones se documentan
@@ -59,9 +62,6 @@ y FaultException<AccountRestrictedFault>.
     Ejemplo incorrecto: IAccountService.LogIn documenta DbUpdateException, que el ser-
 vicio captura y nunca llega al cliente.
 
-
-
-                                                47
 7.3.     Verificación
 7.3.1.    Regla: el compilador exige la documentación de los servicios
     Regla: Todo proyecto que contiene un servicio activa GenerateDocumentationFile en su

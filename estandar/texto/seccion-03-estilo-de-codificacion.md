@@ -1,9 +1,11 @@
 ---
 tipo: estandar-texto
 seccion: 3
-verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]]); 3.4.2 agregada el 2026-11-18 (D-084a)
+verificado: 2027-01-02 (copia literal de pdftotext del PDF v2.8; ver [[estandar-v2.8]])
 ---
 # 3. Estilo de Codificación
+
+> **No se modifica.** Es el texto del estándar v2.8, la versión final ([[estandar-v2.8]]). Si el código no coincide, cambia el código.
 
 ```text
 3.     Estilo de Codificación
@@ -13,6 +15,15 @@ verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-
 usa cuatro espacios, el ancho de tabulación es cuatro y no se insertan caracteres de tabulación.
 La configuración equivalente es indent_style = space, indent_size = 4 y tab_width = 4
 (Microsoft, 2025e).
+   Descripción: Las convenciones de código de la documentación de .NET (Microsoft, 2025e),
+que la propia página ofrece para adoptarse tal cual o adaptarse a cada equipo, lo fijan así:
+
+       Use four spaces for indentation. Don’t use tab characters. (sección Style guidelines,
+       párr. 2)
+
+La misma página pide conservar la configuración predeterminada del editor, que indenta con
+cuatro caracteres y guarda los tabuladores como espacios (Microsoft, 2025e, sección Layout
+conventions, párr. 2).
    Código correcto:
 public int RollDice()
 {
@@ -37,6 +48,8 @@ public int RollDice()
   const int ExclusiveMaximumFaceValue = MaximumFaceValue + 1;
   int faceValue = Random.Shared.Next(MinimumFaceValue, ExclusiveMaximumFaceValue);
 
+
+                                                37
     if (faceValue == MaximumFaceValue)
     {
         return faceValue + BonusRoll();
@@ -51,40 +64,28 @@ public int RollDice()
           miembros
     Regla: Un espacio entre palabra reservada (if, for, while, switch) y su paréntesis, y
 alrededor de cada operador binario. Una línea en blanco entre métodos o propiedades consecutivos
-(Microsoft, 2025e). Un campo que ocupa más de una línea lleva una línea en blanco antes y después,
-porque se lee como un bloque; los campos de una sola línea del mismo grupo van juntos.
+(Microsoft, 2025e). Un campo que ocupa más de una línea lleva una línea en blanco antes y
+después, porque se lee como un bloque; los campos de una sola línea del mismo grupo van juntos.
     Código correcto:
-
-
-                                              28
 public sealed class ScoreBoard
 {
     private int _totalScore;
 
-    public void AddPoints(int points)
-    {
-        if (points > 0)
-        {
-            _totalScore = _totalScore + points;
-        }
-    }
+     public void AddPoints(int points)
+     {
+         if (points > 0)
+         {
+             _totalScore = _totalScore + points;
+         }
+     }
 
-    public int GetTotalScore()
-    {
-        return _totalScore;
-    }
+     public int GetTotalScore()
+     {
+         return _totalScore;
+     }
 }
 
-    Código correcto (campos):
-private static readonly DateTime _now = new DateTime(2026, 11, 20, 18, 0, 0, DateTimeKind.Utc);
-
-private static readonly TimeSpan _wideningInterval = TimeSpan.FromSeconds(
-    MatchmakingPool.WideningIntervalSeconds);
-
-private static readonly TimeSpan _halfInterval = TimeSpan.FromSeconds(15);
-private static readonly TimeSpan _fullInterval = TimeSpan.FromSeconds(30);
-
-    Código incorrecto:
+     Código incorrecto:
 public sealed class ScoreBoard
 {
     private int _totalScore;
@@ -101,6 +102,50 @@ public sealed class ScoreBoard
     }
 }
 
+     Código correcto (campo de varias líneas):
+
+
+
+                                              38
+private static readonly TimeSpan TurnLimit = TimeSpan.FromSeconds(TurnLimitSeconds);
+private static readonly TimeSpan ReconnectGrace = TimeSpan.FromSeconds(ReconnectGraceSeconds);
+
+private static readonly DateTime SeasonStart =
+    new(SeasonStartYear, SeasonStartMonth, SeasonStartDay, 0, 0, 0, DateTimeKind.Utc);
+
+private int _totalScore;
+
+    Código incorrecto (campo de varias líneas):
+private static readonly TimeSpan TurnLimit = TimeSpan.FromSeconds(TurnLimitSeconds);
+
+private static readonly TimeSpan ReconnectGrace = TimeSpan.FromSeconds(ReconnectGraceSeconds);
+private static readonly DateTime SeasonStart =
+    new(SeasonStartYear, SeasonStartMonth, SeasonStartDay, 0, 0, 0, DateTimeKind.Utc);
+private int _totalScore;
+
+
+
+3.2.2.    Regla: paréntesis que agrupan una operación
+    Regla: Los paréntesis que agrupan una operación aritmética, de desplazamiento o de bits
+dentro de otra se conservan aunque la precedencia no los exija, como en a + (b * c) o (flags
+<< 2) | mask. Se quitan los que no aclaran nada, como los que rodean toda la expresión o un
+solo valor (Microsoft, 2020b).
+    Descripción: Es el estilo predeterminado de .NET. Las tres opciones de paréntesis para
+operadores binarios tienen como valor predeterminado aclarar la precedencia (Microsoft, 2020b):
+
+       Prefer parentheses to clarify arithmetic operator precedence (sección dotnet_style_
+       parentheses_in_arithmetic_binary_operators, valor always_for_clarity)
+
+La regla IDE0047 marca los paréntesis que no hacen falta, como (a + b) cuando está sola, y no
+marca los que agrupan una operación dentro de otra.
+   Código correcto:
+int totalScore = basePoints + (bonusPoints * Multiplier);
+return totalScore;
+
+    Código incorrecto:
+int totalScore = (basePoints + bonusPoints * Multiplier);
+return totalScore;
+
 
 3.3.     Posición de las Llaves
 3.3.1.    Regla: estilo Allman
@@ -108,10 +153,18 @@ public sealed class ScoreBoard
 Prohibido que else, catch o finally compartan línea con la llave anterior. La misma disposición
 aplica a los inicializadores de objetos y colecciones: new y el tipo en una línea y la llave de apertura
 en la siguiente (Microsoft, 2025e).
-En una lista de varias líneas (inicializador, expresión de colección, enum o switch como
-expresión), cada elemento termina con coma, también el último, para que agregar, quitar o
-reordenar un elemento cambie una sola línea.
+    Descripción: Las convenciones de código de .NET (Microsoft, 2025e) lo establecen así:
+
+       Use the “Allman” style for braces: open and closing brace its own new line. (sección
+       Style guidelines, párr. 6)
+
+La misma guía alinea las llaves con el nivel de indentación actual (Microsoft, 2025e, sección
+Style guidelines, párr. 6). Como la llave de cierre queda sola en su línea, un else, un catch o un
+finally no puede compartirla.
     Código correcto:
+
+
+                                                    39
 if (player.IsActive)
 {
     ExecuteTurn(player);
@@ -123,14 +176,11 @@ else
 
 var settings = new MatchSettings
 {
-
-
-                                                  29
-     PlayerCount = MaximumPlayers,
-     TurnSeconds = DefaultTurnSeconds,
+    PlayerCount = MaximumPlayers,
+    TurnSeconds = DefaultTurnSeconds,
 };
 
-     Código incorrecto:
+   Código incorrecto:
 if (player.IsActive) {
     ExecuteTurn(player);
 } else {
@@ -142,6 +192,26 @@ var settings = new MatchSettings {
     TurnSeconds = DefaultTurnSeconds,
 };
 
+    Coma final: En una lista de varias líneas, como un inicializador, una expresión de colección,
+un enum o un switch como expresión, cada elemento termina con coma, también el último. Así,
+agregar, quitar o reordenar un elemento cambia una sola línea. Ningún analizador de .NET lo
+exige, así que se revisa en la revisión de código.
+    Código correcto (coma final):
+public enum TurnState
+{
+    WaitingForRoll,
+    Moving,
+    Finished,
+}
+
+   Código incorrecto (coma final):
+public enum TurnState
+{
+    WaitingForRoll,
+    Moving,
+    Finished
+}
+
 
 3.4.     Uso de var
 3.4.1.    Regla: solo cuando el tipo es evidente
@@ -150,65 +220,128 @@ es evidente únicamente en estos casos:
 
        una construcción con new y el nombre del tipo, con argumentos o con inicializador;
 
-       una conversión explícita (T)expresion o el operador as T;
+                                               40
+      una conversión explícita (T)expresion o el operador as T;
 
-       una llamada a un método estático que devuelve el mismo tipo que lo declara, como
-       Board.Create(...), que devuelve Board.
+      una llamada a un método estático que devuelve el mismo tipo que lo declara, como
+      Board.Create(...), que devuelve Board;
+
+      una llamada a un método que se llama To seguido del nombre exacto del tipo que devuel-
+      ve, cuando la llamada lleva delante su objeto o su tipo, como MatchmakingTranslator.
+      ToMatchFoundNotification(match), que devuelve MatchFoundNotification.
 
     En cualquier otro caso se escribe el tipo explícito: tipos integrados (int, string, bool y sus
 arreglos), aunque se construyan con new, y llamadas a métodos cuyo tipo de retorno no aparece
 en la expresión. Esta definición coincide con la que aplican las reglas IDE0007 e IDE0008 con
 la opción csharp_style_var_when_type_is_apparent, de modo que la compilación la verifica
 (Microsoft, 2022c).
-    Cuando el tipo ya está escrito a la izquierda en la misma instrucción (la declaración de un
-campo, una propiedad o una variable con tipo explícito, o un elemento de una colección declarada
-ahí con su tipo), la construcción usa new con tipo objetivo, new(...), para no escribir el tipo dos
-veces. La compilación lo verifica con IDE0090. Cuando la instrucción no muestra el tipo, como al
-asignar una propiedad declarada en otra parte o en un return, se escribe new Tipo(...), porque quien
-lee la línea no sabría qué se construye.
+    Descripción: IDE0007 exige var e IDE0008 exige el tipo explícito, y tres opciones deciden
+cuál aplica (Microsoft, 2022c): csharp_style_var_for_built_in_types en false deja explícitos
+los tipos integrados, csharp_style_var_when_type_is_apparent en true pide var cuando el
+tipo ya aparece en el lado derecho, y csharp_style_var_elsewhere en false cubre el resto:
+      Prefer explicit type over var in all cases, unless overridden by another code style rule
+      (sección csharp_style_var_elsewhere, valor false)
     Código correcto:
 var player = new Player("Alice");
 var board = Board.Create(BoardSize);
 var human = participant as HumanPlayer;
+var notification = MatchmakingTranslator.ToMatchFoundNotification(match);
 int remainingTurns = CalculateRemainingTurns();
 string[] playerNames = new string[MaximumPlayers];
-private readonly Player _host = new("Alice");
-return new MatchFormat(classicMode, ClockMinutes);
 
-     Código incorrecto:
+    Código incorrecto:
 Player player = new Player("Alice");
 Board board = Board.Create(BoardSize);
+MatchFoundNotification notification = MatchmakingTranslator.ToMatchFoundNotification(match);
 var remainingTurns = CalculateRemainingTurns();
 var playerNames = new string[MaximumPlayers];
-private readonly Player _host = new Player("Alice");
-return new(classicMode, ClockMinutes);
 
-3.4.2.    Regla: expresión de colección para crear una colección
+    Tipo escrito a la izquierda: Cuando el tipo ya está escrito a la izquierda en la misma
+declaración, el objeto se construye con new(...) para no repetir el tipo. Aplica a un campo, a una
+propiedad y a un elemento de una colección declarada con su tipo. Una variable local sigue con
+var x = new Tipo(...), como pide esta regla. Cuando la instrucción no muestra el tipo, como
+en un return o al asignar una propiedad declarada en otra parte, se escribe new Tipo(...). Una
+colección se crea con [], no con new() (Sección 3.4.2). La compilación lo verifica con IDE0090
+(Microsoft, 2020e):
+      Prefer target-typed new expressions when created type is apparent (sección
+      csharp_style_implicit_object_creation_when_type_is_apparent, valor true)
+    Código correcto (tipo escrito a la izquierda):
+private readonly Player _host = new("Alice");
+
+public MatchFormat CreateFormat(bool classicMode)
+{
+    return new MatchFormat(classicMode, ClockMinutes);
+}
+
+    Código incorrecto (tipo escrito a la izquierda):
+
+                                                    41
+private readonly Player _host = new Player("Alice");
+
+public MatchFormat CreateFormat(bool classicMode)
+{
+    return new(classicMode, ClockMinutes);
+}
+
+
+3.4.2.   Regla: expresión de colección para crear una colección
     Regla: Una colección vacía se crea con la expresión de colección [] y una con elementos
-conocidos con [a, b], en lugar de new List<T>(), new Dictionary<TKey, TValue>(), new HashSet<T>()
-o un inicializador como new List<T> { a }. Para llenarla con todos los elementos de otra
-colección o de una consulta se usa el operador de propagación .., que se lee «todos los
-elementos de»: [.. consulta] (Sección 5.3.1). El tipo queda escrito donde se declara el campo,
-la propiedad, el parámetro o el valor de retorno; en una variable local se escribe el tipo
-explícito, porque var no puede deducir el tipo de una expresión de colección (Sección 3.4.1).
-    Descripción: La expresión de colección evita repetir tipos largos, como
-Dictionary<int, List<Player>>, y usa la misma sintaxis para listas, conjuntos, diccionarios y
-arreglos. El operador .. es el mismo que usan otros lenguajes para propagar una colección
-(... en JavaScript, * en Python). No cambia el comportamiento: con destino List<T>, [] equivale
-a new List<T>().
+conocidos, con [a, b]; prohibido crearlas con new y el tipo, como new List<T>(), new(), new
+Dictionary<TKey, TValue>() o el inicializador new List<T>{ a }. Lo mismo vale para un
+arreglo: uno vacío se crea con [] y no con Array.Empty<T>(), y uno con elementos conocidos, con
+[a, b] y no con new[] { a, b }. El tipo queda escrito donde se declara el campo, la propiedad,
+el parámetro o el valor de retorno; en una variable local se escribe el tipo explícito, porque var
+no puede deducir el tipo de una expresión de colección (Microsoft, 2026l).
+    Descripción: Las convenciones de código de .NET lo establecen así:
+
+      Use collection expressions to initialize all collection types. (Microsoft, 2025e, sección
+      Arrays and collections, párr. 1)
+
+La guía de la característica la presenta como una sintaxis breve que se asigna a muchos tipos
+de colección (Microsoft, 2026l, párr. 1), y el compilador elige la forma más eficiente de crearla;
+por ejemplo, puede realizar [] como Array.Empty<T>() cuando el destino no se modifica des-
+pués (Microsoft, 2026l, sección Conversions, párr. 15). Además, evita repetir tipos largos como
+Dictionary<int, List<Player» sin cambiar el comportamiento: con destino List<T>, el compi-
+lador genera lo mismo que con new List<T>(). La regla IDE0028 la sugiere en la compilación:
+con su opción predeterminada prefiere la expresión de colección aunque los tipos solo coincidan
+de forma laxa, y su ejemplo marca como infracción new List<int>() { 1, 2, 3 } (Microsoft,
+2025i, secciones Options y Examples).
+    Excepción: Un diccionario con elementos se crea con su inicializador, new Dictionary<TKey,
+TValue>{ [clave] = valor }, porque la expresión de colección solo admite el diccionario vacío.
+Una colección que se crea con argumentos que no son sus elementos, como la capacidad inicial o un
+comparador, conserva new: new List<T>(capacidad) o new HashSet<string>(StringComparer.
+Ordinal); esos argumentos se pasan al construirla, no después. Un arreglo creado con su tamaño,
+new T[n], también conserva new. Para materializar una consulta con [.. consulta] se sigue la
+Sección 5.3.1.
     Código correcto:
 private readonly Dictionary<int, List<Player>> _playersByTeam = [];
 
 List<Card> drawnCards = [];
-IEnumerable<Player> winners = _players.Where(HasWinningCard);
-return [.. winners];
+List<BoardCoordinates> openingSquares = [startSquare, goalSquare];
+Wall[] noWalls = [];
+var pawnPositions = new List<BoardCoordinates>(PlayerCount);
+var playersByTurn = new Dictionary<int, Player>
+{
+    [FirstTurn] = firstPlayer,
+    [SecondTurn] = secondPlayer,
+};
 
-     Código incorrecto:
+    Código incorrecto:
 private readonly Dictionary<int, List<Player>> _playersByTeam = new Dictionary<int, List<Player>>();
 
 var drawnCards = new List<Card>();
-IEnumerable<Player> winners = _players.Where(HasWinningCard);
-return new List<Player>(winners);
+var openingSquares = new List<BoardCoordinates> { startSquare, goalSquare };
+Wall[] noWalls = Array.Empty<Wall>();
+
+
+
+                                                    42
+var pawnPositions = new List<BoardCoordinates>();
+pawnPositions.Capacity = PlayerCount;
+var playersByTurn = new Dictionary<int, Player>();
+playersByTurn.Add(FirstTurn, firstPlayer);
+playersByTurn.Add(SecondTurn, secondPlayer);
+
 
 
 3.5.     División de Líneas
@@ -216,8 +349,6 @@ return new List<Player>(winners);
    Regla: El estándar no fija una longitud máxima de línea. Cuando una instrucción se divide
 en varias líneas para que se lea mejor, se siguen estas convenciones:
 
-
-                                               30
        un operador binario (&&, ||, ??, +) se coloca al inicio de la línea de continuación, no al final
        de la anterior;
 
@@ -234,7 +365,15 @@ en varias líneas para que se lea mejor, se siguen estas convenciones:
 
     La opción dotnet_style_operator_placement_when_wrapping = beginning_of_line apli-
 ca la primera convención en el editor (Microsoft, 2025e).
-    Código correcto:
+    Descripción: Las convenciones de código de .NET (Microsoft, 2025e) respaldan la primera y
+la última de estas convenciones:
+
+       Line breaks should occur before binary operators, if necessary. (sección Style guidelines,
+       párr. 7)
+
+Una línea de continuación que el editor no indenta por sí solo se indenta un nivel, cuatro espacios
+(Microsoft, 2025e, sección Layout conventions, párr. 5).
+   Código correcto:
 bool canMove = player.IsActive
     && board.IsInside(target)
     && !board.IsOccupied(target);
@@ -247,7 +386,7 @@ throw Reject(
     new MoveLog(MoveResult.Blocked, attempt, player.PlayerId),
     MoveRejection.Blocked);
 
-   Código incorrecto:
+    Código incorrecto:
 bool canMove = player.IsActive &&
     board.IsInside(target) &&
     !board.IsOccupied(target);
@@ -255,6 +394,8 @@ bool canMove = player.IsActive &&
 builder.Property(piece => piece.Kind).HasMaxLength(KindLength)
     .IsUnicode(false);
 
+
+                                                     43
 throw Reject(new MoveLog(MoveResult.Blocked, attempt,
     player.PlayerId), MoveRejection.Blocked);
 
@@ -266,16 +407,14 @@ elemento al que se aplica. No se agrupan varios atributos en unos mismos corchet
 el atributo en la misma línea que la declaración (Microsoft, 2025e).
     Código correcto:
 [DataContract]
-public sealed class MoveRequest
+public sealed class PieceMove
 {
     [DataMember]
     public int PieceId { get; set; }
 }
 
    Código incorrecto:
-
-                                                  31
-[DataContract] public sealed class MoveRequest
+[DataContract] public sealed class PieceMove
 {
     [DataMember, Required]
     public int PieceId { get; set; }
@@ -290,24 +429,32 @@ se conoce al crearlo: tamaño, unidades, posición, separación y texto. Prohibi
 y asignarle esas propiedades una por una en las instrucciones siguientes (Microsoft, 2026k). Con
 dotnet_style_object_initializer = true:warning, la regla IDE0017 señala en la compilación
 las asignaciones escritas justo después de la construcción (Microsoft, 2023g).
-    Descripción: El inicializador reúne en un solo bloque cómo es el control al aparecer. Después
-de él van las llamadas a métodos (AddChild, SetBinding, Anchor, Dock) y las suscripciones a
-eventos, que un inicializador no admite, y las propiedades del objeto Visual del control, que no
-se anidan en el inicializador.
+    Descripción: La guía de C# (Microsoft, 2026k) presenta el inicializador de objeto como
+la forma de asignar los campos y las propiedades al crear el objeto, sin llamar al constructor
+y asignar después (sección Object initializers, párr. 1). Las convenciones de código de .NET lo
+piden así, junto a un contraejemplo que crea el mismo objeto vacío y lo asigna línea por línea:
+       Use object initializers to simplify object creation, as shown in the following example.
+       (Microsoft, 2025e, sección new operator, párr. 3)
+El inicializador reúne en un solo bloque cómo es el control al aparecer. Después de él van las
+llamadas a métodos (AddChild, SetBinding, Anchor, Dock) y las suscripciones a eventos, que un
+inicializador no admite, y las propiedades del objeto Visual del control, que no se anidan en el
+inicializador.
     Excepción: Anchor reescribe la posición del control y Dock reescribe su posición y su tamaño,
 por lo que una propiedad que deba quedar sobre el anclaje, como el desplazamiento X de un control
 anclado a la izquierda, se asigna después de la llamada. Un control que devuelve un método de
 fábrica ya está creado: sus propiedades se asignan después de la llamada y su declaración sigue la
 Sección 3.4.
     Código correcto:
-var menu = new StackPanel
+
+                                                 44
+var menuStackPanel = new StackPanel
 {
     Width = MenuWidth,
     WidthUnits = DimensionUnitType.Absolute,
     Spacing = ButtonSpacing,
 };
-menu.Anchor(Anchor.Left);
-menu.X = MenuX;
+menuStackPanel.Anchor(Anchor.Left);
+menuStackPanel.X = MenuX;
 
 var playButton = new Button
 {
@@ -316,23 +463,20 @@ var playButton = new Button
     Height = ButtonHeight,
 };
 playButton.Click += HandleClick;
-menu.AddChild(playButton);
+menuStackPanel.AddChild(playButton);
 
-   Código incorrecto:
-var menu = new StackPanel();
-menu.Width = MenuWidth;
-menu.WidthUnits = DimensionUnitType.Absolute;
-menu.Spacing = ButtonSpacing;
-menu.Anchor(Anchor.Left);
-menu.X = MenuX;
+     Código incorrecto:
+var menuStackPanel = new StackPanel();
+menuStackPanel.Width = MenuWidth;
+menuStackPanel.WidthUnits = DimensionUnitType.Absolute;
+menuStackPanel.Spacing = ButtonSpacing;
+menuStackPanel.Anchor(Anchor.Left);
+menuStackPanel.X = MenuX;
 
 var playButton = new Button();
 playButton.Text = Strings.PlayButton;
-
-
-                                               32
 playButton.Width = ButtonWidth;
 playButton.Height = ButtonHeight;
 playButton.Click += HandleClick;
-menu.AddChild(playButton);
+menuStackPanel.AddChild(playButton);
 ```

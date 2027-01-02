@@ -1,9 +1,11 @@
 ---
 tipo: estandar-texto
 seccion: 8
-verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]])
+verificado: 2027-01-02 (copia literal de pdftotext del PDF v2.8; ver [[estandar-v2.8]])
 ---
 # 8. Comentarios Internos
+
+> **No se modifica.** Es el texto del estándar v2.8, la versión final ([[estandar-v2.8]]). Si el código no coincide, cambia el código.
 
 ```text
 8.     Comentarios Internos
@@ -30,6 +32,8 @@ if (rollValue == MaximumFaceValue)
 }
 
      Código incorrecto:
+
+                                              64
 if (rollValue == MaximumFaceValue)
 {
     // If the roll equals the maximum value, grant an extra turn.
@@ -42,14 +46,10 @@ if (rollValue == MaximumFaceValue)
 estándar o el identificador de un requisito del proyecto (caso de uso, regla de negocio o decisión
 de diseño). La cita debe existir en la versión vigente del documento citado; cuando cambia la
 numeración del estándar o del requisito, el comentario se actualiza en el mismo cambio.
-
-
-
-                                               48
-   Ejemplo correcto: En .editorconfig, el comentario “# 3.3.1 Allman braces” antece-
+    Ejemplo correcto: En .editorconfig, el comentario “# 3.3.1 Allman braces” antece-
 de las opciones que aplican esa regla, y “– Seats in the match: 2 or 4, never 3 (CU-17
 RN-02).” explica una restricción de una columna SQL.
-   Ejemplo incorrecto: “# 3.4.1 At most 120 characters per line” cita una regla que ya
+    Ejemplo incorrecto: “# 3.4.1 At most 120 characters per line” cita una regla que ya
 no existe en la versión vigente del estándar.
 
 8.2.     Comentarios de Línea y de Bloque
@@ -59,7 +59,13 @@ evita el comentario de bloque /* ... */; si la explicación requiere varias lín
 diseño o se traslada la explicación al documento técnico correspondiente. Ningún comentario
 conserva código deshabilitado (Microsoft, 2025e). El comentario de documentación /// no es un
 comentario de bloque y se rige por la Sección 7.
-    Código correcto:
+    Descripción: Las convenciones de código de .NET (Microsoft, 2025e) reservan el comentario
+de línea para las explicaciones breves y descartan el de bloque:
+
+       Avoid multi-line comments (/* */) for longer explanations. (sección Comment style,
+       párr. 2)
+
+   Código correcto:
 // Saves from version 1.x store the board without the wall count.
 int wallCount = saveData.WallCount ?? DefaultWallCount;
 
@@ -77,10 +83,14 @@ el propósito del script. Un comentario de línea – junto a una columna se adm
 documenta una regla que el nombre no expresa: un rango de valores, el origen del dato o el
 requisito que la exige. Prohibido el comentario que repite el nombre de la columna.
     Código correcto:
+
+
+
+                                               65
 PlayerCount TINYINT NOT NULL, -- 2 or 4, never 3 (CU-17 RN-02).
 WallsPerPlayer TINYINT NOT NULL,
 
-   Código incorrecto:
+      Código incorrecto:
 GameModeId TINYINT NOT NULL, -- Mode identifier.
 WallsPerPlayer TINYINT NOT NULL, -- Walls per player.
 
@@ -94,10 +104,6 @@ revisión, y el código integrado a la rama principal, no contiene ningún TODO 
 solicitar la revisión, el trabajo pendiente se completa o se registra como una tarea independiente
 en el sistema de seguimiento del equipo, y el comentario se retira del código.
     Código correcto (en una rama de trabajo, antes de solicitar la revisión):
-
-
-
-                                               49
 // TODO(GAME-142): Replace the temporary save adapter.
 private readonly ISaveAdapter _saveAdapter = new MemorySaveAdapter();
 

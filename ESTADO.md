@@ -21,7 +21,7 @@ Esta nota solo cambia cuando cambia lo que existe en el proyecto. Lo que se muev
 - Chat de partida, de lobby y privado, con filtro de palabras y sanciones de chat (CU-20, Q-07a).
 - Amigos: buscar, solicitar, aceptar, rechazar, eliminar (CU-21, CU-22, CU-24).
 - Idiomas es-MX y en-US; desde el PR #110 el idioma elegido en Ajustes se guarda en la cuenta (`IAccountSettingsService.ChangePreferredLanguage`, CU-07).
-- Estándar v2.4 y 65 decisiones de José sobre cómo aplicarlo.
+- Estándar v2.8, la versión final, que no se modifica ([[estandar-v2.8]], [[D-404j-el-estandar-v2-8-es-la|D-404j]]), y las decisiones del equipo sobre cómo aplicarlo (`ver.py decisiones estandar`).
 
 ## Fachada (existe pero no hace lo que aparenta)
 - `MatchEndReason.Resignation` y los textos «Te rendiste» sin uso: rendirse se juntó con abandonar (CU-16, D-090a).

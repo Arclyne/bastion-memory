@@ -1,9 +1,11 @@
 ---
 tipo: estandar-texto
 seccion: 11
-verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]])
+verificado: 2027-01-02 (copia literal de pdftotext del PDF v2.8; ver [[estandar-v2.8]])
 ---
 # 11. Bitácoras
+
+> **No se modifica.** Es el texto del estándar v2.8, la versión final ([[estandar-v2.8]]). Si el código no coincide, cambia el código.
 
 ```text
 11.       Bitácoras
@@ -11,20 +13,20 @@ verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-
 representada como _logger. Los mensajes forman parte del programa y se redactan siempre en
 inglés (Apache Software Foundation, s. f.-a).
 
-11.1.     Niveles de Registro
-11.1.1.    Regla: elección del nivel según la severidad del evento
+11.1.      Niveles de Registro
+11.1.1.     Regla: elección del nivel según la severidad del evento
    Regla: Cada mensaje se registra mediante el método de log4net que corresponde a su severidad,
 de menor a mayor (Apache Software Foundation, s. f.-a):
 
-      Debug: información útil en desarrollo (resultado intermedio de un cálculo).
+        Debug: información útil en desarrollo (resultado intermedio de un cálculo).
 
-      Info: flujo normal del juego (inicio de partida, cambio de turno).
+        Info: flujo normal del juego (inicio de partida, cambio de turno).
 
-      Warn: anomalía que no impide continuar (movimiento inválido).
+        Warn: anomalía que no impide continuar (movimiento inválido).
 
-      Error: fallo que impide completar una operación, pero permite que el proceso continúe.
+        Error: fallo que impide completar una operación, pero permite que el proceso continúe.
 
-      Fatal: fallo irrecuperable que obliga a terminar la sesión o el proceso.
+        Fatal: fallo irrecuperable que obliga a terminar la sesión o el proceso.
 
     Regla: excepción y severidad. El objeto de excepción se adjunta como segundo parámetro
 de la llamada de registro únicamente en Warn, Error y Fatal, los niveles que se originan en un
@@ -54,14 +56,13 @@ public sealed class TurnManager
 }
 
     Código incorrecto:
+
+                                                  86
 public sealed class TurnManager
 {
     public void StartTurn(Player player)
     {
         _logger.Error($"Turn started. Player={player.Name}.");
-
-
-                                                62
     }
 
     public void RejectMove(Player player, Tile destination)
@@ -109,15 +110,14 @@ public void SaveGameState(GameState state)
 }
 
 
+
+
+                                                 87
 11.3.     Formato de Mensajes
 11.3.1.    Regla: acción, contexto y excepción separada
     Regla: Todo mensaje comienza con una oración breve en inglés que identifica la acción o el
 resultado. El contexto variable se agrega como pares Key=Value separados por punto y coma.
 Una excepción se entrega en el parámetro correspondiente de log4net y no se concatena su
-
-
-
-                                                 63
 propiedad Message. El PatternLayout agrega fecha, hilo, nivel y nombre del logger (Apache
 Software Foundation, s. f.-b).
     Código correcto:

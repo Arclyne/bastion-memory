@@ -3,7 +3,7 @@ tipo: decision
 id: D-268j
 fecha: 2026-12-08
 autor: jose
-estado: vigente
+estado: reemplazada en parte por D-404j
 tema: estandar
 reglas: E-83
 ---

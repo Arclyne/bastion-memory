@@ -1,23 +1,20 @@
 ---
 tipo: estandar-texto
 seccion: 5
-verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]]); 5.3.1 y sus ejemplos cambiados el 2026-11-18 (D-084a)
+verificado: 2027-01-02 (copia literal de pdftotext del PDF v2.8; ver [[estandar-v2.8]])
 ---
 # 5. Prácticas de Programación Funcional
+
+> **No se modifica.** Es el texto del estándar v2.8, la versión final ([[estandar-v2.8]]). Si el código no coincide, cambia el código.
 
 ```text
 5.     Prácticas de Programación Funcional
 5.1.     Expresiones Lambda
 5.1.1.    Regla: solo para operaciones concisas de una línea
    Regla: Las lambdas (=>) solo para operaciones que quepan en una línea. Prohibido un cuerpo
-de bloque con varias instrucciones (Martin, 2008). Una lambda que se pasa como argumento a un
-método propio se guarda antes en una variable de delegado con nombre (Func o Action) y se pasa esa
-variable; no se escribe como función local, porque el método se lee de arriba hacia abajo y no
-agrega un método dentro de otro.
+de bloque con varias instrucciones (Martin, 2008).
    Código correcto:
 _players.RemoveAll(player => !player.IsActive);
-Func<bool> isTwoFactorEnabled = () => IsTwoFactorEnabledInRequestScope(token);
-return TranslateTwoFactorFailures(nameof(IsTwoFactorEnabled), isTwoFactorEnabled);
 
      Código incorrecto:
 _players.RemoveAll(player =>
@@ -27,10 +24,35 @@ _players.RemoveAll(player =>
     return shouldRemove;
 });
 
+    Lambda que se pasa a un método propio: Una lambda que se pasa como argumento
+a un método propio se guarda antes en una variable Func o Action con nombre, y se pasa esa
+variable. No se escribe como función local: así el método se lee de arriba hacia abajo, sin otro
+método dentro. El nombre de la variable es un verbo, como pide la excepción de la Sección 2.1.5.
+El editor puede sugerir convertirla en función local con la regla IDE0039; esa sugerencia no se
+sigue.
+    Código correcto (lambda que se pasa a un método propio):
+public OperationResult Submit(PendingOperation operation)
+{
+    Func<bool> completeOperation = () => CompleteOperation(operation);
+    return TranslateFailures(completeOperation);
+}
+
+     Código incorrecto (lambda que se pasa a un método propio):
+public OperationResult Submit(PendingOperation operation)
+{
+    return TranslateFailures(CompletePendingOperation);
+
+     bool CompletePendingOperation()
+     {
 
 
-                                              40
-5.1.2.   Regla: contextos en los que se prohíbe una expresión lambda
+                                              54
+          return CompleteOperation(operation);
+    }
+}
+
+
+5.1.2.     Regla: contextos en los que se prohíbe una expresión lambda
     Regla: Se prohíbe la expresión lambda en tres contextos: la suscripción a un evento que deba
 cancelarse, la asignación sobre el estado capturado y la lambda escrita dentro de otra lambda.
     Descripción: Las lambdas se retiran del código sobre todo por pérdida de legibilidad,
@@ -38,8 +60,17 @@ dificultad para depurar y degradación del rendimiento (Zheng et al., 2021); los
 prohibidos concentran esas causas en defectos que el compilador no señala.
     Prohibido — evento cuya suscripción deba cancelarse: Cada aparición de una lambda
 crea un delegado distinto, por lo que -= no retira lo que registró +=; el manejador se declara como
-método con nombre (Microsoft, 2015).
-    Código correcto:
+método con nombre. La guía de eventos de C# lo explica así:
+        You cannot easily unsubscribe from an event if you used an anonymous function
+        to subscribe to it. To unsubscribe in this scenario, go back to the code where you
+        subscribe to the event, store the anonymous function in a delegate variable, and then
+        add the delegate to the event. We recommend that you don’t use anonymous functions
+        to subscribe to events if you have to unsubscribe from the event at some later point
+        in your code. (Microsoft, 2015, sección To subscribe to events by using an anonymous
+        function, párr. 2)
+Cancelarla importa: mientras el publicador conserva el delegado, el suscriptor no se libera de la
+memoria (Microsoft, 2015, sección Unsubscribing, párr. 1).
+   Código correcto:
 public sealed class ScoreBoardView
 {
     private readonly ITurnManager _turnManager;
@@ -70,6 +101,8 @@ public sealed class ScoreBoardView
 }
 
     Código incorrecto:
+
+                                                 55
 public sealed class ScoreBoardView
 {
     private readonly ITurnManager _turnManager;
@@ -86,10 +119,7 @@ public sealed class ScoreBoardView
 
     public void Detach()
     {
-
-
-                                                41
-         _turnManager.TurnChanged -= (sender, e) => Render(e.CurrentPlayer);
+        _turnManager.TurnChanged -= (sender, e) => Render(e.CurrentPlayer);
     }
 
     private void Render(Player currentPlayer)
@@ -131,6 +161,9 @@ private bool HasWinningCard(Player player)
     Código incorrecto:
 public IReadOnlyList<Player> FindPlayersWithWinningCard()
 {
+
+
+                                                       56
     IEnumerable<Player> winners = _players.Where(player => player.Cards.Any(card => card.IsWinning));
     return [.. winners];
 }
@@ -148,26 +181,25 @@ _players.ForEach(RegisterPlayerScore);
 _players.ForEach(player => RegisterPlayerScore(player));
 
 
-
-                                                       42
 5.3.     Consultas LINQ a Objetos
 5.3.1.    Regla: un operador por línea y materialización aparte
     Regla: En LINQ a objetos, una consulta que devuelve una secuencia se guarda en una variable
-IEnumerable<T> con nombre en plural (Sección 2.1.2) y solo se materializa cuando se necesita
-una colección, en una instrucción aparte con la expresión de colección [.. consulta] (Sección
-3.4.2); un diccionario se materializa con new Dictionary<TKey, TValue>(consulta), porque la
-expresión de colección no admite diccionarios con elementos. Si la consulta encadena
-dos o más operadores, como Where, Select, OrderBy o Chunk, la colección de origen queda en la
-primera línea y cada operador va en su propia línea, con un nivel más de indentación (Sección
-3.5). Prohibido escribir en una sola línea una cadena de dos o más operadores, así como encadenar
-ToList() o ToArray() al final de la consulta (Microsoft, 2025h). Las lambdas de una consulta
-no cambian estado: un recorrido en el que cada elemento cambia un objeto se escribe con foreach,
-porque la consulta se ejecuta tarde y el cambio quedaría escondido en ella.
+IEnumerable<T> con nombre en plural (Sección 2.1.2) y solo se materializa cuando se necesita una
+colección, en una instrucción aparte con la expresión de colección [.. consulta] (Sección 3.4.2).
+Una consulta de KeyValuePair<TKey, TValue> que se necesita como diccionario se materializa
+con new Dictionary<TKey, TValue>(consulta), porque la expresión de colección no admite
+diccionarios con elementos. Si la consulta encadena dos o más operadores, como Where, Select,
+OrderBy o Chunk, la colección de origen queda en la primera línea y cada operador va en su
+propia línea, con un nivel más de indentación (Sección 3.5). Prohibido escribir en una sola línea
+una cadena de dos o más operadores, así como encadenar ToList(), ToArray(), ToHashSet() o
+ToDictionary() al final de la consulta (Microsoft, 2025h).
     Descripción: Los operadores que devuelven una secuencia no se ejecutan al declarar la
 consulta, sino cuando esta se recorre (Microsoft, 2025h); materializarla aparte deja a la vista
 ese momento, y un operador por línea permite leerla como una lista de pasos. Se necesita una
-colección cuando el resultado se devuelve o se guarda como lista, o se recorre más de una vez;
-una secuencia que se recorre una sola vez con foreach no se materializa.
+colección cuando el resultado se devuelve o se guarda como lista, o se recorre más de una vez; una
+secuencia que se recorre una sola vez con foreach no se materializa. El operador .. se lee «todos
+los elementos de»: [.. consulta] crea una colección del tipo de destino con todos los elementos
+de la consulta, así que sirve igual para una lista, un conjunto o un arreglo (Microsoft, 2026l).
     Excepción: Una cadena que termina en un operador de valor único, como Count, Any, First
 o Sum, se ejecuta en ese momento y devuelve un valor, no una secuencia: conserva un operador
 por línea, pero no se guarda en IEnumerable<T> ni se materializa. Una consulta de EF Core
@@ -180,6 +212,18 @@ public IReadOnlyList<string> GetActivePlayerNames()
         .Where(player => player.IsActive)
         .Select(player => player.Name);
     return [.. activeNames];
+}
+
+public Dictionary<string, int> MapScoresByName()
+{
+    IEnumerable<KeyValuePair<string, int>> scoresByName = _players
+        .Where(player => player.IsActive)
+
+
+
+                                                      57
+        .Select(player => KeyValuePair.Create(player.Name, player.Score));
+    return new Dictionary<string, int>(scoresByName);
 }
 
 public void NotifyWaitingPlayers()
@@ -199,6 +243,12 @@ public IReadOnlyList<string> GetActivePlayerNames()
     return _players.Where(player => player.IsActive).Select(player => player.Name).ToList();
 }
 
+public Dictionary<string, int> MapScoresByName()
+{
+    IEnumerable<Player> activePlayers = _players.Where(player => player.IsActive);
+    return activePlayers.ToDictionary(player => player.Name, player => player.Score);
+}
+
 public void NotifyWaitingPlayers()
 {
     IEnumerable<Player> waitingPlayers = _players
@@ -213,6 +263,48 @@ public void NotifyWaitingPlayers()
 
 
 
+5.3.2.    Regla: consulta para filtrar y convertir, foreach para cambiar estado
+    Regla: Un recorrido que solo filtra, convierte o comprueba elementos se escribe como consulta
+LINQ, con operadores como Where, Select o Any. Un recorrido en el que cada elemento cambia
+un objeto se escribe con foreach. Las lambdas de una consulta no cambian estado (Sección
+5.1.2).
+    Descripción: Una consulta dice qué resultado se busca; un ciclo con un if y un return
+obliga a leer cada paso para saberlo. Además, una consulta se ejecuta tarde, cuando se recorre o
+se materializa (Microsoft, 2025h). Un cambio de estado escondido en ella ocurre en un momento
+que no se ve en el código, y por eso los cambios van en un foreach.
+    Código correcto:
+public bool HasActivePlayer()
+{
+    return _players.Any(player => player.IsActive);
+}
 
-                                                      43
+public void ResetScores()
+{
+    foreach (Player player in _players)
+    {
+        player.ResetScore();
+    }
+}
+
+
+
+                                                    58
+     Código incorrecto:
+public bool HasActivePlayer()
+{
+    foreach (Player player in _players)
+    {
+        if (player.IsActive)
+        {
+            return true;
+        }
+    }
+
+     return false;
+}
+
+public void ResetScores()
+{
+    _players.ForEach(player => player.ResetScore());
+}
 ```

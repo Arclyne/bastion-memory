@@ -1,9 +1,11 @@
 ---
 tipo: estandar-texto
 seccion: 10
-verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]])
+verificado: 2027-01-02 (copia literal de pdftotext del PDF v2.8; ver [[estandar-v2.8]])
 ---
 # 10. Inyección de Dependencias
+
+> **No se modifica.** Es el texto del estándar v2.8, la versión final ([[estandar-v2.8]]). Si el código no coincide, cambia el código.
 
 ```text
 10.       Inyección de Dependencias
@@ -19,22 +21,24 @@ declarada mediante una interfaz o una clase abstracta, en lugar de instanciarla 
 clase. Un servicio externo es todo colaborador que realiza entrada o salida (red, disco, base de
 datos), que guarda estado compartido entre clases o cuyo resultado no es determinista, como el
 tiempo o el azar.
-
-
-
-                                                58
     Descripción: Principio de inversión de dependencias de Martin: los módulos de alto nivel
-dependen de abstracciones, no de módulos de bajo nivel (Martin, 2008). Las guías de .NET piden
-además evitar instanciar directamente las clases de las que depende un servicio, porque eso acopla
-el código a una implementación concreta (Microsoft, 2026l).
-    Excepciones:
+dependen de abstracciones, no de módulos de bajo nivel (Martin, 2008). Las guías de inyección
+de dependencias de .NET lo piden también:
 
+      Avoid direct instantiation of dependent classes within services. (Microsoft, 2026p,
+      sección Design services for dependency injection, párr. 3)
+
+
+
+                                                82
+La misma guía explica que instanciarlas directamente acopla el código a una implementación
+concreta (Microsoft, 2026p, sección Design services for dependency injection, párr. 3).
+   Excepciones:
       Una clase de la capa de adaptadores puede recibir un tipo concreto del framework que ella
       misma adapta, como un DbContext de Entity Framework Core en un repositorio.
 
       El ILog de log4net se obtiene en un campo private static readonly con LogManager.GetLogger(typeof(
       uno por clase (Sección 11), y no se inyecta.
-
     Código correcto:
 public sealed class TurnManager
 {
@@ -77,13 +81,12 @@ otra clase crea los servicios que consume.
     Descripción: La raíz de composición es el único lugar de la aplicación donde se arma el grafo
 de objetos; concentrarla ahí permite cambiar una implementación sin tocar las clases que la usan
 (van Deursen & Seemann, 2019).
-
-
-                                               59
-   Excepción: Una clase puede crear las partes que forman parte de ella y comparten su tiempo
+    Excepción: Una clase puede crear las partes que forman parte de ella y comparten su tiempo
 de vida, como una unidad de trabajo que crea sus repositorios sobre el mismo contexto de base
 de datos.
-   Código correcto:
+
+                                               83
+    Código correcto:
 public sealed class BoardGame : Game
 {
     private TurnManager? _turnManager;
@@ -98,26 +101,27 @@ public sealed class BoardGame : Game
     Código incorrecto:
 public sealed class MatchScreen
 {
-    private readonly TurnManager _turnManager = new TurnManager(new DiceRoller());
+    private readonly TurnManager _turnManager = new(new DiceRoller());
 }
 
 
 10.3.     Localizador de Servicios
 10.3.1.    Regla: prohibido pedir servicios al contenedor
-    Regla: Prohibido obtener una dependencia llamando a GetService o GetRequiredService
+   Regla: Prohibido obtener una dependencia llamando a GetService o GetRequiredService
 dentro de una clase; la dependencia se declara en el constructor.
-    Descripción: El localizador de servicios oculta las dependencias de una clase: su constructor
+   Descripción: El localizador de servicios oculta las dependencias de una clase: su constructor
 ya no dice qué necesita y una dependencia faltante solo falla al ejecutar el método (van Deursen
-& Seemann, 2019). Las guías de .NET recomiendan evitar este patrón cuando se puede usar
-inyección, y cuentan como una variante del mismo recibir una fábrica que resuelve dependencias
-al ejecutar (Microsoft, 2026l).
-    Excepción: Un singleton o un servicio en segundo plano que necesita un servicio con ámbito en
-cada operación recibe IServiceScopeFactory por constructor, crea un ámbito por operación y
-resuelve de él ese servicio. Ningún framework abre un ámbito para ellos, y si recibieran el
-servicio con ámbito por constructor lo retendrían mientras viva la aplicación (Microsoft, 2026l,
-2026m). Los servicios WCF PerCall no entran en la excepción: CoreWCF crea un ámbito por cada
-llamada y resuelve de él el servicio con sus dependencias, así que reciben por constructor el
-servicio de aplicación que atiende la petición (CoreWCF, 2026).
+& Seemann, 2019). Las guías de inyección de dependencias de .NET lo establecen así:
+
+     Avoid using the service locator pattern. (Microsoft, 2026p, sección Recommendations,
+     párr. 5)
+
+Como ejemplo, la misma guía pide no llamar a GetService para obtener un servicio cuando se
+puede usar la inyección de dependencias (Microsoft, 2026p, sección Recommendations, párr. 5).
+    Excepción: En la frontera de red, donde el framework crea el servicio y no permite inyectar
+dependencias con un ámbito por llamada, se recibe IServiceScopeFactory por constructor, se
+crea un ámbito por llamada y se resuelve de él el servicio de aplicación que atiende la petición
+(Microsoft, 2026p).
     Código correcto:
 public sealed class MatchService
 {
@@ -135,11 +139,12 @@ public sealed class MatchService
 }
 
     Código incorrecto:
+
+
+
+                                              84
 public sealed class MatchService
 {
-
-
-                                               60
     private readonly IServiceProvider _services;
 
     public MatchService(IServiceProvider services)
@@ -158,15 +163,21 @@ public sealed class MatchService
 
 10.4.     Proveedor de Tiempo
 10.4.1.   Regla: el tiempo se obtiene de un TimeProvider inyectado
-    Regla: Prohibido leer el reloj del sistema con DateTime.Now, DateTime.UtcNow o
+     Regla: Prohibido leer el reloj del sistema con DateTime.Now, DateTime.UtcNow o
 DateTimeOffset.UtcNow fuera de la raíz de composición. Una clase que necesita la hora actual
 recibe un TimeProvider por constructor y llama a GetUtcNow(). En la raíz de composición se
 registra TimeProvider.System.
-    Descripción: El tiempo es un resultado no determinista y, por lo tanto, un servicio externo
-(Sección 10.1). TimeProvider es la abstracción del tiempo que ofrece .NET; con ella el código
-se vuelve predecible y una prueba puede fijar la hora mediante FakeTimeProvider (Microsoft,
-2026j).
-    Código correcto:
+     Descripción: El tiempo es un resultado no determinista y, por lo tanto, un servicio externo
+(Sección 10.1). TimeProvider es la abstracción del tiempo que ofrece .NET, y su guía lo justifica
+así:
+
+      By using TimeProvider, you ensure that your code is testable and predictable. (Mi-
+      crosoft, 2026j, párr. 1)
+
+Para las pruebas, el paquete Microsoft.Extensions.TimeProvider.Testing ofrece
+FakeTimeProvider, una implementación que se puede controlar (Microsoft, 2026j, sección
+FakeTimeProvider implementation, párr. 1).
+   Código correcto:
 public sealed class TurnTimer
 {
     private readonly TimeProvider _timeProvider;
@@ -186,13 +197,11 @@ public sealed class TurnTimer
 public sealed class TurnTimer
 {
     public bool HasTurnExpired(DateTimeOffset turnDeadline)
+
+
+                                               85
     {
-        return DateTimeOffset.UtcNow > turnDeadline;
+          return DateTimeOffset.UtcNow > turnDeadline;
     }
 }
-
-
-
-
-                                              61
 ```

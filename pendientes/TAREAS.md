@@ -26,5 +26,5 @@ El curso pide incrementos semanales auditables en 14 semanas. Sin las rúbricas 
 |---|---|---|
 | Análisis y diseño | contexto, requisitos, SAD, modelo de datos | hecho: requisitos, SAD v0.2 y scripts de la base |
 | Construcción | casos de uso del alcance | 9 con código, 6 parciales, 12 sin código (`ver.py casos`) |
-| Estándar | código revisado contra la v2.4 | revisado hasta el archivo 404 de 493 al 2026-11-11 (Q-08a) |
+| Estándar | código revisado contra la v2.8, la versión final | contra la v2.4, hasta el archivo 404 de 493 al 2026-11-11 (Q-08a); contra la v2.8, los 85 commits de José (CU-01 a CU-14), con 233 faltas por corregir ([[faltas-al-estandar]]) |
 | Pruebas y entrega | casos probados, rúbricas cumplidas | sin empezar; rúbricas sin cargar (Q-01a) |

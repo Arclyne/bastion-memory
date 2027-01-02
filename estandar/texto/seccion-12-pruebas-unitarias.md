@@ -1,9 +1,11 @@
 ---
 tipo: estandar-texto
 seccion: 12
-verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]])
+verificado: 2027-01-02 (copia literal de pdftotext del PDF v2.8; ver [[estandar-v2.8]])
 ---
 # 12. Pruebas Unitarias
+
+> **No se modifica.** Es el texto del estándar v2.8, la versión final ([[estandar-v2.8]]). Si el código no coincide, cambia el código.
 
 ```text
 12.       Pruebas Unitarias
@@ -38,14 +40,13 @@ public void Roll_FaceValueSix_GrantsExtraTurn()
 }
 
    Código incorrecto:
+
+                                              88
 public void TestRollExtraTurn()
 {
 }
 
 
-
-
-                                              64
 12.3.     Estructura Interna (Patrón AAA)
 12.3.1.    Regla: separar Arrange, Act y Assert con líneas en blanco
    Regla: Tres bloques consecutivos — preparación, ejecución, verificación — separados solo
@@ -93,12 +94,10 @@ public void MoveTo_ValidDestination_UpdatesCurrentTile()
 
     player.MoveTo(new BoardTile(2, 3));
 
+
+
+                                              89
     ExpectEqual(2, player.CurrentTile.Row);
     ExpectEqual(3, player.CurrentTile.Column);
 }
-
-
-
-
-                                              65
 ```

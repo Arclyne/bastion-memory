@@ -3,8 +3,8 @@
 Este vault es la fuente de verdad de lo que el equipo sabe y decidió sobre **Bastión** (juego de estrategia por turnos inspirado en Quoridor; C#, MonoGame, CoreWCF sobre TCP, SQL Server). Lo comparten Angel y José, cada uno con su Claude, y se sincroniza por GitHub. Si el vault contradice a la memoria de Claude, gana el vault. Si el vault contradice al código, a los requisitos o al SAD, ganan ellos y se corrige el vault.
 
 ## Orden de autoridad
-1. **El estándar** (`estandar/`) está por encima de cualquier preferencia de Angel, de José o de Claude (D-006a). Si pide algo que en otros proyectos no se usa, se sigue.
-2. Una desviación del estándar solo vale si hay una decisión registrada con `reglas: E-NN` que la justifique. Hoy la mayor es R-39: sin comentarios en el código.
+1. **El estándar v2.8** (`estandar/`) es la versión final y **no se modifica** ([[D-404j-el-estandar-v2-8-es-la|D-404j]]): nadie cambia su texto, sus reglas ni su PDF, ni aunque parezca un error. Está por encima de cualquier preferencia de Angel, de José o de Claude (D-006a). Si pide algo que en otros proyectos no se usa, se sigue.
+2. Una desviación del estándar solo vale si hay una decisión registrada con `reglas: E-NN` que la justifique. Si el código no coincide y no hay decisión, cambia el código, no el estándar. Hoy la mayor es R-39: sin comentarios en el código.
 3. Ningún cambio de código se da por terminado sin revisarlo contra las reglas E-NN que le apliquen y sus decisiones (`ver.py reglas`).
 
 ## Al empezar (siempre, en este orden)
@@ -38,11 +38,11 @@ Buscar en todo: `grep -rn "texto" --include=*.md --exclude-dir=archivo .`
 
 ## Dos clases de notas
 - **Registros** (decisiones, preguntas, tareas, bitácora): un archivo por registro, creado siempre con `python3 herramientas/nuevo.py`. Nunca se inventa un ID ni se crea el archivo a mano.
-- **Notas de referencia** (`ESTADO.md`, `estandar/`, `diseno/`, `codigo/sistemas.md`): una por tema o por caso de uso; se editan en su lugar. No se crean notas de referencia nuevas sin que la persona lo pida.
+- **Notas de referencia** (`ESTADO.md`, `estandar/`, `diseno/`, `codigo/sistemas.md`): una por tema o por caso de uso; se editan en su lugar, menos el estándar (`estandar/texto/`, `reglas.md` y el PDF), que no se toca. No se crean notas de referencia nuevas sin que la persona lo pida.
 
 ## Al cambiar algo (en el momento, no al final de la sesión)
 - Alguien decide algo → `nuevo.py decision`. Si cambia una decisión anterior, la vieja queda `estado: reemplazada por D-…`.
-- Una regla del estándar admite dos lecturas, o dos fuentes se contradicen → `nuevo.py pregunta`; no se resuelve por cuenta de Claude. Al resolverse: decisión nueva y se borra la pregunta.
+- Una regla del estándar admite dos lecturas, o dos fuentes se contradicen → `nuevo.py pregunta`; no se resuelve por cuenta de Claude. Al resolverse: decisión nueva y se borra la pregunta; el texto del estándar queda igual.
 - Queda trabajo pendiente → `nuevo.py tarea`. Al terminarla se borra su archivo.
 - Cambia el código → `codigo/sistemas.md` y la ficha del caso de uso en `diseno/casos/`. Cambia lo que existe → `ESTADO.md`.
 
@@ -63,6 +63,6 @@ Buscar en todo: `grep -rn "texto" --include=*.md --exclude-dir=archivo .`
 
 ## Reglas de código
 - Leer las reglas E-NN que apliquen antes de escribir. Sin rastros de IA en código, commits ni PRs.
-- Antes de escribir o revisar código, `python3 herramientas/ver.py decisiones profesor`. Lo que pidió el profesor manda aunque el estándar muestre lo contrario: el ejemplo correcto de E-75 devuelve `null` y el profesor lo marcó como error (D-075a). Una decisión que nace de una observación del profesor lo dice en `porqué:` para que esa búsqueda la encuentre.
+- Antes de escribir o revisar código, `python3 herramientas/ver.py decisiones profesor`. Lo que pidió el profesor manda aunque el estándar muestre lo contrario: en la v2.4 el ejemplo correcto de E-75 devolvía `null` y el profesor lo marcó como error (D-075a); la v2.8 ya lo prohíbe (E-101). Una decisión que nace de una observación del profesor lo dice en `porqué:` para que esa búsqueda la encuentre.
 - Para correr un script de `database/`, darle a la persona el comando `docker exec` de D-141a, sin escribir nunca la contraseña.
 - Rutas de error: probarlas contra una falla real antes de darlas por buenas. Interfaz con Gum: abrir el juego.

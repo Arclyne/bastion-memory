@@ -1,9 +1,11 @@
 ---
 tipo: estandar-texto
 seccion: 13
-verificado: 2026-11-13 (copia literal de pdftotext del PDF v2.4; ver [[estandar-v2.4]])
+verificado: 2027-01-02 (copia literal de pdftotext del PDF v2.8; ver [[estandar-v2.8]])
 ---
 # 13. Declaración de Uso de Inteligencia Artificial
+
+> **No se modifica.** Es el texto del estándar v2.8, la versión final ([[estandar-v2.8]]). Si el código no coincide, cambia el código.
 
 ```text
 13.     Declaración de Uso de Inteligencia Artificial

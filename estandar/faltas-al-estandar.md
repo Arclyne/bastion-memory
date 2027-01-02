@@ -9,7 +9,7 @@ Un agente leyó los 85 commits que José tenía sobre el `main` de GitHub, del p
 - **Siguen 233 faltas:** 108 tocan el código ([[T-285j-corregir-las-108-faltas-al-estandar|T-285j]]) y 125 están solo en las pruebas ([[T-286j-corregir-las-125-faltas-al-estandar|T-286j]]). Otras 10 ya se corrigieron en commits posteriores.
 - **Casi todas son de forma:** condiciones, nombres y `return`. Ninguna cambia lo que ve quien juega, según la lectura del código.
 - **Ninguna está corregida.** Al corregir una se borra su renglón de esta nota.
-- **Los números de sección son de la v2.8,** no de la v2.4 que guarda este vault en [[reglas]].
+- **Los números de sección son de la v2.8,** la versión final, que está en [[reglas]]. El estándar no se modifica: se corrige el código.
 - **Los renglones son de la versión e3416551.** Después cambiaron 14 de los 151 archivos citados, así que ahí pueden haberse movido.
 - **Faltan los 13 commits del final de la partida y de la reconexión** ([[T-287j-revisar-contra-el-estandar-el-final|T-287j]]).
 - **Qué más se comprobó:** que existan los archivos y renglones citados, y que sean ciertas 12 faltas tomadas al azar y parte de las cinco primeras de abajo.
