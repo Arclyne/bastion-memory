@@ -17,4 +17,4 @@ Fuente: `requisitos-bastion/casos/CU-14-colocar-un-muro.tex` (no se copia).
 - `Bastion.Server.Application.Matches.Moves`
 
 ## Nota
-Revisión de enero, PR Arclyne/bastion#131, sin fusionar: un muro enviado no se puede cambiar (D-387j), el juego pregunta al servidor si duda de una jugada (D-389j), el servidor comprueba si se guardó (D-390j), el turno de quien no tiene jugadas pasa solo (D-392j, falta Angel en la Q-30j) y el muro nuevo queda resaltado (D-393j). Lo que el documento dice distinto está en la T-279j.
+Revisión de enero, PR Arclyne/bastion#131, sin fusionar: un muro enviado no se puede cambiar (D-387j), el juego pregunta al servidor si duda de una jugada (D-389j), el servidor comprueba si se guardó (D-390j), el turno de quien no tiene jugadas pasa solo (D-392j y D-409a) y el muro nuevo queda resaltado (D-393j). Lo que el documento dice distinto está en la T-279j.

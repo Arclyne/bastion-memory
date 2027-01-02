@@ -7,7 +7,7 @@ estado: vigente
 tema: reglas
 ---
 # D-392j · El turno de quien no tiene jugadas pasa solo
-- Jose aprobó la opción A de la [[Q-30j-huecos-que-hace-un-peon-que|Q-30j]] (2027-01-01). Falta que Angel la vea, porque cambia una regla del juego.
+- Jose aprobó (2027-01-01) que el turno pase solo, y Angel lo aceptó el 2027-01-02 ([[D-409a-el-turno-de-quien-no-tiene|D-409a]]).
 - en partidas de cuatro, el turno va al siguiente jugador que pueda mover su peón o colocar un muro. El servidor lo revisa después de cada jugada y cada vez que alguien sale, por abandono, por reloj o por desconexión.
 - el jugador saltado lee «No tenías jugadas posibles, así que tu turno pasó.» y su reloj no corre. Si su peón no puede moverse pero todavía cabe un muro, al elegirlo lee «Tu peón no puede moverse. Coloca un muro.»
 - porqué: la partida se detenía hasta que se acababa el reloj de ese jugador, y entonces el servidor lo sacaba.

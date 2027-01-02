@@ -14,4 +14,4 @@ grupo: construir
 - código (desde `bastion/src/`): `Bastion.Domain/Matches/Boards/PathPolicy.cs:51-58`; `Bastion.Domain/Matches/Moves/PawnMovePolicy.cs:25-46`; `Bastion.Domain/Matches/Match.cs:457-483, 850-864`; `Bastion.Client/Screens/Matches/MatchPlayViewModel.cs:152-156, 562-575`.
 - avance (2027-01-01, visto en el juego): resuelta en el PR Arclyne/bastion#131, abierto y sin fusionar ([[D-392j-el-turno-de-quien-no-tiene|D-392j]]). Borrar esta tarea cuando se fusione.
 - hecho cuando: la posición del ejemplo tiene una salida y una prueba de dominio
-- bloqueada por: [[Q-30j-huecos-que-hace-un-peon-que|Q-30j]]
+- bloqueada por: la fusión del PR Arclyne/bastion#131. Angel ya aceptó la regla ([[D-409a-el-turno-de-quien-no-tiene|D-409a]]).

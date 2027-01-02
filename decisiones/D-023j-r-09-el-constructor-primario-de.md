@@ -3,7 +3,7 @@ tipo: decision
 id: D-023j
 fecha: 2026-11-10
 autor: jose
-estado: vigente
+estado: reemplazada por D-161a
 tema: estandar
 origen: journal R-09
 reglas: E-07

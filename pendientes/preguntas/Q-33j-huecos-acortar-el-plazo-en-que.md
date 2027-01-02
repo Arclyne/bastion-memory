@@ -3,10 +3,11 @@ tipo: pregunta
 id: Q-33j
 fecha: 2026-12-24
 autor: jose
-estado: abierta
+estado: contestada por D-411a
 grupo: proyecto
 ---
 # Q-33j · Huecos: acortar el plazo en que el servidor nota una caída de red
+- **Contestada** (2027-01-02): una señal cada 15 segundos y 45 de silencio ([[D-411a-senal-cada-15-segundos-y-45|D-411a]]). El archivo se borra con la [[T-304j-angel-quitar-los-enlaces-a-cuatro|T-304j]].
 - qué hay que decidir: hoy el canal de avisos vence a los 3 minutos sin actividad y la señal de vida va en un solo sentido. Opción A: que el servidor note la falta de señal de vida en unos 60 s, menos que el reloj más corto. Opción B: aceptar el retraso y anotarlo junto a la regla de desconexión.
 - qué se sabe: `Bastion.Server.Host/ServiceBindings.cs:11, 33-36`; `Bastion.Contracts/Sessions/ISessionService.cs:25-26`; D-287j dice que la caída real de la red no se probó; D-278j.
 - qué eligió Jose (2027-01-02): que el juego mande una señal cada 15 segundos, que el servidor la conteste y que dé la conexión por perdida a los 45 de silencio. Falta que Angel confirme los tiempos.

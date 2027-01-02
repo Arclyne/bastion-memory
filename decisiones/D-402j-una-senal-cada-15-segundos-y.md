@@ -7,7 +7,7 @@ estado: vigente
 tema: red
 ---
 # D-402j · Una señal cada 15 segundos y 45 de silencio dan la conexión por perdida
-- Jose aprobó la opción A del lote 5 de la reconexión (2027-01-02). Falta que Angel confirme los tiempos ([[Q-33j-huecos-acortar-el-plazo-en-que|Q-33j]]).
+- Jose aprobó la opción A del lote 5 de la reconexión (2027-01-02), y Angel aceptó los tiempos el mismo día ([[D-411a-senal-cada-15-segundos-y-45|D-411a]]).
 - el juego manda la señal cada 15 segundos y el servidor la contesta; el juego nota el corte en 35 segundos como máximo. A los 45 de silencio el servidor cierra el canal y empieza el minuto para volver.
 - porqué: con la red congelada el servidor tardaba casi tres minutos; el rival no veía nada y el ausente podía perder por tiempo.
 - alternativas: dejarlo como estaba; señales en los dos sentidos, como SignalR, que habría que programar aparte.

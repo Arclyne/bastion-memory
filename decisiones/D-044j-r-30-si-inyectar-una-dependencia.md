@@ -3,7 +3,7 @@ tipo: decision
 id: D-044j
 fecha: 2026-11-10
 autor: jose
-estado: vigente
+estado: reemplazada por D-161a
 tema: estandar
 origen: journal R-30
 reglas: E-07, E-81

@@ -3,7 +3,7 @@ tipo: decision
 id: D-026j
 fecha: 2026-11-10
 autor: jose
-estado: vigente
+estado: reemplazada en parte por D-084a
 tema: estandar
 origen: journal R-12
 reglas: E-54

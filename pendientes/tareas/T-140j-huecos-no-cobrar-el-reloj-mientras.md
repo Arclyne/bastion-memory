@@ -14,6 +14,6 @@ grupo: construir
 - código (desde `bastion/src/`): `Bastion.Server.Host/Common/ServiceFailureHandler.cs:88`; `Bastion.Server.Host/Matches/MatchClockBackgroundService.cs:41-51`; `Bastion.Server.Adapters/Persistence/Repositories/MatchRepository.cs:348-359`; `Bastion.Domain/Matches/Match.cs:219-235, 386-406`.
 - relacionado: D-091a.
 - avance (2027-01-01): si la base guardó la jugada y solo falló la respuesta, el servidor ya lo comprueba y avisa a los dos ([[D-390j-si-falla-el-guardado-de-una|D-390j]], PR Arclyne/bastion#131, sin fusionar). Falta lo principal: no cobrar el reloj mientras la base no guarda.
-- avance (2027-01-02, visto en el juego): resuelta en el PR Arclyne/bastion#132, abierto y sin fusionar ([[D-398j-el-tiempo-de-una-falla-del|D-398j]]), falta Angel en la [[Q-47j-si-el-reloj-no-se-cobra|Q-47j]]. Borrar esta tarea cuando se fusione.
+- avance (2027-01-02, visto en el juego): resuelta en el PR Arclyne/bastion#132, abierto y sin fusionar ([[D-398j-el-tiempo-de-una-falla-del|D-398j]]), y Angel la aceptó ([[D-410a-el-reloj-no-se-cobra-durante|D-410a]]). Borrar esta tarea cuando se fusione.
 - hecho cuando: una caída de la base no hace perder a nadie por tiempo
 - bloqueada por: nada
