@@ -44,7 +44,7 @@ Ningún caso de uso. Detalle: `python3 herramientas/ver.py casos`.
 - `ToClientException` → `ToServiceCallException` (D-160a): rama local `rename-service-call-exception` sin commit ni compilar (T-72a). Si se renombran los `ToContract…`: Q-21a.
 - Claude compiló main cfc35ae y pasan las 2,086 pruebas (Domain 489, Application 706, Client 891; 2026-11-30), pero no abrió el juego. Los estados salen de nombres de contratos y carpetas (T-06a).
 - El mapa del código se regeneró el 2026-12-24 desde main 42f324ec (copia local igual a GitHub, hasta el PR #119; los #118 y #119 cambian la barra del menú por botones de icono y ponen el tablero 3D detrás del menú, abiertos en las pruebas en vivo del código por correo). Antes, el 2026-12-10 desde 59e9a42 (PR #92 a #110; el #108 reparte las carpetas grandes por subfuncionalidad y mueve 253 tipos de espacio de nombres). Nadie abrió el juego tras los PR #79 a #86 (enlaces, entrada nueva, `PlayerDirectory`, ranking con fotos), ni tras los #80 y #82 (bitácora del 2026-12-04). Ramas sin PR: `split-matches-folder` (D-251a, af06b6f) parte `Server.Application/Matches` por subfuncionalidad; las pruebas por técnica (D-250a) están en `pruebas-criterio.patch` de la carpeta del proyecto.
-- Si la revisión del código contra el estándar terminó (Q-08a). Rúbricas y fechas de los entregables: no están en el vault (Q-01a).
+- Si la revisión del código contra el estándar terminó (Q-08a). La de los commits de José que no están en el main de GitHub dejó 233 faltas sin corregir: [[faltas-al-estandar]]. Rúbricas y fechas de los entregables: no están en el vault (Q-01a).
 - La sincronización real entre dos computadoras: el vault aún no es un repositorio (T-01a).
 
 ## Contradicciones abiertas entre estándar, requisitos, SAD y código
