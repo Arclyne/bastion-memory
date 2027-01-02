@@ -13,4 +13,4 @@ tema: interfaz
 - los colores se eligieron comparando varios en el mismo tablero: blanco translúcido para la casilla (`Palette.VacatedSquare`) y `AccentSoft` para el muro (`Palette.NewestWall`).
 - visto en el juego en partidas de cuatro: mover, saltar, colocar un muro, volver a la partida y entrar a otra sin cerrar el juego. No se vio en el tablero rápido ni en la ventana más chica.
 - límites: al volver a la partida solo se marca un muro, porque el servidor no manda de dónde venía el peón; y en un salto, un peón atraviesa al otro por un instante.
-- dónde vive: rama local `match-last-move` de Jose, con commit y sin subir; va después de `match-skipped-turn`. Detalle en `bastion2.0/context/revision-jugadas/08-lote-6-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#131, abierto y sin fusionar (commit de la rama `match-last-move`); va después del #130. Detalle en `bastion2.0/context/revision-jugadas/08-lote-6-codigo.md`.

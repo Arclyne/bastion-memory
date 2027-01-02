@@ -17,6 +17,6 @@ grupo: construir
 - textos propuestos: Claude eligió, sin aprobar. Iniciar la búsqueda con tiempo agotado está en [[T-114j-huecos-preguntar-como-quedo-una-accion|T-114j]].
 - ojo (segunda revisión, caso 14): tras un corte corto la búsqueda puede seguir viva en el servidor; el texto propuesto «…se canceló tu búsqueda…» sería falso ahí. Ver [[T-212j-huecos-2-recuperar-la-busqueda-y|T-212j]].
 - más (segunda revisión, caso 33, confirmado por Fable, baja-media, común con el servidor caído): sin red, la búsqueda dice «La búsqueda de partida no está disponible en este momento.» en vez de culpar a la conexión (`MatchSearchViewModel.cs:365-368`).
-- avance (2027-01-01, visto en el juego): en la rama local `match-search-form` de Jose, sin subir quedaron los avisos del canal caído, de la falta de conexión y de la sala abierta en otro equipo ([[D-371j-la-busqueda-de-partida-contesta-a|D-371j]]). Falta la partida que aparece sin buscar, «Cancela la búsqueda primero.» sin panel, y las dos de gravedad baja.
+- avance (2027-01-01, visto en el juego): en el PR Arclyne/bastion#129, abierto y sin fusionar, quedaron los avisos del canal caído, de la falta de conexión y de la sala abierta en otro equipo ([[D-371j-la-busqueda-de-partida-contesta-a|D-371j]]). Falta la partida que aparece sin buscar, «Cancela la búsqueda primero.» sin panel, y las dos de gravedad baja.
 - hecho cuando: cada mensaje dice lo que pasó y qué puede hacer el jugador
 - bloqueada por: nada

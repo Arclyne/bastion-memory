@@ -25,3 +25,6 @@ Fuente: `requisitos-bastion/casos/CU-13-mover-el-peon.tex` (no se copia).
 - `Bastion.Client.Networking.Matches.Moves`
 - `Bastion.Client.Screens.Matches`
 - `Bastion.Client.Screens.Matches.Scene`
+
+## Nota
+Revisión de enero, PR Arclyne/bastion#131, sin fusionar: el tablero no recibe clics ni teclas detrás de una ventana (D-387j), la sesión terminada lleva al inicio (D-388j), el juego pregunta al servidor si duda de una jugada (D-389j), el servidor comprueba si se guardó (D-390j), el turno de quien no tiene jugadas pasa solo (D-392j, falta Angel en la Q-30j) y la última jugada queda marcada (D-393j). Lo que el documento dice distinto está en la T-279j.
