@@ -14,4 +14,4 @@ tema: reglas
 - porqué: el apodo es público y no se puede cambiar. Se midió con unas 71,000 palabras en inglés y español.
 - a sabiendas: se escapa una letra cambiada por otra («tomto»), y puede caer un inocente en minúsculas («squadminer»).
 - responde la parte del apodo de [[Q-41j-huecos-2-que-tan-estricto-debe|Q-41j]]; el chat sigue abierto.
-- dónde vive: PR Arclyne/bastion#123, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-crear-cuenta/07-lote-5-codigo.md`.
+- dónde vive: PR Arclyne/bastion#123, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-crear-cuenta/07-lote-5-codigo.md`.

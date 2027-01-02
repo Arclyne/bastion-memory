@@ -14,4 +14,4 @@ grupo: estandar
 - ver en el juego: entrar con código, crear una cuenta y verificar el correo.
 - código: ya está escrito y probado en una copia. En la computadora de José, `bastion2.0/context/revision-estandar/03-lote-1-codigo.md` lo explica y `parches/lote-01.patch` lo aplica.
 - hecho cuando: el lote tiene su commit, pasan las pruebas, se vio en el juego y de [[faltas-al-estandar]] se borraron sus renglones y su fila del plan (lote 1).
-- bloqueada por: José lo tiene que aprobar. Va en una rama nueva que sale de `match-return-tests`, la del PR Arclyne/bastion#133.
+- bloqueada por: José lo tiene que aprobar. Va en una rama nueva que sale de main, donde ya están los PR que se revisaron.

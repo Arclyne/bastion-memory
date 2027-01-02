@@ -11,5 +11,5 @@ tema: seguridad
 - al iniciar sesión no se cierra nada: quien supiera la contraseña podría sacar al dueño.
 - Claude aplicó la misma regla al activar la verificación, para no tener dos. Ahí casi no pasa: acertar la contraseña borra los errores ([[D-358j-el-cambio-de-contrasena-se-guarda|D-358j]]).
 - descartado: dejarlo igual, y cerrar solo la sesión que falló.
-- cumple CU-05 y CU-06 FA-04. Cambia lo que decía la T-20j.
-- dónde vive: PR Arclyne/bastion#128, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-general/01-revision-de-todo.md`.
+- cumple CU-05 y CU-06 FA-04. Antes esos códigos no cerraban sesiones, a propósito.
+- dónde vive: PR Arclyne/bastion#128, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-general/01-revision-de-todo.md`.

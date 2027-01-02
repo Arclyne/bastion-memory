@@ -20,4 +20,4 @@ Fuente: `requisitos-bastion/casos/CU-12-expulsar-jugador-sala.tex` (no se copia)
 ## Nota
 El PR Arclyne/bastion#40 (fusionado el 2026-11-19) agrega la operación y el diálogo; la sala ya rechazaba al expulsado (`HasKicked`). Sin bitácora de esa sesión.
 
-Revisión de enero, PR Arclyne/bastion#130, sin fusionar: expulsar espera al servidor (D-378j), la sala se vuelve a pedir si se pierde la respuesta (D-381j) y quien salió justo antes tampoco vuelve (D-382j). Falta el invitado que entra con otra cuenta (T-260j, Q-38j).
+Revisión de enero, PR Arclyne/bastion#130, fusionado el 2027-01-02: expulsar espera al servidor (D-378j), la sala se vuelve a pedir si se pierde la respuesta (D-381j) y quien salió justo antes tampoco vuelve (D-382j). Falta el invitado que entra con otra cuenta (T-260j, Q-38j).

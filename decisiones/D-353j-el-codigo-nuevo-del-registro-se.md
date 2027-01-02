@@ -14,4 +14,4 @@ tema: reglas
 - porqué: un reenvío fallido dejaba al jugador sin ningún código que sirviera.
 - contradice CU-02 FA-13, que cambia el código antes de enviarlo. Falta avisar a Angel y corregir el documento.
 - descartado: una biblioteca de reintentos y una bandeja de salida en la base.
-- dónde vive: PR Arclyne/bastion#123, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-crear-cuenta/05-lote-3-codigo.md` y `09-lote-7-codigo.md`.
+- dónde vive: PR Arclyne/bastion#123, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-crear-cuenta/05-lote-3-codigo.md` y `09-lote-7-codigo.md`.

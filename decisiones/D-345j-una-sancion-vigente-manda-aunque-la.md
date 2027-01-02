@@ -12,4 +12,4 @@ tema: reglas
   - el jugador suspendido ve hasta cuándo, y el expulsado, que es definitivo.
 - porqué: había tres caminos por los que un sancionado podía entrar.
 - descartado: apartar la fila de la cuenta durante toda la entrada, y `ExecuteUpdate` con condición.
-- dónde vive: PR Arclyne/bastion#121, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-inicio-de-sesion/05-lote-3-codigo.md` y `06-lote-4-codigo.md`.
+- dónde vive: PR Arclyne/bastion#121, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-inicio-de-sesion/05-lote-3-codigo.md` y `06-lote-4-codigo.md`.

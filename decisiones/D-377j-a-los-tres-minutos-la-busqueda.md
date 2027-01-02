@@ -14,4 +14,4 @@ tema: interfaz
 - el modo y el reloj elegidos se siguen viendo en la tarjeta del menú. El panel ahora crece con su contenido, porque el texto ocupa dos renglones.
 - descartado: dejarlo como estaba (B) y decir cuántos buscan en cada modo (C).
 - visto en el juego en español y en inglés, también en la ventana mínima.
-- dónde vive: el PR Arclyne/bastion#129, abierto y sin fusionar (rama `match-search-slow-notice`). Detalle en `bastion2.0/context/revision-buscar-partida/10-lote-8-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#129, fusionado el 2027-01-02 (rama `match-search-slow-notice`). Detalle en `bastion2.0/context/revision-buscar-partida/10-lote-8-codigo.md`.

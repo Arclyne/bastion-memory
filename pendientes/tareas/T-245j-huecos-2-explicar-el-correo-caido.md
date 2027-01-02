@@ -15,4 +15,4 @@ grupo: construir
 - código (desde `wt-correo/src/`): `Bastion.Client/Screens/TwoFactorCodeEntry.cs:53-63`; `Bastion.Server.Application/Accounts/TwoFactor/TwoFactorVerifier.cs:66, 136-141, 199-203, 286`; `Bastion.Server.Host/Program.cs:115-124`; `bastion2.0/servidor-vm/1-configurar.ps1:253-262` y `4-iniciar-servidor.ps1:22-23`.
 - más (segunda revisión, caso 29, rama del PR #120, confirmado por Fable, baja): en modo carpeta la bitácora de accesos guarda «enviado» aunque nada llegue a un buzón (`FolderVerificationEmailSender.cs:29-52`; `TwoFactorVerifier.cs:144-146`).
 - hecho cuando: con el correo caído el jugador sabe qué pasa y qué hacer, y el servidor de la máquina virtual no puede quedar en modo carpeta sin avisar
-- bloqueada por: que el PR #120 se una
+- bloqueada por: nada. El PR Arclyne/bastion#120 ya está en main

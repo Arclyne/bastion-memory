@@ -7,8 +7,8 @@ generado: sí (herramientas/mapa_codigo.py; no editar a mano; ver herramientas/L
 Formato. proyectos: `Proyecto | framework | ref:proyectos | paq:paquetes`. tipos: `Nombre TipoLíneas | miembros públicos` (C clase, R record, I interfaz, E enum, S struct; `~` interno; `+N` = N más sin listar). contratos: `Operación(parámetros) -> retorno [oneway] !fallas`. tablas: `Tabla | script | columnas`. Qué hace cada proyecto: [[sistemas]]. Valores: [[valores]]. Qué caso de uso usa cada cosa: `python3 herramientas/ver.py casos`.
 
 # huella
-repo=bastion commit=42f324ec rama=main generado=2026-12-24
-huella: archivos=1489 lineas=143760 codigo=39555957 sql=5a823b41
+repo=bastion commit=00d4edce rama=main generado=2027-01-02
+huella: archivos=1661 lineas=189632 codigo=9774cb54 sql=cb4607ea
 # solucion
 Bastion.slnx
 # proyectos
@@ -30,21 +30,23 @@ Bastion.Server.Application.Tests | heredado | ref:Bastion.Server.Application | p
 Bastion.Server.Host.Tests | heredado | ref:Bastion.Contracts,Bastion.Server.Host | paq:System.ServiceModel.NetTcp
 Bastion.Server.Integration.Tests | heredado | ref:Bastion.Server.Host | paq:Testcontainers.MsSql
 # pruebas
-Bastion.Client.Tests | clases=93 pruebas=1681
-Bastion.Contracts.Tests | clases=1 pruebas=4
-Bastion.Domain.Tests | clases=45 pruebas=527
+Bastion.Client.Tests | clases=124 pruebas=3052
+Bastion.Contracts.Tests | clases=1 pruebas=5
+Bastion.Domain.Tests | clases=56 pruebas=664
 Bastion.Logging.Tests | clases=1 pruebas=6
-Bastion.Server.Adapters.Persistence.Tests | clases=6 pruebas=9
-Bastion.Server.Adapters.Tests | clases=4 pruebas=15
-Bastion.Server.Application.Tests | clases=44 pruebas=793
-Bastion.Server.Host.Tests | clases=29 pruebas=726
+Bastion.Server.Adapters.Persistence.Tests | clases=8 pruebas=25
+Bastion.Server.Adapters.Tests | clases=7 pruebas=31
+Bastion.Server.Application.Tests | clases=59 pruebas=1371
+Bastion.Server.Host.Tests | clases=37 pruebas=931
 Bastion.Server.Integration.Tests | clases=1 pruebas=3
 # contratos
 ## IAccountService
-LogIn(credentials,device) -> PlayerSession !InvalidCredentialsFault,AccountRestrictedFault,TwoFactorRequiredFault
+LogIn(credentials,device) -> PlayerSession !InvalidCredentialsFault,AccountRestrictedFault,TwoFactorRequiredFault,OutdatedClientFault
 CompleteLogIn(answer,device) -> PlayerSession !InvalidVerificationFault,LoginCodeRejectedFault,AccountRestrictedFault
+SendLoginEmailCode(verificationToken,device) -> void !InvalidVerificationFault,AccountRestrictedFault,EmailCodeNotSentFault
+CompleteLogInWithEmailCode(answer,device) -> PlayerSession !InvalidVerificationFault,LoginCodeRejectedFault,AccountRestrictedFault
 AbandonLogIn(verificationToken,device) -> void oneway
-EnterAsGuest(device) -> PlayerSession !InvalidCredentialsFault,GuestEntryRejectedFault
+EnterAsGuest(device) -> PlayerSession !InvalidCredentialsFault,GuestEntryRejectedFault,OutdatedClientFault
 ## IAccountSettingsService
 ChangePassword(sessionToken,form) -> int !InvalidSessionFault,PasswordChangeRejectedFault,AccountRestrictedFault
 ChangePreferredLanguage(sessionToken,languageCode) -> void !InvalidSessionFault,UnsupportedLanguageFault
@@ -56,6 +58,8 @@ CompleteEnablingTwoFactor(sessionToken,answer) -> void !InvalidSessionFault,Inva
 AbandonEnablingTwoFactor(sessionToken,verificationToken) -> void oneway
 StartDisablingTwoFactor(sessionToken,password) -> IssuedVerification !InvalidSessionFault,TwoFactorRejectedFault,AccountRestrictedFault
 CompleteDisablingTwoFactor(sessionToken,answer) -> void !InvalidSessionFault,InvalidVerificationFault,TwoFactorRejectedFault,AccountRestrictedFault
+SendRemovalEmailCode(sessionToken,verificationToken) -> void !InvalidSessionFault,InvalidVerificationFault,TwoFactorRejectedFault,AccountRestrictedFault,EmailCodeNotSentFault
+CompleteDisablingWithEmailCode(sessionToken,answer) -> void !InvalidSessionFault,InvalidVerificationFault,TwoFactorRejectedFault,AccountRestrictedFault
 AbandonDisablingTwoFactor(sessionToken,verificationToken) -> void oneway
 ## IChatService
 SendChatMessage(sessionToken,text) -> ChatMessageReceipt !InvalidSessionFault,ChatChannelForbiddenFault,ChatMessageRejectedFault
@@ -82,12 +86,13 @@ MovePawn(sessionToken,pawnMove) -> void !InvalidSessionFault,MatchNotJoinedFault
 PlaceWall(sessionToken,wall) -> void !InvalidSessionFault,MatchNotJoinedFault,NotYourTurnFault,IllegalWallFault
 FindOngoingMatch(sessionToken) -> OngoingMatch !InvalidSessionFault
 RejoinMatch(sessionToken,matchId) -> MatchSnapshot !InvalidSessionFault,MatchNotJoinedFault
+ResumeMatch(sessionToken,matchId) -> MatchSnapshot !InvalidSessionFault,MatchNotJoinedFault
 OfferDraw(sessionToken,matchId) -> void !InvalidSessionFault,MatchNotJoinedFault,DrawOfferRejectedFault
 RespondToDraw(sessionToken,matchId,isAccepted) -> void !InvalidSessionFault,MatchNotJoinedFault,DrawNotPendingFault
 ## IMatchmakingService
 StartSearch(sessionToken,options) -> void !InvalidSessionFault,SearchRejectedFault
-CancelSearch(sessionToken) -> void oneway
-ConfirmPresence(sessionToken) -> void oneway
+CancelSearch(sessionToken) -> void !InvalidSessionFault
+ConfirmPresence(sessionToken) -> void !InvalidSessionFault
 ## INotificationCallback
 Notify(notification) -> void oneway
 ## IConversationService
@@ -103,7 +108,7 @@ ChangePhoto(sessionToken,photo) -> string !InvalidSessionFault,ProfileRejectedFa
 RemovePhoto(sessionToken) -> void !InvalidSessionFault,ProfileRejectedFault
 GetPhoto(sessionToken,nickname) -> byte[] !InvalidSessionFault,ProfileRejectedFault
 ## IRegistrationService
-Register(form,device) -> VerificationCodeDelivery !RegistrationRejectedFault
+Register(form,device) -> VerificationCodeDelivery !RegistrationRejectedFault,OutdatedClientFault
 CheckNickname(nickname) -> NicknameCheckResult
 VerifyEmail(identifier,code,device) -> void !EmailVerificationRejectedFault
 ResendVerificationCode(identifier,device) -> VerificationCodeDelivery !EmailVerificationRejectedFault,EmailVerificationResendThrottledFault
@@ -120,14 +125,14 @@ SetReady(sessionToken,isReady) -> RoomState !InvalidSessionFault,RoomRejectedFau
 ChangeOptions(sessionToken,options) -> RoomState !InvalidSessionFault,RoomRejectedFault
 StartMatch(sessionToken) -> void !InvalidSessionFault,RoomRejectedFault
 KickPlayer(sessionToken,nickname) -> RoomState !InvalidSessionFault,RoomRejectedFault
-LeaveRoom(sessionToken) -> void oneway
+LeaveRoom(sessionToken) -> void !InvalidSessionFault
 FindOwnRoom(sessionToken) -> OwnRoomResult !InvalidSessionFault
 ## ISessionService
 Subscribe(sessionToken) -> void !InvalidSessionFault
-KeepAlive() -> void oneway
+KeepAlive() -> void
 # tipos
 ## Bastion.Client
-BastionGame C323
+BastionGame C333
 Program C62 | Main
 ## Bastion.Client.Controls
 AvatarView C86
@@ -135,42 +140,48 @@ CheckField C27
 CountBadge C37
 HoverHint C32
 IconPillButton C56
+InputChain C72 | FocusFirst,ReleaseFocus
+KeyboardHold C33 | ForgetField,GiveBack,Take
 LanguagePicker C19
 LoadingSpinner C53 | Activity
-ModalLayer C42
+ModalLayer C44
 NoticeBox C138
-PasswordField C20
+PasswordField C34
 RevealToggle C51
+SingleLineInput C29 | Attach
 SocialNetworkIconView C40
 StepDots C92
 TabButton C40
 TextField C20
 ## Bastion.Client.Localization
 ILanguagePreferenceStore I8 | LoadCultureName,SaveCultureName
-ILanguageService I39 | ChangeLanguage,LoadInitialLanguage
+ILanguageService I52 | ChangeLanguage,LoadInitialLanguage,RestoreDeviceLanguage,ShowAccountLanguage
 LanguageCatalog C73 | FindByCultureName,FindClosest,FindPreferred
 LanguagePreferenceStore C59 | LoadCultureName,SaveCultureName
-LanguageService C173 | ChangeLanguage,LoadInitialLanguage
+LanguageService C208 | ChangeLanguage,LoadInitialLanguage,RestoreDeviceLanguage,ShowAccountLanguage
 PlacementText C23 | Show
 PlayerNameText C22 | Show
 SupportedLanguage R28 | ToString
 ## Bastion.Client.Networking
-ServerConnection C150 | Dispose
+ServerConnection C156 | Dispose
 ## Bastion.Client.Networking.Accounts
-AccountContractTranslator C174 | ToAnswer,ToPendingVerification,ToServiceCallException,ToSetup
-AccountRestrictedException C19
+AccountContractTranslator C222 | ToAnswer,ToEmailAnswer,ToOutdatedClientException,ToPendingVerification,ToServiceCallException,ToSetup
+AccountRestrictedException C21
 AccountRestriction E10 | Locked,Pending,Suspended,Banned,TooManyAttempts
+EmailCodeNotSentException C19
+EmailCodeNotSentReason E7 | TooSoon,DeliveryFailed
 InvalidVerificationException C29
 LoggedInSession C25
 PendingVerification R18
 ## Bastion.Client.Networking.Accounts.Login
-AccountClient C110 | AbandonLogIn,CompleteLogIn,EnterAsGuest,LogIn
+AccountClient C149 | AbandonLogIn,CompleteLogIn,CompleteLogInWithEmailCode,EnterAsGuest,LogIn,SendLoginEmailCode
 GuestEntryRejectedException C18
-IAccountClient I12 | AbandonLogIn,CompleteLogIn,EnterAsGuest,LogIn
+IAccountClient I16 | AbandonLogIn,CompleteLogIn,CompleteLogInWithEmailCode,EnterAsGuest,LogIn,SendLoginEmailCode
 InvalidCredentialsException C29
 LoginCodeRejectedException C19
 LoginCodeRejection E8 | WrongCode,AttemptsExhausted,CodeAlreadyUsed
 LoginCredentials C19
+OutdatedClientException C17
 TwoFactorRequiredException C17
 ## Bastion.Client.Networking.Accounts.Settings
 AccountSettingsClient C82 | ChangePassword,ChangePreferredLanguage,LogOut
@@ -179,14 +190,15 @@ PasswordChangeRejectedException C16
 PasswordChangeRejection E9 | WrongPassword,SamePassword,PolicyNotMet,GuestAccount
 ## Bastion.Client.Networking.Accounts.TwoFactor
 AuthenticatorSetup R23
-ITwoFactorClient I18 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteEnablingTwoFactor,IsTwoFactorEnabled,StartDisablingTwoFactor,StartEnablingTwoFactor
-TwoFactorClient C131 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteEnablingTwoFactor,IsTwoFactorEnabled,StartDisablingTwoFactor,StartEnablingTwoFactor
+ITwoFactorClient I22 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteDisablingWithEmailCode,CompleteEnablingTwoFactor,IsTwoFactorEnabled,SendRemovalEmailCode,StartDisablingTwoFactor,StartEnablingTwoFactor
+TwoFactorClient C159 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteDisablingWithEmailCode,CompleteEnablingTwoFactor,IsTwoFactorEnabled,SendRemovalEmailCode,StartDisablingTwoFactor,StartEnablingTwoFactor
 TwoFactorRejectedException C19
 TwoFactorRejection E12 | WrongCode,AttemptsExhausted,CodeAlreadyUsed,WrongPassword,AlreadyEnabled,AlreadyDisabled,GuestAccount
 ## Bastion.Client.Networking.Channels
 ChannelLifecycle C122 | ApplyCertificateValidation,CallAndClose,CloseOrAbort,CreateAddress,CreateBinding,CreateLargeMessageBinding
 ConnectionLostException C29
 DeviceIdentity C27 | GetClientVersion,GetFingerprint
+IReconnectionRequester I8 | RequestReconnection
 IServiceChannel I11 | Call
 ISessionChannelFactory I8 | CreateChannel
 ServerAddress C57 | Create,GetCertificateThumbprint
@@ -196,6 +208,7 @@ ServiceChannel C52 | Call,Dispose
 ServiceFailureTranslator C23 | ToServiceCallException
 SessionChannelFactory C33 | CreateChannel,Dispose
 ThumbprintX509CertificateValidator C40 | Validate
+WatchedServiceChannel C56 | Call
 ## Bastion.Client.Networking.Chat
 ChatAuthor R18
 ChatChannelForbiddenException C29
@@ -238,8 +251,8 @@ MatchHistoryRejectedException C16
 MatchHistoryRejection E7 | InvalidSelection,GuestAccount
 MatchPeriod R8
 ## Bastion.Client.Networking.Matches
-IMatchClient I45 | AbandonMatch,FindOngoingMatch,MovePawn,OfferDraw,PlaceWall,PreviewAbandonment,RejoinMatch,RespondToDraw
-MatchClient C208 | AbandonMatch,FindOngoingMatch,MovePawn,OfferDraw,PlaceWall,PreviewAbandonment,RejoinMatch,RespondToDraw
+IMatchClient I47 | AbandonMatch,FindOngoingMatch,MovePawn,OfferDraw,PlaceWall,PreviewAbandonment,RejoinMatch,RespondToDraw,ResumeMatch
+MatchClient C217 | AbandonMatch,FindOngoingMatch,MovePawn,OfferDraw,PlaceWall,PreviewAbandonment,RejoinMatch,RespondToDraw,ResumeMatch
 MatchContractTranslator C211 | ToDrawOfferRejectedException,ToEndedMatchReason,ToIllegalWallException,ToMatchEndedEventArgs,ToParticipationEndedEventArgs,ToPawnMove,ToPlacedOrientation,ToPreviewedAbandonment,ToWallPlacement
 MatchNotJoinedException C29
 PreviewedAbandonment R14
@@ -248,11 +261,11 @@ EndedMatchReason E11 | Goal,Timeout,Resignation,Draw,Abandonment,Disconnection
 PlayerStanding R18
 StandingResult E9 | StillPlaying,Won,Lost,Draw
 ## Bastion.Client.Networking.Matches.Connection
-FoundOngoingMatch R8
-MatchSnapshotTranslator C104 | ToOngoingMatch,ToRejoinedMatch
-RejoinedMatch R29
+FoundOngoingMatch R14
+MatchSnapshotTranslator C110 | ToOngoingMatch,ToRejoinedMatch
+RejoinedMatch R31
 RejoinedMove R16
-RejoinedPlayer R20
+RejoinedPlayer R23
 ## Bastion.Client.Networking.Matches.Draws
 DrawNotPendingException C29
 DrawOfferRefusal E8 | NotTwoPlayers,AlreadyOffered,TooSoon
@@ -268,17 +281,17 @@ WallPlacementRejection E9 | NoWallsLeft,OutOfBoard,GrooveTaken,WouldBlockPlayer
 ## Bastion.Client.Networking.Matchmaking
 FoundMatchFormat R3
 FoundMatchParticipant R24
-IMatchmakingClient I21 | CancelSearch,ConfirmPresence,StartSearch
-MatchmakingClient C133 | CancelSearch,ConfirmPresence,StartSearch
+IMatchmakingClient I23 | CancelSearch,ConfirmPresence,StartSearch
+MatchmakingClient C139 | CancelSearch,ConfirmPresence,StartSearch
 RankedGameMode E8 | Classic,FourPlayers,Quick
 RankedSearchChoice R14
-SearchEndReason E8 | Cancelled,PresenceExpired,MatchCreationFailed
+SearchEndReason E7 | PresenceExpired,MatchCreationFailed
 SearchRejectedException C16
 SearchRejection E10 | NotificationsUnavailable,UnfinishedMatch,InRoom,GuestAccount,InvalidChoice
 ## Bastion.Client.Networking.Notifications
-INotificationClient I65 | Connect,Disconnect
-NotificationCallback C547 | Notify
-NotificationClient C345 | Connect,Disconnect,Dispose
+INotificationClient I69 | Abort,Connect,Disconnect
+NotificationCallback C546 | Notify
+NotificationClient C455 | Abort,Connect,Disconnect,Dispose,RequestReconnection
 SanctionAppliedEventArgs C17
 ## Bastion.Client.Networking.Notifications.Chat
 ChatMessagePostedEventArgs C16
@@ -352,7 +365,7 @@ EmailVerificationResendThrottledException C16
 IRegistrationClient I12 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
 NicknameAvailability E9 | Available,Invalid,NotAllowed,InUse
 NicknameCheck R10
-RegistrationClient C134 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
+RegistrationClient C136 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
 RegistrationContractTranslator C167 | ToCheck,ToDelivery,ToEmailVerificationRejection,ToForm,ToRejection
 RegistrationProblem E10 | InvalidData,NicknameNotAllowed,NicknameInUse,EmailInUse,OutdatedTerms
 RegistrationRejectedException C17
@@ -368,80 +381,100 @@ ReportRequest R14
 ReportedConduct E10 | OffensiveLanguage,Harassment,InappropriateName,Cheating,UnsportsmanlikeConduct
 SanctionReach E7 | Chat,Account
 ## Bastion.Client.Networking.Rooms
-IRoomClient I29 | ChangeOptions,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
+IRoomClient I31 | ChangeOptions,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
 IRoomInvitationClient I17 | AcceptInvitation,DeclineInvitation,InviteFriend
-InvitationEndReason E8 | Declined,Expired,Withdrawn
+InvitationEndReason E9 | Declined,Expired,Withdrawn,Accepted
 InvitationRejectedException C19
 InvitationRejection E13 | GuestAccount,NotFriends,FriendOffline,FriendInMatch,FriendSearchingMatch,FriendInRoom,AlreadyInvited,NoLongerValid
 OwnRoom C56 | CreateInRoom,CreateOutsideRoom,GetRoom
-PrivateRoom R16
+PrivateRoom R18
 PrivateRoomGameMode E8 | Classic,FourPlayers,Quick
 PrivateRoomInvitee R10
-PrivateRoomMember R16
+PrivateRoomMember R18
 PrivateRoomOptions R3
-RoomClient C158 | ChangeOptions,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
-RoomCloseReason E7 | HostLeft,Kicked
-RoomContractTranslator C163 | ToCloseReason,ToOwnRoom,ToPrivateRoom,ToPrivateRoomOptions,ToRejection,ToRoomOptions
+RoomClient C164 | ChangeOptions,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
+RoomCloseReason E8 | HostLeft,Kicked,Idle
+RoomContractTranslator C166 | ToCloseReason,ToOwnRoom,ToPrivateRoom,ToPrivateRoomOptions,ToRejection,ToRoomOptions
 RoomInvitationClient C125 | AcceptInvitation,DeclineInvitation,InviteFriend
-RoomInvitationContractTranslator C88 | ToEndedEventArgs,ToFriendChallenge,ToRejection,ToStartedEventArgs
+RoomInvitationContractTranslator C89 | ToEndedEventArgs,ToFriendChallenge,ToRejection,ToStartedEventArgs
 RoomRejectedException C19
 RoomRejection E21 | NotificationsUnavailable,UnfinishedMatch,SearchingMatch,InRoom,InvalidOptions,RoomNotFound,RoomFull,Kicked,TooManyAttempts,TooManyPlayers,NotInRoom,NotHost,NotReadyToStart,MatchStarted,HostNotKickable,GuestAccount
 ## Bastion.Client.Networking.Sessions
 InvalidSessionException C29
 ## Bastion.Client.Platform
 Clipboard C29 | CopyText
-JpegOrientationReader C131 | ReadOrientation
+ImageFileCheck C53 | FindDefect
+ImageSizeReader C50 | ReadSize
+JpegOrientationReader C96 | ReadOrientation
+JpegScanCounter C41 | CountScans
+JpegSegments C75 | FindFirst,FindMarker,HasSegmentLength,IsJpeg
 PhotoSquareSampler C158 | SampleRoundSquare
-ProfilePhotoPreparer C129 | Prepare
-ScreenHost C76 | ShowScreen
+PngPixelData C67 | IsWithinSize
+ProfilePhotoPreparer C143 | Prepare
+ScreenHost C101 | ShowScreen
 SourcePixels R12
 SystemWebBrowser C20 | Open
 WindowPhotoDropSource C39 | Dispose
+struct R16
 ## Bastion.Client.Screens
+AccountLockText C29 | DescribeLock,DescribeWait
+AnswerPause C30 | IsOver,Start
 BadgeText C16 | FormatCount
 ChoiceDialogView C38 | AddChoice
-ConnectionBadge C78
+ConnectionBadge C88 | AddFooter
 DialogCard C50
+IAcceptingScreen I8 | AcceptTopmost
 IClipboard I8 | CopyText
 IDismissibleScreen I6 | DismissTopmost
-INavigator I19 | ShowEmailVerification,ShowLogin,ShowLoginAfterVerification,ShowLoginCode,ShowMainMenu,ShowRegistration
+IFocusableScreen I6 | FocusFirstField
+INavigator I23 | ExitGame,ReturnToLogin,ShowEmailVerification,ShowLogin,ShowLoginAfterVerification,ShowLoginCode,ShowMainMenu,ShowRegistration
 IPhotoDropSource I8
 IPhotoPreparer I6 | Prepare
 IScreenHost I6 | ShowScreen
 IWebBrowser I8 | Open
 InverseBooleanConverter C18 | Convert,ConvertBack
-Navigator C515 | DismissTopmost,Dispose,OpenMatchExitConfirmation,ShouldHoldGameExit,ShowEmailVerification,ShowLogin,ShowLoginAfterVerification,ShowLoginCode,ShowMainMenu,ShowRegistration
+Navigator C686 | AcceptTopmost,DismissTopmost,Dispose,ExitGame,OpenMatchExitConfirmation,ReturnToLogin,ShouldHoldGameExit,ShowEmailVerification,ShowLogin,ShowLoginAfterVerification,ShowLoginCode,ShowMainMenu,ShowRegistration
 NoticeTone E9 | None,Error,Warning,Success
 OneWayCall C33 | RunQuietly
-PhotoDefect E9 | None,UnsupportedFile,TooLarge,Unreadable
+PhotoDefect E10 | None,UnsupportedFile,TooLarge,TooManyPixels,Unreadable
 PhotoDroppedEventArgs C15
 PlayerNameConverter C23 | Convert,ConvertBack
 PreparedPhoto R37 | Ready,Rejected
+ReconnectionDelays C16 | Find
 SceneBackdrop E8 | None,Entrance,MainMenu
-ScreenView C35
+ScreenView C64
+SuspensionText C17 | DescribeEnd
+TwoFactorCodeEntry C78 | CanReturnToEmail,ChooseEmailCodeButtonKey,ChooseMissingCodeKey,ChooseWrongCodeMessage,DescribeNotSent,IsWellFormed
+TwoFactorCodeSource E7 | Authenticator,Email
+TwoFactorCountdown C84 | DescribeTimeLeft,Dispose,MeasureTimeLeft,Refresh,Start,Stop
 UiThread C20 | Run
 ViewFactory C352 | CenterHorizontally,CenterVertically,ClearRows,CreateBoundButton,CreateBoundLabel,CreateBoundNotice,CreateBoundPlayerNameLabel,CreateBoundUntranslatedButton,CreateBoundUntranslatedLabel,CreateButton,CreateCenteredLines,CreateCloseButton,CreateLabel,CreateLoadFailure,+10
 ## Bastion.Client.Screens.Login
-LoginCodeView C177
-LoginCodeViewModel C277 | Cancel,Verify
-LoginView C317
-LoginViewModel C508 | AskToEnterAsGuest,CancelGuestEntry,CloseDialog,ConfirmGuestEntry,LogIn,OpenRegistration,RetryLogIn,ShowAccountVerified,ShowSanction,ShowSessionEnded
-ServerFailureDialogView C70
+LoginCodeView C254 | FocusFirstField
+LoginCodeViewModel C522 | Cancel,Dispose,SendEmailCode,UseAuthenticator,Verify
+LoginView C446 | DismissTopmost,FocusFirstField
+LoginViewModel C561 | AskToEnterAsGuest,CloseDialog,CloseOpenDialog,ConfirmGuestEntry,ExitGame,HasOpenDialog,LogIn,OpenRegistration,RetryLogIn,ShowAccountVerified,ShowSanction,ShowSessionEnded,ShowTooManyAttempts
+ServerFailureDialogView C48
 ## Bastion.Client.Screens.MainMenu
 FindMatchButton C171
 ISearchChoiceStore I10 | LoadChoice,SaveChoice
-MainMenuView C980 | DismissTopmost
-MainMenuViewModel C319 | ConnectNotifications,Dispose,ReturnToOngoingMatch
+LeaveSessionFooter C42
+MainMenuView C1130 | AcceptTopmost,DismissTopmost
+MainMenuViewModel C584 | CloseOngoingMatchDialog,ConnectNotifications,DismissNotice,Dispose,LeaveSession,ReportUnfinishedMatch,RestoreNotifications,ReturnFromMenu,ReturnToOngoingMatch,ShowMissedMatch,WatchOngoingMatch
 MatchResumedEventArgs C16
-MatchSearchPanel C142
+MatchSearchPanel C145
 MatchSearchStage E8 | Idle,Searching,MatchFound
-MatchSearchViewModel C440 | CancelSearch,ConfirmChoice,ConfirmPresence,Dispose,OpenChoice,RefreshChoiceText,StartSearch
-PresenceDialogView C45
+MatchSearchViewModel C747 | CancelSearch,ClearConnectionStatus,ClearInRoomStatus,ConfirmChoice,ConfirmPresence,Dispose,OpenChoice,RefreshChoiceText,RestoreSearch,StartSearch
+OngoingMatchCard C63
+OngoingMatchDialogView C53
+PresenceDialogView C52
 RankedModes C85 | Describe,FormatChoice,ParseChoice,ToRankedMode,ToRoomMode
-ReturningToMatchOverlay C33
+RejoinOutcome E9 | Unanswered,Resumed,MatchOver,SessionEnded
+ReturningToMatchOverlay C35
 SearchChoiceSheetView C89
-SearchChoiceSheetViewModel C90 | Close,GetChoice,Open,SelectClock,SelectMode
+SearchChoiceSheetViewModel C134 | Cancel,Close,GetChoice,IsTooSoonToAnswer,Open,SelectClock,SelectMode
 SearchChoiceStore C83 | LoadChoice,SaveChoice
+SearchStepOutcome E10 | Done,SessionEnded,ServerUnreachable,ConnectionLost,ServerFailed
 ## Bastion.Client.Screens.MainMenu.Chat
 ChatChannelListView C168
 ChatComposerViewModel C124
@@ -454,7 +487,7 @@ ConversationPartFactory C162 | CreateComposer,CreateGlobalChannelDetail,CreateGl
 ConversationPresence R24 | CreateForNonFriend
 ConversationRowView C106
 ConversationRowViewModel C68 | ShowMessage,UpdateUnread
-IFriendDirectory I6 | GetPresence
+IFriendDirectory I12 | GetPresence
 MessageRowViewModel C75 | Confirm,Fail
 ModeratedChatViewModel C111 | ShowChatSanction
 PartnerPresence E8 | NotFriend,Connected,Disconnected
@@ -473,14 +506,15 @@ PrivateMessageSentEventArgs C21
 FriendCodeFooter C50
 FriendRejectionText C31 | Describe
 FriendsPanel C186
-FriendsPanelViewModel C461 | Close,CloseAddFriend,CopyOwnCode,Dispose,GetPresence,LoadAll,LoadFriends,Open,OpenAddFriend,SelectTab
+FriendsPanelViewModel C486 | Close,CloseAddFriend,CopyOwnCode,Dispose,GetPresence,LoadAll,LoadFriends,Open,OpenAddFriend,ReloadFriendsAndRequests,SelectTab
 FriendsTab E8 | Friends,Requests,Chat
+FriendshipNoticedEventArgs C16
 ## Bastion.Client.Screens.MainMenu.Friends.Requests
 FriendRequestRowView C121
 FriendRequestRowViewModel C52
 FriendRequestToast C100
 FriendRequestsView C100
-FriendRequestsViewModel C391 | Accept,AcceptToast,AddReceivedRequest,Cancel,LoadRequests,Reject,RejectToast,ShowReceived,ShowSent
+FriendRequestsViewModel C407 | Accept,AcceptToast,AddReceivedRequest,Cancel,LoadRequests,Reject,RejectToast,ShowReceived,ShowSent
 ## Bastion.Client.Screens.MainMenu.Friends.Roster
 ChallengeRequestedEventArgs C16
 FriendActionsMenu C116
@@ -501,9 +535,12 @@ FoundPlayerRowViewModel C66 | ApplyOutcome,MarkRequestSent
 HistoryEmptyState E8 | None,NoMatches,NoFilteredMatches
 HistoryText C109 | DescribeDetail,DescribeElo,DescribeEnd,DescribeMode,DescribeResult,DescribeRivals
 MatchHistoryPanel C318
-MatchHistoryRowView C102 | CreateTemplate
-MatchHistoryRowViewModel C39
-MatchHistoryViewModel C356 | ClearFilters,Close,GoToNextPage,GoToPreviousPage,Open,Reload,ReloadAfterReconnection,SelectEndReason,SelectGameMode
+MatchHistoryRowView C125 | CreateTemplate
+MatchHistoryRowViewModel C44
+MatchHistoryViewModel C361 | ClearFilters,Close,GoToNextPage,GoToPreviousPage,Open,Reload,ReloadAfterReconnection,SelectEndReason,SelectGameMode
+RivalOptionViewModel C37 | Show
+RivalPickerView C56
+RivalPickerViewModel C117 | Cancel,Choose,Close,Pick
 ## Bastion.Client.Screens.MainMenu.HowToPlay
 HowToPlayCardFactory C79 | Create
 HowToPlayLesson R5
@@ -525,124 +562,129 @@ ModeTileViewModel C83 | Hide,Show
 OpenLinkDialogView C76
 OpenLinkDialogViewModel C88 | Ask,Close,Confirm
 OwnAvatarViewModel C106 | Load
-PlayerCardActionsViewModel C226 | AcceptRequest,AddFriend,Hide,RequestChallenge,RequestRemoval,Show
-PlayerCardView C523
-PlayerCardViewModel C496 | Close,EditProfile,Open,OpenFor,Reload
+PlayerCardActionsViewModel C407 | AcceptRequest,AddFriend,EndFriendship,Hide,RequestChallenge,RequestRemoval,Show
+PlayerCardView C600
+PlayerCardViewModel C572 | Close,EditProfile,Open,OpenFor,Reload,ReloadIfShowing
 ProfilePhotoCache C78 | ReadPhoto
 ProfileRequestedEventArgs C15
-SharedMatchRowViewModel C82 | Hide,Show
+SharedMatchRowViewModel C93 | Hide,Show
 ## Bastion.Client.Screens.MainMenu.Rooms
-JoinRoomDialogView C154
-JoinRoomDialogViewModel C168 | AcceptCode,Close,Dispose,Open,ShowError,ShowRejection
-KickPlayerDialogView C66
+JoinRoomDialogView C155
+JoinRoomDialogViewModel C222 | AcceptCode,Cancel,Close,Dispose,Open,ShowError,ShowRejection
+KickPlayerDialogView C67
 PrivateRoomModes C67 | FindMode,GetBoardSize,GetName,GetProposedWalls,GetSeatCount
-PrivateRoomPanel C426
-PrivateRoomViewModel C976 | AskToKick,CancelKick,ChallengeFriend,CloseOpenDialog,ConfirmKick,ConfirmSheet,CopyCode,DismissNotice,DismissSettingsNotice,Dispose,JoinWithCode,Leave,OpenChangeSheet,OpenCreateSheet,+4
+PrivateRoomPanel C427
+PrivateRoomViewModel C1394 | AcceptOpenDialog,AskToKick,CancelKick,ChallengeFriend,CloseOpenDialog,ConfirmKick,ConfirmSheet,CopyCode,DismissNotice,DismissSettingsNotice,Dispose,JoinWithCode,Leave,OpenChangeSheet,+6
 RoomChip C36 | Create
 RoomCodeBoxes C75 | HighlightBox,ShowCode
 RoomNoticeStrip C52
-RoomRejectionText C41 | Describe,DescribeJoin
-RoomSeatCard C282
-RoomSeatViewModel C165 | ShowFree,ShowInvitee,ShowMember,ShowPhoto
+RoomRejectionText C42 | Describe,DescribeJoin
+RoomSeatCard C288
+RoomSeatViewModel C175 | ShowFree,ShowInvitee,ShowMember,ShowPhoto
 ## Bastion.Client.Screens.MainMenu.Rooms.Invitations
 InvitationAcceptedEventArgs C16
 ReceivedInvitation R6
 RoomInvitationRejectionText C40 | CountWholeSeconds,Describe
 RoomInvitationToast C122
-RoomInvitationViewModel C368 | Accept,Decline,Dispose
+RoomInvitationViewModel C399 | Accept,Decline,Dismiss,Dispose
 ## Bastion.Client.Screens.MainMenu.Rooms.Settings
 OptionCardFactory C104 | CreateClockButton,CreateModeCard,CreateRow
 RoomClockOptionViewModel C27
 RoomModeOptionViewModel C58 | ShowMemberCount
-RoomSettingsSheetView C222
-RoomSettingsSheetViewModel C272 | Close,DecreaseWalls,GetOptions,IncreaseWalls,OpenToChallenge,OpenToCreate,OpenToEdit,SelectClock,SelectMode,ShowError
+RoomSettingsSheetView C223
+RoomSettingsSheetViewModel C282 | Cancel,Close,DecreaseWalls,GetOptions,IncreaseWalls,OpenToChallenge,OpenToCreate,OpenToEdit,SelectClock,SelectMode,ShowError
 RoomSheetPurpose E8 | Create,Edit,Challenge
 ## Bastion.Client.Screens.MainMenu.Security
-TwoFactorSettingsDialogView C236
+TwoFactorSettingsDialogView C351
 TwoFactorSettingsStep E8 | Overview,Password,Code
-TwoFactorSettingsViewModel C507 | BeginChange,Cancel,Close,ConfirmCode,ConfirmPassword,Dispose,Open
+TwoFactorSettingsViewModel C918 | BeginChange,Cancel,ClearNotice,Close,ConfirmCode,ConfirmPassword,Dispose,Open,RetryStatus,SendEmailCode,UseAuthenticator
 ## Bastion.Client.Screens.MainMenu.Settings
 IconChoiceViewModel C22
-LanguageSettingsViewModel C118 | ChangeLanguage,Refresh
-LinkSlotViewModel C44
-PasswordChangeDialogView C198
-PasswordChangeViewModel C340 | Cancel,Close,Open,Save
+LanguageSettingsViewModel C166 | ChangeLanguage,Refresh,SaveInAccount
+LinkSlotViewModel C66 | Empty,TakeLinkFrom
+PasswordChangeDialogView C250
+PasswordChangeViewModel C365 | Cancel,Close,Open,Save
 PasswordChangedEventArgs C13
 PhotoChange E8 | None,NewPhoto,Removal
-ProfileEditDialogView C403
-ProfileEditViewModel C493 | AddLink,Cancel,Close,Discard,KeepEditing,Open,RemoveLink,RemovePhoto,Save,SelectIcon
-ProfilePhotoViewModel C214 | DiscardChanges,SaveChanges,ShowSavedPhoto,StartListening,StopListening,UseIcon,UsePhotoFile
-SettingsPanel C437
+ProfileEditDialogView C484
+ProfileEditStage E9 | Loading,LoadFailed,Editing,Saving
+ProfileEditViewModel C705 | AddLink,Cancel,Close,Confirm,Discard,Dispose,KeepEditing,Open,RemoveLink,RemovePhoto,Save,SelectIcon
+ProfilePhotoViewModel C238 | DiscardChanges,SaveChanges,ShowSavedPhoto,UseIcon,UsePhotoFile
+SettingsPanel C475
 SettingsSection E7 | Account,Language
-SettingsViewModel C308 | AskToLogOut,BeginTwoFactorChange,CancelLogOut,Close,CloseOpenDialog,ConfirmLogOut,Dispose,Open,OpenPasswordChange,OpenProfileEdit,SelectSection
+SettingsViewModel C344 | AskToLogOut,BeginTwoFactorChange,CancelLogOut,Close,CloseOpenDialog,ConfirmLogOut,Dispose,Open,OpenPasswordChange,OpenProfileEdit,SelectSection
 ## Bastion.Client.Screens.Matches
+BoardInputGate C33 | CanReachBoard,TrackDialogs
 BoardPawn R20
 JoinedMatch R50 | FindOwnParticipant,GetBoardSize,GetOwnTurnOrder,IsJoinedMatch,IsOwnParticipant
 JoinedMatchViewModelSet R45
 MatchChatPanel C97
 MatchChatViewModel C162 | Dispose,SendMessage
-MatchPlayViewModel C713 | ApplyRejoinedMatch,BuildBoard,CanPlaceWall,ClearSelection,DescribeWallRejection,Dispose,GetRemainingClock,GetRemainingWalls,GoOffline,IsWallTurn,PlaceWall,SelectSquare
+MatchPlayViewModel C899 | ApplyRejoinedMatch,BuildBoard,CanPlaceWall,ClearNotice,ClearSelection,DescribeWallRejection,Dispose,EndSession,GetRemainingClock,GetRemainingWalls,GoOffline,IsWallTurn,PlaceWall,RequestState,+1
 MatchPlayerViewModel C174 | HideTurn,MarkLeft,ShowClock,ShowConnection,ShowDrawOffer,ShowTurn,ShowWalls
 MatchPlayersPanel C207
 MatchRejoinedEventArgs C16
-MatchScreenText C59 | FormatClock,FormatElapsed,FormatElo,FormatMode,FormatWallCount
-MatchView C268 | DismissTopmost
-MatchViewModel C298 | Dispose,FollowConnection,FollowDraw,OpenExitConfirmation
+MatchScreenText C65 | FormatClock,FormatElapsed,FormatElo,FormatMode,FormatWallCount
+MatchView C300 | AcceptTopmost,DismissTopmost
+MatchViewModel C310 | Dispose,FollowConnection,FollowDraw,OpenExitConfirmation
 ## Bastion.Client.Screens.Matches.Abandonment
 AbandonConfirmDialogView C117
 AbandonmentPreviewTone E8 | Waiting,Loss,Information
 AbandonmentText C70 | DescribeConsequence,DescribePendingConsequence,FormatEloChange
-MatchAbandonmentViewModel C375 | AbandonMatch,CancelConfirmation,ConfirmAbandonment,Dispose,OpenConfirmation,OpenExitConfirmation
+MatchAbandonmentViewModel C476 | AbandonMatch,CancelConfirmation,ConfirmAbandonment,Dispose,OpenConfirmation,OpenExitConfirmation
 PlayerLeftEventArgs C19
 ## Bastion.Client.Screens.Matches.Closure
-MatchEndDialogView C260
+MatchEndDialogView C266
 MatchEndRow R16
-MatchEndText C180 | DescribeDisconnectionVerdict,DescribeMatchGoesOn,DescribeOwnReason,DescribeResult,DescribeRivalReason,DescribeTitle,FormatEloChange,FormatEloTransition,FormatPlace,FormatSummary
-MatchEndViewModel C304 | Dispose,FollowConnection,RequestReturnToMenu,RequestSearchAgain
+MatchEndText C192 | DescribeDisconnectionVerdict,DescribeMatchGoesOn,DescribeOwnReason,DescribeResult,DescribeRivalReason,DescribeTitle,FormatEloChange,FormatEloTransition,FormatPlace,FormatSummary
+MatchEndViewModel C361 | Dispose,FollowConnection,RequestReturnToMenu,RequestSearchAgain
 ## Bastion.Client.Screens.Matches.Connection
 ConnectionToast C56
 ConnectionToastTone E7 | Success,Information
-LostConnectionOverlay C30
-MatchConnectionViewModel C524 | Dispose,GetTimeAway,GoToMenu,IsAway,ReconnectNow,TrackRejoinedPlayers,WasAwayAtEnd
+LostConnectionOverlay C54
+MatchConnectionViewModel C720 | CatchUpOnEntry,Dispose,EnsureConnected,GetTimeAway,GoToMenu,IsAway,ReconnectNow,RefreshMatch,TrackRejoinedPlayers,WasAwayAtEnd
 MatchTakenOverDialogView C34
 RivalAwayCard C115
 ## Bastion.Client.Screens.Matches.Draws
 DrawOfferCard C107
+DrawRequest E8 | None,Offer,Answer
 DrawToast C38
-MatchDrawViewModel C464 | AcceptDraw,Dispose,OfferDraw,RejectDraw
+MatchDrawViewModel C533 | AcceptDraw,Dispose,OfferDraw,RejectDraw
 ## Bastion.Client.Screens.Matches.Scene
-BoardScene C315 | Dispose,Draw,FindGrooveUnderCursor,FindSquareUnderCursor
-BoardSceneLayout C157 | FindCoordinates,FindGroove,GetCameraPosition,GetCellCenter,GetGoalMeshName,GetWallTransform,IsGoalMesh
+BoardScene C334 | Dispose,Draw,FindGrooveUnderCursor,FindSquareUnderCursor
+BoardSceneLayout C169 | FindCoordinates,FindGroove,GetCameraPosition,GetCellCenter,GetGoalMeshName,GetWallTransform,IsGoalMesh,IsPawnHit
 BoxFace R5
 EntranceScene C211 | Dispose,Draw,DrawStill
 FloatingPiece R5
+PawnGlide C51 | Locate,Reset
 SceneCamera R5
 SceneModel C84 | DrawMesh,TintMesh
 SceneModelCatalog C33
 WallMesh C68 | Draw
+~struct R5
 ## Bastion.Client.Screens.Matches.Versus
 VersusPlayer C45 | ShowPhoto
 VersusView C115
 VersusViewModel C154 | Dispose,ShowPhotos,SkipCountdown
 ## Bastion.Client.Screens.Matches.Walls
 MatchWallTranslator C46 | ToPlacedWallOrientation,ToRejectionReason,ToWallOrientation
-WallControlsPanel C108
-WallPlacementViewModel C210 | Cancel,ChooseGroove,ClearHover,Confirm,Dispose,HoverGroove,Rotate,Start
+WallControlsPanel C123
+WallPlacementViewModel C230 | Cancel,ChooseGroove,ClearHover,Confirm,Dispose,HoverGroove,Rotate,Start
 WallRejectionText C29 | Describe
 ## Bastion.Client.Screens.Registration
-EmailVerificationView C232 | DismissTopmost
-EmailVerificationViewModel C376 | CloseDialog,ResendCode,RetryRequest,Verify,VerifyLater
-PendingAccount C19
+EmailVerificationView C263 | DismissTopmost,FocusFirstField
+EmailVerificationViewModel C395 | CloseDialog,ResendCode,RetryRequest,Verify,VerifyLater
+PendingAccount C21
 RegistrationStep E11 | BirthDate,Nickname,Email,Password,Terms,Review
-RegistrationView C706 | DismissTopmost
-RegistrationViewModel C941 | AskToDiscardRegistration,ChangeAnswer,CloseEmailInUseDialog,CloseOpenDialog,CloseServerFailureDialog,CreateAccount,DiscardRegistration,GoBack,GoForward,KeepEditing,LogInInstead,PickNicknameSuggestion,RetryCreateAccount,ShowLoginAfterUnderAge,+1
+RegistrationView C748 | DismissTopmost,FocusFirstField
+RegistrationViewModel C1004 | AskToDiscardRegistration,ChangeAnswer,CloseEmailInUseDialog,CloseOpenDialog,CloseServerFailureDialog,CreateAccount,DiscardRegistration,GoBack,GoForward,HasOpenDialog,KeepEditing,LogInInstead,PickNicknameSuggestion,RetryCreateAccount,+2
 ## Bastion.Client.Screens.Reports
 ReportDialogView C237
 ReportDialogViewModel C361 | AcknowledgeAnswer,Close,OpenFromFriends,OpenFromLobbyChat,OpenFromMatch,OpenFromProfile,OpenFromRoom,SelectReason,Send
 ReportEvidence R3
 ReportReasonOptionViewModel C30
 ## Bastion.Client.Theme
-AvatarTextures C99 | GetIcon,GetPhoto,Initialize
+AvatarTextures C105 | GetIcon,GetPhoto,Initialize
 ButtonLook R38
 ButtonLookCatalog C81
 ButtonSkin C127 | CreateAndAttach,ShowState
@@ -660,44 +702,48 @@ IconCatalog C104 | GetSocialNetwork,Initialize
 InteractionStates E14 | None,Hovered,Pressed,Focused,Disabled,Checked
 InteractiveSkin C74 | ShowState
 MenuBackdrop C47 | Apply
-Palette C150 | GetPawnColor
+Palette C155 | GetPawnColor
 PanelMetrics C17
 PickerSkin C107 | CreateAndAttach,ShowState
 QrCodeTextureFactory C56 | Create,Initialize
 RecentPhotoCache C66 | GetPhoto
-ScreenMetrics C10
+ScreenMetrics C12
 ScrollBarSkin C27 | ApplyTo
 ShapeFactory C107 | CreateAvatar,CreateCircle,CreateHalo,CreateRaisedSurface,CreateRounded,HideDefaultParts,InsertBehindContent
 SkinState C22 | Show
 TextStyle R53 | ApplyTo,CreateFixedWidthLabel
-TextStyleCatalog C218
+TextStyleCatalog C220
 TextureFiles C17 | Load
 ThemeInitializer C44 | Initialize
 ## Bastion.Contracts
 EndpointCatalog C51 | CreateAddress,IsRegisteredPort
 ## Bastion.Contracts.Accounts
-AccountRestrictedFault C13
+AccountRestrictedFault C17
 AuthenticatorAnswer C13
+EmailCodeAnswer C13
+EmailCodeNotSentFault C13
+EmailCodeNotSentReason E13 | TooSoon,DeliveryFailed
 InvalidVerificationFault C6
 RestrictionReason E22 | Locked,Pending,Suspended,Banned,TooManyAttempts
 ## Bastion.Contracts.Accounts.Login
 ClientDevice C13
 GuestEntryRejectedFault C10
-IAccountService I99 | AbandonLogIn,CompleteLogIn,EnterAsGuest,LogIn
+IAccountService I164 | AbandonLogIn,CompleteLogIn,CompleteLogInWithEmailCode,EnterAsGuest,LogIn,SendLoginEmailCode
 InvalidCredentialsFault C6
 LoginCodeRejectedFault C13
 LoginCodeRejectionReason E16 | WrongCode,AttemptsExhausted,CodeAlreadyUsed
+OutdatedClientFault C10
 PlayerCredentials C13
 PlayerSession C19
 TwoFactorRequiredFault C14
 ## Bastion.Contracts.Accounts.Settings
-IAccountSettingsService I70 | ChangePassword,ChangePreferredLanguage,LogOut
+IAccountSettingsService I71 | ChangePassword,ChangePreferredLanguage,LogOut
 PasswordChangeForm C13
 PasswordChangeRejectedFault C10
 PasswordChangeRejectionReason E19 | WrongPassword,SamePassword,PolicyNotMet,GuestAccount
 UnsupportedLanguageFault C6
 ## Bastion.Contracts.Accounts.TwoFactor
-ITwoFactorService I156 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteEnablingTwoFactor,IsTwoFactorEnabled,StartDisablingTwoFactor,StartEnablingTwoFactor
+ITwoFactorService I228 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteDisablingWithEmailCode,CompleteEnablingTwoFactor,IsTwoFactorEnabled,SendRemovalEmailCode,StartDisablingTwoFactor,StartEnablingTwoFactor
 IssuedVerification C14
 TwoFactorRejectedFault C13
 TwoFactorRejectionReason E28 | WrongCode,AttemptsExhausted,CodeAlreadyUsed,WrongPassword,AlreadyEnabled,AlreadyDisabled,GuestAccount
@@ -747,23 +793,23 @@ AbandonmentPreview C22
 DrawNotPendingFault C6
 DrawOfferRejectedFault C13
 DrawOfferRejectionReason E16 | NotTwoPlayers,AlreadyOffered,TooSoon
-IMatchService I216 | AbandonMatch,FindOngoingMatch,MovePawn,OfferDraw,PlaceWall,PreviewAbandonment,RejoinMatch,RespondToDraw
+IMatchService I239 | AbandonMatch,FindOngoingMatch,MovePawn,OfferDraw,PlaceWall,PreviewAbandonment,RejoinMatch,RespondToDraw,ResumeMatch
 IllegalMoveFault C6
 IllegalWallFault C13
 MatchEndReason E25 | Goal,Timeout,Resignation,Draw,Abandonment,Disconnection
 MatchNotJoinedFault C6
-MatchSnapshot C47
+MatchSnapshot C50
 NotYourTurnFault C13
-OngoingMatch C13
+OngoingMatch C16
 ParticipationResult E16 | Won,Lost,Draw
 PawnMove C16
 SnapshotMove C22
-SnapshotPlayer C34
+SnapshotPlayer C37
 WallOrientation E13 | Horizontal,Vertical
 WallPlacement C19
 WallRejectionReason E19 | NoWallsLeft,OutOfBoard,GrooveTaken,WouldBlockPlayer
 ## Bastion.Contracts.Matchmaking
-IMatchmakingService I47 | CancelSearch,ConfirmPresence,StartSearch
+IMatchmakingService I59 | CancelSearch,ConfirmPresence,StartSearch
 SearchGameMode E16 | Classic,FourPlayers,Quick
 SearchOptions C13
 SearchRejectedFault C10
@@ -798,11 +844,11 @@ MatchFoundNotification C22
 MatchFoundParticipant C22
 PresenceRequestedNotification C11
 SearchEndedNotification C10
-SearchEndedReason E16 | Cancelled,PresenceExpired,MatchCreationFailed
+SearchEndedReason E13 | PresenceExpired,MatchCreationFailed
 ## Bastion.Contracts.Notifications.Rooms
 RoomClosedNotification C13
-RoomClosedReason E13 | HostLeft,Kicked
-RoomInvitationEndReason E16 | Declined,Expired,Withdrawn
+RoomClosedReason E16 | HostLeft,Kicked,Idle
+RoomInvitationEndReason E19 | Declined,Expired,Withdrawn,Accepted
 RoomInvitationEndedNotification C16
 RoomInvitationNotification C17
 RoomUpdatedNotification C11
@@ -813,7 +859,7 @@ PrivateChatMessage C20
 PrivateConversationLog C26
 ## Bastion.Contracts.Profiles
 HeadToHeadResult E16 | ViewerWon,ShownPlayerWon,Draw
-IProfileService I127 | ChangePhoto,GetEditableProfile,GetPhoto,GetProfile,RemovePhoto,SaveProfile
+IProfileService I128 | ChangePhoto,GetEditableProfile,GetPhoto,GetProfile,RemovePhoto,SaveProfile
 PlayerProfileCard C44
 ProfileContent C16
 ProfileModeRecord C23
@@ -824,7 +870,7 @@ SharedMatchEntry C22
 EmailVerificationRejectedFault C10
 EmailVerificationRejectionReason E13 | Invalid,Expired
 EmailVerificationResendThrottledFault C10
-IRegistrationService I86 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
+IRegistrationService I91 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
 NicknameAvailability E19 | Available,Invalid,NotAllowed,InUse
 NicknameCheckResult C13
 RegistrationField E25 | PreferredLanguage,BirthDate,Nickname,Email,Password,TermsLanguage
@@ -841,43 +887,45 @@ ReportRejectionReason E25 | GuestAccount,InvalidTarget,InvalidReason,InvalidDesc
 ## Bastion.Contracts.Rooms
 FriendChallenge C13
 IRoomInvitationService I78 | AcceptInvitation,DeclineInvitation,InviteFriend
-IRoomService I144 | ChangeOptions,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
+IRoomService I154 | ChangeOptions,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
 OwnRoomResult C13
 RoomGameMode E16 | Classic,FourPlayers,Quick
 RoomInvitationRejectedFault C13
 RoomInvitationRejectionReason E31 | GuestAccount,NotFriends,FriendOffline,FriendInMatch,FriendSearchingMatch,FriendInRoom,AlreadyInvited,NoLongerValid
 RoomInviteeState C19
-RoomMemberState C25
+RoomMemberState C28
 RoomOptions C16
 RoomRejectedFault C13
 RoomRejectionReason E55 | NotificationsUnavailable,UnfinishedMatch,SearchingMatch,InRoom,InvalidOptions,RoomNotFound,RoomFull,Kicked,TooManyAttempts,TooManyPlayers,NotInRoom,NotHost,NotReadyToStart,MatchStarted,HostNotKickable,GuestAccount
-RoomState C22
+RoomState C25
 ## Bastion.Contracts.Sessions
-ISessionService I27 | KeepAlive,Subscribe
+ConnectionSignal C13
+ISessionService I29 | KeepAlive,Subscribe
 InvalidSessionFault C6
 ## Bastion.Domain.Accounts
-Account C362 | Activate,ApplySanction,CancelTwoFactorSetup,ChangeIcon,ChangePassword,ChangePhoto,ChangePreferredLanguage,CreateGuest,DisableTwoFactor,EnableTwoFactor,GetRemainingLockMinutes,GetRemainingResendSeconds,GetTwoFactorSecret,HasPassword,+11
+Account C423 | Activate,ApplySanction,CancelTwoFactorSetup,ChangeIcon,ChangePassword,ChangePhoto,ChangePreferredLanguage,ClearFailedTwoFactorCodes,CreateGuest,DisableTwoFactor,EnableTwoFactor,GetRemainingEmailCodeSeconds,GetRemainingLockMinutes,GetRemainingResendSeconds,+15
 AccountPolicy C73 | IsSupportedLanguage,IsValidEmail,IsValidLoginIdentifier,IsValidNickname
 AccountStatus E10 | Pending,Active,Suspended,Banned,Deleted
 AccountType E7 | Registered,Guest
 AgePolicy C21 | IsOldEnough,IsUnderAgeLimit
-AuthenticatorCodePolicy C17 | IsWellFormedCode
-GuestPolicy C60 | CreateNickname,GetRemainingWaitMinutes,ReadGuestNumber
-LockoutPolicy C28 | GetLockDuration
+AuthenticatorCodePolicy C26 | IsWellFormedCode,RemoveSpaces
+GuestPolicy C66 | CreateNickname,GetRemainingWaitMinutes,IsGuestNickname,ReadGuestNumber
+LockoutPolicy C30 | GetLockDuration
 NewPlayerAccount C18
+NicknameFilter C99 | HasBannedTerm
 NicknameSuggestionPolicy C33 | ListCandidates
 PasswordPolicy C68 | FindShortfalls
 PasswordShortfalls E13 | None,TooShort,TooFewCharacterGroups,ContainsNickname,ContainsEmail
 TermsAcceptance R19
 TermsOfUse C6
-VerificationCode C117 | GetRemainingAttempts,Invalidate,IsCodeHashCorrect,IsExpiredAt,IsUsableAt,IssueForRegistration,MarkUsed,RecordFailedAttempt
-VerificationCodePolicy C28 | IsValid
-VerificationPurpose E7 | Registration,TwoFactor
+VerificationCode C137 | GetRemainingAttempts,Invalidate,IsCodeHashCorrect,IsExpiredAt,IsUsableAt,IssueEmailCode,IssueForRegistration,MarkUsed,RecordFailedAttempt
+VerificationCodePolicy C31 | IsValid
+VerificationPurpose E8 | Registration,TwoFactor,EmailCode
 VerificationStatus E8 | Pending,Used,Invalidated
 ## Bastion.Domain.Auditing
 AccessAttempt R23
 AccessLog C46
-AccessLogResult E22 | LoginSucceeded,AccountNotFound,AccountLocked,WrongPassword,AccountPending,AccountSanctioned,TwoFactorFailed,LoginAbandoned,TwoFactorEnabled,TwoFactorDisabled,RegistrationSucceeded,RegistrationRejected,RegistrationMailFailed,AccountVerified,PasswordChanged,VoluntaryLogout,GuestCreated
+AccessLogResult E33 | LoginSucceeded,AccountNotFound,AccountLocked,WrongPassword,AccountPending,AccountSanctioned,TwoFactorFailed,LoginAbandoned,TwoFactorEnabled,TwoFactorDisabled,RegistrationSucceeded,RegistrationRejected,RegistrationMailFailed,AccountVerified,PasswordChanged,VoluntaryLogout,GuestCreated,LoginEmailCodeSent,LoginEmailCodeNotSent,LoginEmailCodeRejected,LoginSucceededByEmail,RemovalEmailCodeSent,RemovalEmailCodeNotSent,RemovalEmailCodeRejected,TwoFactorDisabledByEmail,SessionExpired,ClientOutdated,PasswordChangeRejected
 ## Bastion.Domain.Chat
 ChatPolicy C20 | IsValidMessage
 ChatWordFilter C60 | HasBannedTerm
@@ -898,10 +946,10 @@ GameMode C16
 GameModeCode E8 | Classic,FourPlayers,Quick
 ## Bastion.Domain.Matches
 AbandonmentPreview R14
-Match C973 | Abandon,AcceptDraw,BuildBoard,CanBeAbandonedBy,CanBeRated,CountActivePlayers,CountMovesBeforeNextDrawOffer,Disconnect,ExpireClock,FindDecidedFinalElo,FindDrawOfferRejection,FindWallRejection,GetNextMoveNumber,GetParticipation,+22
+Match C1032 | Abandon,AcceptDraw,BuildBoard,CanBeAbandonedBy,CanBeRated,CountActivePlayers,CountMovesBeforeNextDrawOffer,Disconnect,ExpireClock,FindDecidedFinalElo,FindDrawOfferRejection,FindWallRejection,ForgivePause,GetNextMoveNumber,+25
 MatchClockPolicy C19 | IsOfferedClock
 MatchClosurePolicy C27 | GetRetryDelay
-MatchConnectionPolicy C10
+MatchConnectionPolicy C13
 MatchEndReason E11 | Goal,Timeout,Resignation,Draw,Abandonment,Disconnection
 MatchEntrant R3
 MatchFormat R22
@@ -934,18 +982,19 @@ MoveTiming R5
 MoveType E7 | PawnMove,Wall
 PawnMove R22
 PawnMovePolicy C68 | ListReachableSquares
+TurnPolicy C22 | CanPlay
 ## Bastion.Domain.Matches.Walls
 Wall R19
 WallOrientation E7 | Horizontal,Vertical
 WallPlacement R21
-WallPolicy C76 | FindRejection,IsGrooveOnBoard
+WallPolicy C106 | FindRejection,HasRoomForWall,IsGrooveOnBoard
 WallRejection R3
 WallRejectionReason E9 | NoWallsLeft,OutOfBoard,GrooveTaken,WouldBlockPlayer
 ## Bastion.Domain.Matchmaking
-MatchSearch C100 | CanFace,ConfirmPresence,HasPresenceExpired,IsSearching,ShouldStartPresenceCheck,StartPresenceCheck
-MatchmakingPolicy C34 | GetEloWindow,GetPlayersPerMatch
+MatchSearch C144 | CanFace,ConfirmPresence,HasPresenceExpired,HasUsedUpPairings,IsAwaitingPresence,IsPaired,IsSearching,Pair,ReturnToQueue,ShouldStartPresenceCheck,StartPresenceCheck,UndoPairing
+MatchmakingPolicy C35 | GetEloWindow,GetPlayersPerMatch
 SearchChoice R23 | IsValid
-SearchStatus E7 | Searching,AwaitingPresence
+SearchStatus E8 | Searching,AwaitingPresence,Paired
 ## Bastion.Domain.Moderation
 BannedWord C15
 BannedWordScope E8 | Nickname,Chat,Both
@@ -961,28 +1010,32 @@ SanctionScope E7 | Account,Chat
 StrikePolicy C41 | GetDuration,GetScope,GetStrikeNumber,IsPermanent
 ## Bastion.Domain.Profiles
 LinkDefect E9 | NotWebAddress,TooLong,UnlistedNetwork,NotProfileLink
+PngChecksum C53 | Calculate
+PngChunks C84 | GetData,GetDataStart,GetEndStart,GetHeaderStart,GetSignature,HasHeaderFirst,HasType,IsData,IsEnd,IsWhole,SkipFirst
+PngPhotoContent C136 | ReadPixels,Write
 ProfileAvatar R20
-ProfilePhotoPolicy C84 | CreateFileName,IsValidFileName,IsValidPhoto,ToPhotoId
-ProfilePolicy C59 | FindLinkDefect,IsPredefinedIcon
+ProfilePhotoPolicy C77 | CreateFileName,IsValidFileName,IsValidPhoto,Rebuild,ToPhotoId
+ProfilePolicy C79 | CompleteLink,FindLinkDefect,IsPredefinedIcon
 SocialLink C32
 SocialNetwork E12 | Facebook,Instagram,Kick,TikTok,Twitch,X,YouTube
-SocialNetworkCatalog C162 | FindNetwork,ReadProfileAddress,ReadProfileLink
+SocialNetworkCatalog C279 | FindNetwork,ReadProfileAddress,ReadProfileLink
 SocialProfileLink R24
 ## Bastion.Domain.Rooms
-FailedCodeAttemptHistory C53 | GetRetryDelay,HasAttempts,IsLimitReached,Record
+FailedCodeAttemptHistory C58 | Forgive,GetRetryDelay,HasAttempts,IsLimitReached,Record
 Room C109 | ChangeSettings,Close,FinishMatch,Open,StartMatch
 RoomIdentity R18
 RoomInvitation C29 | GetRemainingTime,IsExpiredAt
-RoomMember C35
+RoomMember C54 | HasUsedUpGrace
 RoomOpening R21
-RoomPolicy C47 | IsValidClock,IsValidCode,IsValidWallCount,NormalizeCode
+RoomPolicy C53 | IsValidClock,IsValidCode,IsValidWallCount,NormalizeCode
 RoomSettings R29 | IsValid
 RoomStatus E8 | Open,InMatch,Closed
-WaitingRoom C259 | Admit,AdmitInvitee,CanSeatAllMembers,ChangeSettings,FindInvitation,FindMember,HasInvited,HasKicked,Invite,IsFull,IsHost,IsHostNamed,IsReadyToStart,Kick,+5
+WaitingRoom C366 | Admit,AdmitInvitee,BeginStart,CanSeatAllMembers,CancelStart,ChangeSettings,FindDepartedAccountId,FindInvitation,FindMember,HasInvited,HasKicked,Invite,IsAway,IsFull,+15
 ## Bastion.Domain.Sessions
 ClientConnection R27
-Session C69 | Close,IsActiveAt
-SessionCloseReason E8 | VoluntaryLogout,CredentialsChanged,Sanction
+ClientVersionPolicy C20 | IsSupported
+Session C79 | Close,Expire,IsActiveAt
+SessionCloseReason E9 | VoluntaryLogout,CredentialsChanged,Sanction,Expired
 ## Bastion.Domain.Statistics
 EloDuel R16
 EloPolicy C66 | CalculateFinalElo
@@ -1000,8 +1053,8 @@ FriendCodeGenerator C13 | CreateCode
 FolderVerificationEmailSender C60 | Send
 MailDeliveryMode E7 | Smtp,Folder
 MailSettings C64 | Validate
-SmtpVerificationEmailSender C125 | Send
-VerificationEmailComposer C67 | Compose
+SmtpVerificationEmailSender C160 | Send
+VerificationEmailComposer C88 | Compose
 ## Bastion.Server.Adapters.Matchmaking
 TurnOrderShuffler C17 | ShuffleTurnOrder
 ## Bastion.Server.Adapters.Persistence
@@ -1010,7 +1063,7 @@ BastionDbContext C76 | RunDeleteProcedure
 DatabaseFailureTranslator C36 | Run
 DeletedRowCount C6
 NewContextRunner C36 | Run
-UnitOfWork C175 | RunInTransaction,SaveChanges
+UnitOfWork C202 | DiscardChanges,RunInTransaction,SaveChanges
 ## Bastion.Server.Adapters.Persistence.Configurations
 AccessLogConfiguration C24 | Configure
 AccountConfiguration C51 | Configure
@@ -1036,12 +1089,12 @@ VerificationCodeConfiguration C28 | Configure
 UpperSnakeCaseEnumConverter C43
 ## Bastion.Server.Adapters.Persistence.Repositories
 AccessLogRepository C38 | Add,ListGuestEntryTimesAfter
-AccountRepository C164 | Add,FindById,FindByLoginIdentifier,FindByNickname,FindPlayerIdentity,FindPlayerIdentityByFriendCode,IsEmailTaken,IsFriendCodeTaken,IsNicknameTaken,ListPlayerIdentities,LockForUpdate,SearchPlayerIdentities,TakeNextGuestNumber
+AccountRepository C174 | Add,FindById,FindByLoginIdentifier,FindByNickname,FindPlayerIdentity,FindPlayerIdentityByFriendCode,IsEmailTaken,IsFriendCodeTaken,IsNicknameTaken,ListPlayerIdentities,LockAndReload,LockForUpdate,SearchPlayerIdentities,TakeNextGuestNumber
 BannedWordRepository C36 | ListChatTerms,ListNicknameTerms
 FriendRequestRepository C123 | Add,FindBetween,ListInvolving,ListReceived,ListSent,Remove
 FriendshipRepository C76 | Add,ListFriendAccountIds,ListFriends,Remove
 GameModeRepository C46 | ListActiveGameModeIds,ListActiveGameModes,ListGameModes
-MatchRepository C447 | FindAccountIdsWithUnfinishedParticipation,FindActiveGameMode,FindEloRating,FindEloRatingsByAccountId,FindGameMode,FindMatch,FindMatchIdsWithAbsentPlayer,FindMatchIdsWithRunOutClock,FindMatchesInProgress,FindModeStatistics,FindNicknames,FindUnfinishedMatchId,HasUnfinishedParticipation,SaveClosureWithoutMove,+8
+MatchRepository C469 | FindAccountIdsWithUnfinishedParticipation,FindActiveGameMode,FindEloRating,FindEloRatingsByAccountId,FindGameMode,FindMatch,FindMatchIdsWithAbsentPlayer,FindMatchIdsWithRunOutClock,FindMatchesInProgress,FindMissedMatchId,FindModeStatistics,FindNicknames,FindUnfinishedMatchId,HasUnfinishedParticipation,+9
 MessageRepository C93 | Add,CountUnreadByAuthor,ListConversation,ListLatestPerPartner,MarkRead
 ModeStatisticRepository C103 | Add,CountQualified,CountQualifiedAhead,ListByAccount,ListQualifiedPage
 ModerationLogRepository C24 | Add
@@ -1049,11 +1102,11 @@ PlayedMatchRepository C203 | CountFinished,ListFinishedPage,ListSharedFinished
 ReportRepository C73 | Add,HasDuplicate,IsMatchParticipant,ListPending,ListSubmissionTimes
 RoomRepository C144 | AddRoom,ChangeRoomSettings,CloseOpenRooms,CloseRoom,IsCodeTaken,IsRoomInMatch,SaveRoomMatch
 SanctionRepository C50 | Add,CountReceived,ListAccountSanctions,ListChatSanctions
-SessionRepository C43 | Add,FindByTokenHash,ListOpen
+SessionRepository C58 | Add,FindByTokenHash,IsOpen,ListExpired,ListOpen
 SocialLinkRepository C51 | Add,ListUrlsByAccount,RemoveAll
 VerificationCodeRepository C49 | Add,FindPending,ListPending
 ## Bastion.Server.Adapters.Profiles
-ProfilePhotoFolder C105 | Delete,Read,Write
+ProfilePhotoFolder C113 | Delete,Read,Write
 ProfilePhotoSettings C18
 ## Bastion.Server.Adapters.Rooms
 RoomCodeGenerator C13 | CreateCode
@@ -1066,47 +1119,63 @@ SessionTokenGenerator C29 | Generate,Hash
 TotpTwoFactorProvider C123 | CreateKey,FindMatchingTimeStep
 VerificationCodeGenerator C42 | Generate,Hash
 ## Bastion.Server.Application.Accounts
-AccountRestrictedException C38 | ForLockStarted,ForLockedAccount
+AccountRestrictedException C48 | ForLockStarted,ForLockedAccount,ForSuspension
 AccountRestriction E10 | Locked,Pending,Suspended,Banned,TooManyAttempts
 AccountUniqueField E8 | Nickname,Email,FriendCode
 DuplicateAccountFieldException C14
-IAccountRepository I34 | Add,FindById,FindByLoginIdentifier,FindByNickname,FindPlayerIdentity,FindPlayerIdentityByFriendCode,IsEmailTaken,IsFriendCodeTaken,IsNicknameTaken,ListPlayerIdentities,LockForUpdate,SearchPlayerIdentities,TakeNextGuestNumber
+IAccountRepository I36 | Add,FindById,FindByLoginIdentifier,FindByNickname,FindPlayerIdentity,FindPlayerIdentityByFriendCode,IsEmailTaken,IsFriendCodeTaken,IsNicknameTaken,ListPlayerIdentities,LockAndReload,LockForUpdate,SearchPlayerIdentities,TakeNextGuestNumber
 IVerificationCodeRepository I14 | Add,FindPending,ListPending
 LoggedInPlayer C25
 PlayerIdentity R39 | FromAccount
 SessionAttempt R23
 ## Bastion.Server.Application.Accounts.Guests
 GuestEntryRejectedException C14
-GuestEntryService C120 | EnterAsGuest
-IGuestEntryService I37 | EnterAsGuest
+GuestEntryService C125 | EnterAsGuest
+IGuestEntryService I42 | EnterAsGuest
 ## Bastion.Server.Application.Accounts.Languages
 IPreferredLanguageService I24 | ChangePreferredLanguage
 PreferredLanguageService C45 | ChangePreferredLanguage
 UnsupportedLanguageException C14
 ## Bastion.Server.Application.Accounts.Login
-ILoginService I66 | AbandonLogIn,CompleteLogIn,LogIn
+ClientVersionCheck C31 | RequireSupported
+ILoginService I136 | AbandonLogIn,CompleteLogIn,CompleteLogInWithEmailCode,LogIn,SendEmailCode
 InvalidCredentialsException C23
-LoginService C232 | AbandonLogIn,CompleteLogIn,LogIn
+LoginService C307 | AbandonLogIn,CompleteLogIn,CompleteLogInWithEmailCode,LogIn,SendEmailCode
+OutdatedClientException C16
 TwoFactorRequiredException C17
 ## Bastion.Server.Application.Accounts.Passwords
-IPasswordChangeService I33 | ChangePassword
+IPasswordChangeService I39 | ChangePassword
+IPasswordVerifier I8 | CheckPassword
+PasswordAttempt C23
 PasswordChange R19
 PasswordChangeRejectedException C14
 PasswordChangeRejection E9 | WrongPassword,SamePassword,PolicyNotMet,GuestAccount
-PasswordChangeService C200 | ChangePassword
+PasswordChangeService C209 | ChangePassword
+PasswordLock C22 | Acquire
+PasswordUse E7 | LogIn,AccountSettings
+PasswordVerdict E9 | Accepted,WrongPassword,LockStarted,AccountLocked
+PasswordVerifier C128 | CheckPassword
 ## Bastion.Server.Application.Accounts.TwoFactor
-AuthenticatorCodeRejectedException C21
-AuthenticatorCodeRejection E8 | WrongCode,AttemptsExhausted,CodeAlreadyUsed
+AuthenticatorCodeUse E7 | LogIn,AccountSettings
 AuthenticatorSetup R23
-ITwoFactorSettingsService I125 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteEnablingTwoFactor,IsTwoFactorEnabled,StartDisablingTwoFactor,StartEnablingTwoFactor
-ITwoFactorVerifier I17 | FindPending,Start,StartSetup,Verify
+EmailCodeNotSentException C26
+EmailCodeNotSentReason E7 | TooSoon,DeliveryFailed
+EmailCodeUse E7 | LogIn,TwoFactorRemoval
+EnteredAuthenticatorCode C21
+EnteredEmailCode C22
+ITwoFactorSettingsService I215 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteDisablingWithEmailCode,CompleteEnablingTwoFactor,IsTwoFactorEnabled,SendRemovalEmailCode,StartDisablingTwoFactor,StartEnablingTwoFactor
+ITwoFactorVerifier I23 | Cancel,FindPending,SendEmailCode,Start,StartSetup,Verify,VerifyEmailCode
 InvalidVerificationException C23
 PendingVerification R18
+RejectedCode C28
+RequestedEmailCode C18
+TwoFactorCodeRejectedException C21
+TwoFactorCodeRejection E8 | WrongCode,AttemptsExhausted,CodeAlreadyUsed
 TwoFactorRejectedException C14
 TwoFactorRejection E8 | WrongPassword,AlreadyEnabled,AlreadyDisabled
-TwoFactorSettingsService C224 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteEnablingTwoFactor,IsTwoFactorEnabled,StartDisablingTwoFactor,StartEnablingTwoFactor
-TwoFactorVerifier C168 | FindPending,Start,StartSetup,Verify
-VerificationAnswer R19
+TwoFactorSettingsService C269 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteDisablingWithEmailCode,CompleteEnablingTwoFactor,IsTwoFactorEnabled,SendRemovalEmailCode,StartDisablingTwoFactor,StartEnablingTwoFactor
+TwoFactorVerifier C469 | Cancel,FindPending,SendEmailCode,Start,StartSetup,Verify,VerifyEmailCode
+VerificationAnswer C34 | Equals,GetHashCode
 ## Bastion.Server.Application.Auditing
 IAccessLogRepository I12 | Add,ListGuestEntryTimesAfter
 ## Bastion.Server.Application.Chat
@@ -1134,7 +1203,9 @@ IMatchChatService I33 | SendMessage
 MatchChatService C76 | SendMessage
 ## Bastion.Server.Application.Common
 ConcurrentChangeException C23
-IUnitOfWork I50 | RunInTransaction,SaveChanges
+ConcurrentChangeRetry C38 | Run
+IConcurrentChangeRetry I8 | Run
+IUnitOfWork I54 | DiscardChanges,RunInTransaction,SaveChanges
 ## Bastion.Server.Application.Friends
 FriendshipRejectedException C14
 FriendshipRejection E13 | PlayerNotFound,OwnAccount,AlreadyFriends,RequestAlreadySent,FriendLimitReached,RecipientFriendLimitReached,RequestNotFound,NotFriends
@@ -1168,30 +1239,41 @@ PlayerDirectory C67 | DrawFreeFriendCode,FindByCodeOrNickname,FindByFriendCode
 PlayerSearchResult R19
 ## Bastion.Server.Application.GameModes
 IGameModeRepository I13 | ListActiveGameModeIds,ListActiveGameModes,ListGameModes
+## Bastion.Server.Application.Mail
+AccountNoticeSender C34 | Send
+IAccountNoticeSender I8 | Send
+IVerificationEmailSender I6 | Send
+VerificationEmail C34 | Create
+VerificationEmailException C23
+VerificationEmailKind E11 | Registration,LogIn,TwoFactorRemoval,TwoFactorRemovedNotice,PasswordChangedNotice,TwoFactorEnabledNotice
 ## Bastion.Server.Application.Matches
-IMatchGate I12 | HasPendingClosure,Run
-IMatchRepository I57 | FindAccountIdsWithUnfinishedParticipation,FindActiveGameMode,FindEloRating,FindEloRatingsByAccountId,FindGameMode,FindMatch,FindMatchIdsWithAbsentPlayer,FindMatchIdsWithRunOutClock,FindMatchesInProgress,FindModeStatistics,FindNicknames,FindUnfinishedMatchId,HasUnfinishedParticipation,SaveClosureWithoutMove,+8
+ConfirmedMatchSave C50 | IsStored,Run
+IMatchGate I18 | Close,HasPendingClosure,Open,Run
+IMatchRepository I59 | FindAccountIdsWithUnfinishedParticipation,FindActiveGameMode,FindEloRating,FindEloRatingsByAccountId,FindGameMode,FindMatch,FindMatchIdsWithAbsentPlayer,FindMatchIdsWithRunOutClock,FindMatchesInProgress,FindMissedMatchId,FindModeStatistics,FindNicknames,FindUnfinishedMatchId,HasUnfinishedParticipation,+9
 MatchBoardSize C24 | Find
-MatchGate C69 | HasPendingClosure,Run
+MatchGate C94 | Close,HasPendingClosure,Open,Run
 MatchNotJoinedException C23
 MatchRepositoryException C29
 ## Bastion.Server.Application.Matches.Abandonment
 IMatchAbandonmentService I61 | AbandonForSanction,AbandonMatch,PreviewAbandonment
-MatchAbandonmentService C135 | AbandonForSanction,AbandonMatch,PreviewAbandonment
+MatchAbandonmentService C155 | AbandonForSanction,AbandonMatch,PreviewAbandonment
 ## Bastion.Server.Application.Matches.Clock
 IMatchClockService I29 | ExpireRunOutClocks,ResolveAbsences
-MatchClockService C109 | ExpireRunOutClocks,ResolveAbsences
+IMatchReviewLog I10 | HasFallenBehind,RecordReview
+MatchClockService C189 | ExpireRunOutClocks,ResolveAbsences
+MatchReviewLog C31 | HasFallenBehind,RecordReview
 ## Bastion.Server.Application.Matches.Closure
-IMatchCloser I25 | AnnounceDeparture,AnnounceEnd,CloseAfterMove,CloseWithoutMove,CompleteClosure,DescribeDeparture,DescribeEnd,ExpireClock,ResolveAbsence
+IMatchCloser I29 | AnnounceDeparture,AnnounceEnd,CloseAfterMove,CloseWithoutMove,CompleteClosure,DescribeDeparture,DescribeEnd,ExpireClock,ExpireOverdueClock,ResolveAbsence,SettleOverdue
 IMatchClosureRetryService I17 | RetryDueClosures
 IMatchClosureStore I16 | Find,Keep,ListDue,Remove
 IMatchEndNotifier I13 | NotifyMatchEnded,NotifyParticipationEnded
-MatchCloser C352 | AnnounceDeparture,AnnounceEnd,CloseAfterMove,CloseWithoutMove,CompleteClosure,DescribeDeparture,DescribeEnd,ExpireClock,ResolveAbsence
+MatchCloser C404 | AnnounceDeparture,AnnounceEnd,CloseAfterMove,CloseWithoutMove,CompleteClosure,DescribeDeparture,DescribeEnd,ExpireClock,ExpireOverdueClock,ResolveAbsence,SettleOverdue
 MatchClosure R29
 MatchClosureKind E7 | AfterMove,WithoutMove
 MatchClosurePendingException C25
 MatchClosureRetryService C74 | RetryDueClosures
 MatchClosureStore C51 | Find,Keep,ListDue,Remove
+MatchDecider C57 | FindAccountId
 MatchEndNotice R19
 MatchEnding R12
 ParticipationEndNotice R25
@@ -1199,9 +1281,9 @@ PendingMatchClosure R14
 PlayerStanding R20
 ## Bastion.Server.Application.Matches.Connection
 IMatchConnectionNotifier I13 | NotifyOpponentDisconnected,NotifyOpponentReconnected
-IMatchConnectionService I58 | FindOngoingMatch,MarkDisconnected,RecoverMatchesAfterRestart,RejoinMatch
-MatchConnectionService C225 | FindOngoingMatch,MarkDisconnected,RecoverMatchesAfterRestart,RejoinMatch
-MatchSnapshot R23
+IMatchConnectionService I91 | FindMissedMatchId,FindOngoingMatch,MarkDisconnected,RecoverMatchesAfterRestart,RejoinMatch,ResumeMatch
+MatchConnectionService C283 | FindMissedMatchId,FindOngoingMatch,MarkDisconnected,RecoverMatchesAfterRestart,RejoinMatch,ResumeMatch
+MatchSnapshot R25
 OpponentDisconnection R5
 ## Bastion.Server.Application.Matches.Draws
 DrawAnswer R3
@@ -1209,7 +1291,7 @@ DrawNotPendingException C23
 DrawOfferRejectedException C20
 IMatchDrawNotifier I12 | NotifyDrawExpired,NotifyDrawOffered,NotifyDrawRejected
 IMatchDrawService I49 | OfferDraw,RespondToDraw
-MatchDrawService C137 | OfferDraw,RespondToDraw
+MatchDrawService C141 | OfferDraw,RespondToDraw
 ## Bastion.Server.Application.Matches.Moves
 ChosenPawnMove R21
 ChosenWall R14
@@ -1217,32 +1299,32 @@ IMatchMoveNotifier I10 | NotifyPawnMoved,NotifyWallPlaced
 IMatchMoveService I64 | MovePawn,PlaceWall
 IllegalMoveException C23
 IllegalWallException C18
-MatchMoveService C289 | MovePawn,PlaceWall
+MatchMoveService C299 | MovePawn,PlaceWall
 NotYourTurnException C19
 PawnMoveNotice R16
 WallPlacementNotice R20
 ## Bastion.Server.Application.Matchmaking
 IMatchmakingNotifier I15 | HasNotificationChannel,NotifyMatchFound,NotifyPresenceRequested,NotifySearchEnded
 MatchPairing R21
-SearchEndReason E8 | Cancelled,PresenceExpired,MatchCreationFailed
+SearchEndReason E7 | PresenceExpired,MatchCreationFailed
 ## Bastion.Server.Application.Matchmaking.Creation
 CreatedMatch R24
 CreatedMatchParticipant R22
 IRankedMatchCreator I8 | CreateMatch
 ITurnOrderShuffler I8 | ShuffleTurnOrder
-RankedMatchCreator C135 | CreateMatch
+RankedMatchCreator C247 | CreateMatch
 ## Bastion.Server.Application.Matchmaking.Pool
 IMatchmakingDispatcher I8 | ReviewAndNotify
-IMatchmakingPool I22 | ConfirmPresence,FindSearchStart,IsAwaitingPresence,IsSearching,Review,TryAdd,TryRemove
-MatchmakingDispatcher C45 | ReviewAndNotify
-MatchmakingPool C194 | ConfirmPresence,FindSearchStart,IsAwaitingPresence,IsSearching,Review,TryAdd,TryRemove
-PoolReview R28
+IMatchmakingPool I30 | Complete,ConfirmPresence,FindSearchStart,IsAwaitingPresence,IsSearching,IsStillPaired,Place,Release,Review,TryRemove,UndoPairing
+MatchmakingDispatcher C62 | ReviewAndNotify
+MatchmakingPool C267 | Complete,ConfirmPresence,FindSearchStart,IsAwaitingPresence,IsSearching,IsStillPaired,Place,Release,Review,TryRemove,UndoPairing
+PoolReview R25
 PresenceRequest R5
 ## Bastion.Server.Application.Matchmaking.Search
-IMatchSearchService I44 | CancelSearch,ConfirmPresence,StartSearch
-IMatchmakingPlayerVerifier I10 | VerifyPlayerCanSearch
-MatchSearchService C78 | CancelSearch,ConfirmPresence,StartSearch
-MatchmakingPlayerVerifier C61 | VerifyPlayerCanSearch
+IMatchSearchService I46 | CancelSearch,ConfirmPresence,StartSearch
+IMatchmakingPlayerVerifier I12 | VerifyPlayerCanKeepSearching,VerifyPlayerCanSearch
+MatchSearchService C99 | CancelSearch,ConfirmPresence,StartSearch
+MatchmakingPlayerVerifier C83 | VerifyPlayerCanKeepSearching,VerifyPlayerCanSearch
 SearchRejectedException C14
 SearchRejection E9 | NotificationsUnavailable,UnfinishedMatch,InRoom,InvalidChoice
 ## Bastion.Server.Application.Moderation
@@ -1253,7 +1335,7 @@ IReportRepository I18 | Add,HasDuplicate,IsMatchParticipant,ListPending,ListSubm
 ISanctionNotifier I8 | NotifySanctionApplied
 ISanctionRepository I15 | Add,CountReceived,ListAccountSanctions,ListChatSanctions
 PlayerReport R16
-PlayerReportService C232 | ReportPlayer
+PlayerReportService C233 | ReportPlayer
 ReportRejectedException C19
 ReportRejection E10 | InvalidTarget,InvalidReason,InvalidDescription,Duplicate,Throttled
 ## Bastion.Server.Application.PlayedMatches
@@ -1282,15 +1364,15 @@ PrivateMessageEntry R19
 EditableProfile R21
 IProfileEditService I43 | GetEditableProfile,SaveProfile
 IProfilePhotoFolder I12 | Delete,Read,Write
-IProfilePhotoService I61 | ChangePhoto,GetPhoto,RemovePhoto
+IProfilePhotoService I63 | ChangePhoto,GetPhoto,RemovePhoto
 IProfileQueryService I31 | GetProfile
 ISocialLinkRepository I13 | Add,ListUrlsByAccount,RemoveAll
 ModeRecord R20
 PlayerProfile R25
-ProfileEditService C131 | GetEditableProfile,SaveProfile
+ProfileEditService C133 | GetEditableProfile,SaveProfile
 ProfileOwner R25
 ProfilePhotoFolderException C23
-ProfilePhotoService C164 | ChangePhoto,GetPhoto,RemovePhoto
+ProfilePhotoService C183 | ChangePhoto,GetPhoto,RemovePhoto
 ProfileQueryService C140 | GetProfile
 ProfileRejectedException C20
 ProfileRejection E12 | GuestAccount,UnknownIcon,TooManyLinks,InvalidLinks,PlayerNotFound,InvalidPhoto,NoPhoto
@@ -1312,9 +1394,8 @@ RankingSearchTerm R19
 RankingSelection R5
 RankingService C196 | ListRankingPage,SearchRanking
 ## Bastion.Server.Application.Registrations
-AccountRegistrationService C516 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
-IAccountRegistrationService I73 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
-IVerificationEmailSender I6 | Send
+AccountRegistrationService C527 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
+IAccountRegistrationService I77 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
 NicknameAvailability E9 | Available,Invalid,NotAllowed,InUse
 NicknameCheck R19
 RegistrationField E11 | PreferredLanguage,BirthDate,Nickname,Email,Password,TermsLanguage
@@ -1323,44 +1404,42 @@ RegistrationProblem E10 | InvalidData,NicknameNotAllowed,NicknameInUse,EmailInUs
 RegistrationRejectedException C16
 RegistrationRejection R26
 VerificationCodeDelivery E7 | Sent,NotSent
-VerificationEmail C12
-VerificationEmailException C23
 VerificationRejectedException C14
 VerificationRejection E7 | Invalid,Expired
 VerificationResendThrottledException C14
 ## Bastion.Server.Application.Rooms
 IPrivateMatchCreator I9 | CreateMatch
-IPrivateRoomService I125 | ChangeSettings,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
+IPrivateRoomService I126 | ChangeSettings,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
 IRoomCodeGenerator I6 | CreateCode
-IRoomKeeper I37 | ChangeSettings,CloseRoomsLeftOpen,DeclineInvitation,EndInvitationsTo,ExpireInvitations,FindRoomOf,Invite,Join,JoinInvited,Kick,Leave,Open,SetReady,StartMatch
-IRoomNotifier I16 | NotifyInvitationEnded,NotifyInvited,NotifyKicked,NotifyRoomClosed,NotifyRoomUpdated
+IRoomKeeper I47 | ChangeSettings,CloseIdleRooms,CloseRoomsLeftOpen,DeclineInvitation,EndInvitationsTo,ExpireInvitations,FindRoomOf,Invite,Join,JoinInvited,Kick,Leave,LeaveAfterLogout,MarkDisconnected,+5
+IRoomNotifier I18 | NotifyIdleRoomClosed,NotifyInvitationEnded,NotifyInvited,NotifyKicked,NotifyRoomClosed,NotifyRoomUpdated
 IRoomPlayerVerifier I13 | VerifyPlayerCanBeInvited,VerifyPlayerCanEnterRoom,VerifyRegisteredPlayerCanEnterRoom
-IRoomRegistry I42 | Admit,AdmitInvitee,ChangeSettings,CreateUnusedCode,DeclineInvitation,FindHostedRoom,FindRoomOf,Invite,IsInRoom,Kick,Leave,RemoveExpiredInvitations,RemoveInvitationsTo,SetReady,+2
+IRoomRegistry I58 | Admit,AdmitInvitee,BeginStart,CancelStart,ChangeSettings,CompleteStart,CreateUnusedCode,DeclineInvitation,FindHostedRoom,FindRoomOf,ForgiveFailedCode,HasUsedUpCodeAttempts,Invite,IsInRoom,+10
 IRoomRepository I22 | AddRoom,ChangeRoomSettings,CloseOpenRooms,CloseRoom,IsCodeTaken,IsRoomInMatch,SaveRoomMatch
 IRoomSettingsValidator I8 | Validate
 OpenRoomNotFoundException C23
-PrivateMatchCreator C77 | CreateMatch
-PrivateRoomService C110 | ChangeSettings,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
+PrivateMatchCreator C160 | CreateMatch
+PrivateRoomService C129 | ChangeSettings,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
 RequestedRoomSettings R5
 RoomCodeUnavailableException C23
-RoomDeparture R22
-RoomKeeper C264 | ChangeSettings,CloseRoomsLeftOpen,DeclineInvitation,EndInvitationsTo,ExpireInvitations,FindRoomOf,Invite,Join,JoinInvited,Kick,Leave,Open,SetReady,StartMatch
+RoomDeparture R25
+RoomKeeper C461 | ChangeSettings,CloseIdleRooms,CloseRoomsLeftOpen,DeclineInvitation,EndInvitationsTo,ExpireInvitations,FindRoomOf,Invite,Join,JoinInvited,Kick,Leave,LeaveAfterLogout,MarkDisconnected,+5
 RoomKick R10
-RoomMemberSnapshot R18
-RoomPlayerVerifier C101 | VerifyPlayerCanBeInvited,VerifyPlayerCanEnterRoom,VerifyRegisteredPlayerCanEnterRoom
-RoomRegistry C434 | Admit,AdmitInvitee,ChangeSettings,CreateUnusedCode,DeclineInvitation,FindHostedRoom,FindRoomOf,Invite,IsInRoom,Kick,Leave,RemoveExpiredInvitations,RemoveInvitationsTo,SetReady,+2
+RoomMemberSnapshot R20
+RoomPlayerVerifier C107 | VerifyPlayerCanBeInvited,VerifyPlayerCanEnterRoom,VerifyRegisteredPlayerCanEnterRoom
+RoomRegistry C582 | Admit,AdmitInvitee,BeginStart,CancelStart,ChangeSettings,CompleteStart,CreateUnusedCode,DeclineInvitation,FindHostedRoom,FindRoomOf,ForgiveFailedCode,HasUsedUpCodeAttempts,Invite,IsInRoom,+10
 RoomRejectedException C33
 RoomRejection E20 | NotificationsUnavailable,UnfinishedMatch,SearchingMatch,InRoom,InvalidSettings,RoomNotFound,RoomFull,Kicked,TooManyAttempts,TooManyPlayers,NotInRoom,NotHost,NotReadyToStart,MatchStarted,HostNotKickable
 RoomRepositoryException C29
 RoomSettingsValidator C39 | Validate
-RoomSnapshot R87 | CanSeatAllMembers,Capture,GetHost,GetInvitation,GetSeatCount,ListAccountIdsExcept
+RoomSnapshot R83 | Capture,GetHost,GetInvitation,GetSeatCount,ListAccountIdsExcept
 ## Bastion.Server.Application.Rooms.Invitations
 EndedInvitation R22
-FriendInvitationService C104 | AcceptInvitation,DeclineInvitation,InviteFriend
+FriendInvitationService C132 | AcceptInvitation,DeclineInvitation,InviteFriend
 IFriendInvitationService I67 | AcceptInvitation,DeclineInvitation,InviteFriend
 InvitationSnapshot R29 | Capture
 RequestedInvitation R19
-RoomInvitationEndReason E8 | Declined,Expired,Withdrawn
+RoomInvitationEndReason E9 | Declined,Expired,Withdrawn,Accepted
 RoomInvitationRejectedException C22
 RoomInvitationRejection E12 | NotFriends,FriendOffline,FriendInMatch,FriendSearchingMatch,FriendInRoom,AlreadyInvited,NoLongerValid
 ## Bastion.Server.Application.Security
@@ -1372,29 +1451,36 @@ ISessionTokenGenerator I8 | Generate,Hash
 ITwoFactorProvider I12 | CreateKey,FindMatchingTimeStep
 IVerificationCodeGenerator I8 | Generate,Hash
 ## Bastion.Server.Application.Sessions
+ActiveSessions C25 | CloseAll
 ConnectedPlayer R21
 GuestAccountException C23
 ILogoutService I21 | LogOut
-ISessionRepository I14 | Add,FindByTokenHash,ListOpen
-ISessionVerifier I15 | Verify,VerifyIdentity,VerifyRegistered,VerifyRegisteredIdentity
+IPlayingDevice I14 | HasChosenAnotherDevice,HasPlayingDevice,IsConnected,IsPlaying,MoveTo
+ISessionChannelCloser I10 | CloseAccountChannels,CloseSessionChannels
+ISessionExpiryService I16 | CloseExpiredSessions
+ISessionRepository I19 | Add,FindByTokenHash,IsOpen,ListExpired,ListOpen
+ISessionVerifier I19 | IsSessionOpen,Verify,VerifyIdentity,VerifyRegistered,VerifyRegisteredIdentity,VerifySession
 InvalidSessionException C23
-LogoutService C57 | LogOut
-SessionVerifier C100 | Verify,VerifyIdentity,VerifyRegistered,VerifyRegisteredIdentity
+LogoutService C78 | LogOut
+PlayerSession R16
+SessionExpiryService C69 | CloseExpiredSessions
+SessionVerifier C128 | IsSessionOpen,Verify,VerifyIdentity,VerifyRegistered,VerifyRegisteredIdentity,VerifySession
 ## Bastion.Server.Host
+PeriodicReviewService C46
 Program C137 | Main
 SecuritySettings C22
 ServerCertificate C54 | ApplyTo,Dispose,Load
 ServerSettings C12
-ServiceBindings C48 | CreateLargeMessageBinding,CreateNotificationBinding,CreateStandardBinding
-ServiceRegistration C226 | AddBastionApplication,AddBastionHost,AddBastionServices
+ServiceBindings C47 | CreateLargeMessageBinding,CreateNotificationBinding,CreateStandardBinding
+ServiceRegistration C239 | AddBastionApplication,AddBastionHost,AddBastionServices
 ValidatedSettings C43 | Load
 ## Bastion.Server.Host.Accounts
-AccountService C157 | AbandonLogIn,CompleteLogIn,EnterAsGuest,LogIn
-AccountSettingsService C102 | ChangePassword,ChangePreferredLanguage,LogOut
+AccountService C232 | AbandonLogIn,CompleteLogIn,CompleteLogInWithEmailCode,EnterAsGuest,LogIn,SendLoginEmailCode
+AccountSettingsService C134 | ChangePassword,ChangePreferredLanguage,LogOut
 AccountSettingsTranslator C81 | RequireChange,RequireLanguageCode,ToFault
-LoginTranslator C130 | ToAttempt,ToConnection,ToFault,ToSession
-TwoFactorService C192 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteEnablingTwoFactor,IsTwoFactorEnabled,StartDisablingTwoFactor,StartEnablingTwoFactor
-TwoFactorTranslator C144 | RequireAnswer,ToFault,ToIssuedVerification,ToSetup
+LoginTranslator C142 | ToAttempt,ToConnection,ToFault,ToSession
+TwoFactorService C233 | AbandonDisablingTwoFactor,AbandonEnablingTwoFactor,CompleteDisablingTwoFactor,CompleteDisablingWithEmailCode,CompleteEnablingTwoFactor,IsTwoFactorEnabled,SendRemovalEmailCode,StartDisablingTwoFactor,StartEnablingTwoFactor
+TwoFactorTranslator C199 | CreateMissingVerificationFault,RequireAnswer,RequireEmailAnswer,RequireVerificationToken,ToFault,ToIssuedVerification,ToSetup
 ## Bastion.Server.Host.Chat
 ChatService C93 | OpenLobbyChat,SendChatMessage,SendMatchChatMessage
 ChatTranslator C133 | RequireText,ToChatLog,ToFault,ToLobbyChatNotification,ToMatchChatNotification,ToReceipt
@@ -1415,43 +1501,51 @@ LeaderboardTranslator C159 | ToFault,ToLeaderboardEntries,ToLeaderboardGameMode,
 MatchHistoryService C57 | ListMatchHistory
 MatchHistoryTranslator C144 | RequireSelection,ToFault,ToMatchHistoryPage
 ## Bastion.Server.Host.Matches
-MatchClockBackgroundService C61
-MatchClosureRetryBackgroundService C45
-MatchConnectionWatcher C85 | StartAsync,StopAsync
-MatchService C211 | AbandonMatch,FindOngoingMatch,MovePawn,OfferDraw,PlaceWall,PreviewAbandonment,RejoinMatch,RespondToDraw
+MatchClockBackgroundService C46
+MatchClosureRetryBackgroundService C30
+MatchConnectionWatcher C138 | StartAsync,StopAsync
+MatchService C230 | AbandonMatch,FindOngoingMatch,MovePawn,OfferDraw,PlaceWall,PreviewAbandonment,RejoinMatch,RespondToDraw,ResumeMatch
 MatchSnapshotTranslator C183 | ToContractSnapshot,ToOngoingMatch
 MatchTranslator C308 | CreateUnreadableWallFault,ToChosenPawnMove,ToChosenWall,ToContractEndReason,ToContractOrientation,ToContractPreview,ToContractResult,ToFault,ToMatchEndedNotification,ToParticipationEndedNotification,ToPawnMovedNotification,ToWallPlacedNotification
 ## Bastion.Server.Host.Matchmaking
-MatchmakingBackgroundService C36
-MatchmakingService C109 | CancelSearch,ConfirmPresence,StartSearch
-MatchmakingTranslator C132 | ToFault,ToMatchFoundNotification,ToPresenceRequestedNotification,ToSearchChoice,ToSearchEndedNotification
+MatchmakingBackgroundService C27
+MatchmakingService C91 | CancelSearch,ConfirmPresence,StartSearch
+MatchmakingTranslator C131 | ToFault,ToMatchFoundNotification,ToPresenceRequestedNotification,ToSearchChoice,ToSearchEndedNotification
 ## Bastion.Server.Host.PrivateChat
 ConversationService C120 | ListConversations,MarkConversationRead,OpenConversation,SendPrivateMessage
 PrivateChatTranslator C87 | ToConversationEntries,ToConversationLog,ToPrivateMessageNotification,ToReceipt
 ## Bastion.Server.Host.Profiles
 ProfileService C153 | ChangePhoto,GetEditableProfile,GetPhoto,GetProfile,RemovePhoto,SaveProfile
-ProfileTranslator C186 | RequireNickname,RequirePhoto,RequireProfile,ToFault,ToProfileCard,ToProfileContent
+ProfileTranslator C192 | RequireNickname,RequirePhoto,RequireProfile,ToFault,ToProfileCard,ToProfileContent
 ## Bastion.Server.Host.Registrations
-RegistrationService C163 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
+RegistrationService C168 | CheckNickname,Register,ResendVerificationCode,VerifyEmail
 RegistrationTranslator C238 | ToAttempt,ToCheckResult,ToContractDelivery,ToFault,ToForm
 ## Bastion.Server.Host.Reports
-ReportService C169 | ReportPlayer
+ReportService C178 | ReportPlayer
 ReportTranslator C100 | RequireReport,ToFault,ToSanctionAppliedNotification
 ## Bastion.Server.Host.Rooms
-RoomCleanupService C79 | StartAsync,StopAsync
-RoomInvitationExpiryService C37
+RoomAbsenceReviewService C26
+RoomCleanupService C89 | StartAsync,StopAsync
+RoomIdlenessReviewService C26
+RoomInvitationExpiryService C27
 RoomInvitationService C125 | AcceptInvitation,DeclineInvitation,InviteFriend
-RoomService C180 | ChangeOptions,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
-RoomTranslator C317 | ToClosedNotification,ToFault,ToInvitationRejectedFault,ToOwnRoomResult,ToRequestedSettings,ToRoomInvitationEndedNotification,ToRoomInvitationNotification,ToRoomRejectedFault,ToState,ToUpdatedNotification
+RoomService C174 | ChangeOptions,CreateRoom,FindOwnRoom,JoinRoom,KickPlayer,LeaveRoom,SetReady,StartMatch
+RoomTranslator C320 | ToClosedNotification,ToFault,ToInvitationRejectedFault,ToOwnRoomResult,ToRequestedSettings,ToRoomInvitationEndedNotification,ToRoomInvitationNotification,ToRoomRejectedFault,ToState,ToUpdatedNotification
 ## Bastion.Server.Host.Sessions
+DeviceDirectory C135 | Add,Find,FindPlaying,HasChosenOtherThan,ListAll,ListDevicesOf,MovePlayTo,Remove
+DeviceRemoval R12
 INotificationChannelRegistry I12 | RegisterChannel
-NotificationChannelRegistry C479 | Broadcast,CountListeners,HasNotificationChannel,IsPlayerConnected,NotifyDrawExpired,NotifyDrawOffered,NotifyDrawRejected,NotifyFriendshipRequested,NotifyFriendshipStarted,NotifyInvitationEnded,NotifyInvited,NotifyKicked,NotifyMatchChatMessage,NotifyMatchEnded,+14
-NotificationSubscription C133 | Enqueue
-PlayerDisconnectedEventArgs C13
-SessionService C85 | KeepAlive,Subscribe
+IPlayerConnector I9 | Connect
+NotificationChannelRegistry C603 | Broadcast,CloseAccountChannels,CloseSessionChannels,CountListeners,HasChosenAnotherDevice,HasNotificationChannel,HasPlayingDevice,IsConnected,IsPlayerConnected,IsPlaying,MoveTo,NotifyDrawExpired,NotifyDrawOffered,NotifyDrawRejected,+22
+NotificationSubscription C167 | CloseAfterPending,Enqueue
+PlayerConnector C74 | Connect
+PlayerDevices C91 | Add,Find,FindPlaying,HasChosenOtherThan,MovePlayTo,Remove
+PlayerDisconnectedEventArgs C17
+SessionExpiryBackgroundService C55
+SessionService C63 | KeepAlive,Subscribe
 SessionTranslator C40 | RequireSessionToken,ToFault,ToSessionAttempt
 # base de datos
-scripts: 01_create_database.sql,02_create_tables.sql,03_insert_test_data.sql,04_insert_leaderboard_demo.sql,05_create_friends.sql,06_insert_chat_test_data.sql,07_create_private_messages.sql,08_add_turn_clock.sql,09_add_two_factor_key.sql,10_allow_repeated_registration_codes.sql,11_remove_pending_close.sql,12_add_profile_icon_and_links.sql,13_add_profile_photo.sql,14_add_guest_numbers.sql,15_report_players.sql,16_remove_out_of_scope.sql,17_track_ended_sanctions.sql,18_remove_unused_close_reasons.sql,19_add_disconnection_end.sql,20_friend_request_delete_rows_affected.sql,21_remove_unused_log_values.sql
+scripts: 01_create_database.sql,02_create_tables.sql,03_insert_test_data.sql,04_insert_leaderboard_demo.sql,05_create_friends.sql,06_insert_chat_test_data.sql,07_create_private_messages.sql,08_add_turn_clock.sql,09_add_two_factor_key.sql,10_allow_repeated_registration_codes.sql,11_remove_pending_close.sql,12_add_profile_icon_and_links.sql,13_add_profile_photo.sql,14_add_guest_numbers.sql,15_report_players.sql,16_remove_out_of_scope.sql,17_track_ended_sanctions.sql,18_remove_unused_close_reasons.sql,19_add_disconnection_end.sql,20_friend_request_delete_rows_affected.sql,21_remove_unused_log_values.sql,22_add_email_codes.sql,23_count_failed_two_factor_codes.sql,24_record_expired_sessions.sql,25_record_outdated_clients.sql,26_record_rejected_password_changes.sql
 ## tablas
 AccessLog | 02_create_tables.sql | AccessLogId,AccountId,EnteredIdentifier,Result,IpAddress,OccurredAt
 Account | 02_create_tables.sql | AccountId,AccountType,AccountStatus,Role,Nickname,Email,PasswordHash,PasswordSalt,BirthDate,PreferredLanguage,FailedAttempts,LastFailedAttemptAt,LockedUntil,IsTwoFactorEnabled,RegisteredAt,LastVerificationSentAt,LastRecoverySentAt,TermsVersion,TermsLanguage,TermsAcceptedAt,DeletedAt

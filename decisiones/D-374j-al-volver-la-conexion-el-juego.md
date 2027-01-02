@@ -12,4 +12,4 @@ tema: red
 - descartado: que lo hiciera el servidor al ver un canal nuevo (ver la decisión del lote 4).
 - visto en el juego: después de un corte se puede abrir una sala; otro jugador ya no encuentra esa búsqueda; si la encontró durante el corte, sale «Volver a la partida» sin el aviso de búsqueda cancelada.
 - límites: si las tres peticiones de quitarla fallan con la conexión ya de vuelta, no insiste hasta otro corte; el aviso de cancelada puede acompañar hasta 30 segundos a «Volver a la partida».
-- dónde vive: el PR Arclyne/bastion#129, abierto y sin fusionar (rama `match-search-reconnection`). Detalle en `bastion2.0/context/revision-buscar-partida/07-lote-5-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#129, fusionado el 2027-01-02 (rama `match-search-reconnection`). Detalle en `bastion2.0/context/revision-buscar-partida/07-lote-5-codigo.md`.

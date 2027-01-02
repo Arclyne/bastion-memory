@@ -14,4 +14,4 @@ tema: red
 - porqué: CU-01 permite varias sesiones y CU-19 una sola conexión por participante. Antes solo recibía avisos el último equipo conectado.
 - descartado: una sola sesión por cuenta, que obligaba a cambiar el requisito.
 - hay que actualizar juntos el servidor y el juego.
-- dónde vive: PR Arclyne/bastion#122, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-inicio-de-sesion/11-lote-8-dos-equipos.md`.
+- dónde vive: PR Arclyne/bastion#122, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-inicio-de-sesion/11-lote-8-dos-equipos.md`.

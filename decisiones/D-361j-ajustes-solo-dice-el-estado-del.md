@@ -13,4 +13,4 @@ tema: interfaz
   - si otro código por correo no sale, el anterior sigue sirviendo y el aviso lo dice;
   - el botón final dice «Activar» o «Desactivar», y al desactivar avisa que ya se puede borrar la entrada de la aplicación.
 - el QR se dibuja más chico para que quepa en la ventana mínima. Lo leyó un programa, falta una cámara.
-- dónde vive: PR Arclyne/bastion#126, abierto y sin fusionar. Textos completos en `bastion2.0/context/revision-dos-pasos/02-propuesta.md`.
+- dónde vive: PR Arclyne/bastion#126, fusionado el 2027-01-02. Textos completos en `bastion2.0/context/revision-dos-pasos/02-propuesta.md`.

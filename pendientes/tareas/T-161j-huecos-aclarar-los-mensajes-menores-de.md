@@ -16,7 +16,7 @@ grupo: construir
 - al aceptar, el límite de amigos del otro se explica como si el jugador estuviera enviando.
 - escribirle a quien ya te eliminó dice «No se pudo cargar el chat.» con un «Reintentar» que nunca sirve; debería salir «Ya no son amigos. Solo puedes escribir a tus amigos.»
 - no hay forma de frenar solicitudes repetidas; bloquear o reportar desde la solicitud quedó fuera del alcance.
-- relacionado: T-54j (chat global a invitados).
+- relacionado: «dejar de enviar el chat global a los invitados» (resuelta en el PR #124) (chat global a invitados).
 - corrección (segunda revisión, caso 36, confirmado por Fable, baja): con el aviso de silencio en vivo, la partida sí bloquea el campo y muestra la fecha, pero borra lo que el jugador estaba escribiendo (`MatchChatViewModel.cs:132-137`). Lo que dice esta tarea solo pasa si el jugador ya estaba silenciado al entrar a la partida: «No se envió: estás silenciado en el chat.», sin fecha ni bloqueo (`:79-83`). En la partida el silencio vencido nunca se quita.
 - más (segunda revisión, caso 41, confirmado por Fable, baja): las solicitudes de amistad no tienen tope por jugador y las caducadas nunca se limpian; solo se filtran al mostrar y se borran si el mismo par vuelve a enviarse una (`FriendRequestService.cs:109-111, 162-174, 199-205, 238-241`; `FriendRequestRepository.cs:45-59`).
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo

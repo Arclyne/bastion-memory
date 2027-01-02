@@ -13,4 +13,4 @@ tema: servidor
 - porqué: CU-12 pide impedir la vuelta aunque el jugador ya no esté, y CU-11 (FA-03) no cuenta ese código.
 - sigue pendiente el invitado que vuelve con otra cuenta (Q-38j).
 - comprobado contra el servidor: 40 expulsiones a quien acababa de salir, y ninguno volvió.
-- dónde vive: el PR Arclyne/bastion#130, abierto y sin fusionar (rama `private-rooms`, commit del lote 5). Detalle en `bastion2.0/context/revision-salas/07-lote-5-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#130, fusionado el 2027-01-02 (rama `private-rooms`, commit del lote 5). Detalle en `bastion2.0/context/revision-salas/07-lote-5-codigo.md`.

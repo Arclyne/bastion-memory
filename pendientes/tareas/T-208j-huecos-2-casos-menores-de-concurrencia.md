@@ -13,6 +13,6 @@ grupo: construir
 - cambiar la contraseña mientras otro equipo activa el segundo factor deja la llave pendiente guardada; no hace daño (la siguiente activación la sobrescribe); la entrada muerta en la app es [[T-124j-huecos-aclarar-los-mensajes-menores-de|T-124j]] (`Accounts/PasswordChangeService.cs:59-61, 151-176`).
 - si un equipo desactiva el segundo factor entre la lectura y el paso de otro que inicia sesión, la pantalla del código da «Algo salió mal. Vuelve a intentarlo.» siempre; cancelar y volver a entrar sirve (`Accounts/Login/LoginService.cs:59-82, 198-204`; `TwoFactorVerifier.cs:87`).
 - con el PR #120 (segunda revisión, caso 27, rama del PR #120, confirmado por Fable): en la vía del correo, el tercer punto pasa de «Algo salió mal» a «Se acabó el tiempo. Empieza de nuevo.», que cierra el paso; es más alcanzable porque la app se quita por correo.
-- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#123, sin fusionar: si la cuenta se verificó durante el reenvío ya no se guarda otro código. Los demás casos siguen.
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#123, fusionado el 2027-01-02: si la cuenta se verificó durante el reenvío ya no se guarda otro código. Los demás casos siguen.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
 - bloqueada por: nada

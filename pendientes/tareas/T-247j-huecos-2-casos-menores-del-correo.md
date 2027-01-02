@@ -14,4 +14,4 @@ grupo: construir
 - el aviso de que se quitó el segundo factor no dice si fue con la app o con el correo (la bitácora sí lo distingue; CU-06 RN-06 solo pide avisar) (segunda revisión, caso 29, rama del PR #120, confirmado por Fable; `VerificationEmailTexts.es-MX.resx:45-53`).
 - un código del correo vencido o inexistente responde «Ese código no es el correcto. Revisa el correo que te enviamos.» y gasta un intento (segunda revisión, caso 29, rama del PR #120, confirmado por Fable; `TwoFactorVerifier.cs:160-165, 305-317`).
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
-- bloqueada por: que el PR #120 se una
+- bloqueada por: nada. El PR Arclyne/bastion#120 ya está en main

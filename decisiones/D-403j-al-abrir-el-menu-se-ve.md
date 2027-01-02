@@ -15,4 +15,4 @@ tema: interfaz
 - visto en el juego, también en una de cuatro, y comprobado con una base real temporal. No se vio en una clasificatoria, en inglés ni con una búsqueda o una sala abiertas.
 - límites: el primer día salen también finales que el jugador ya había visto, porque el servidor anterior no lo anotaba; sale uno a la vez, primero el más reciente.
 - no necesita script: usa `Participation.IsConnected` y `DisconnectedAt`.
-- dónde vive: el PR Arclyne/bastion#133, abierto y sin fusionar (commit de la rama `match-missed-result`). Detalle en `bastion2.0/context/revision-reconexion/08-lote-6-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#133, fusionado el 2027-01-02 (commit de la rama `match-missed-result`). Detalle en `bastion2.0/context/revision-reconexion/08-lote-6-codigo.md`.

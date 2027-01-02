@@ -12,4 +12,4 @@ tema: seguridad
   - antes de abrir una sesión, el inicio de sesión vuelve a mirar si la contraseña cambió mientras la revisaba;
   - acertar la contraseña en Ajustes borra los errores anteriores de la cuenta.
 - porqué: quien usaba la contraseña anterior podía quedarse dentro si entraba en el mismo instante del cambio.
-- dónde vive: PR Arclyne/bastion#125, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-contrasena/05-lote-3-codigo.md`.
+- dónde vive: PR Arclyne/bastion#125, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-contrasena/05-lote-3-codigo.md`.

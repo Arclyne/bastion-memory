@@ -11,4 +11,4 @@ tema: red
 - en cada entrega que no sea compatible hay que subir dos números: la versión del juego y la mínima del servidor.
 - los juegos anteriores a este cambio no conocen el aviso y muestran «Algo salió mal».
 - descartado: revisar la versión también en el paso del apodo del registro, porque cambiaba más datos del contrato.
-- dónde vive: PR Arclyne/bastion#122 y PR Arclyne/bastion#123, abiertos y sin fusionar; script 25. Detalle en `bastion2.0/context/revision-inicio-de-sesion/14-lote-10-mensajes.md` y `revision-crear-cuenta/06-lote-4-codigo.md`.
+- dónde vive: PR Arclyne/bastion#122 y PR Arclyne/bastion#123, fusionados el 2027-01-02; script 25. Detalle en `bastion2.0/context/revision-inicio-de-sesion/14-lote-10-mensajes.md` y `revision-crear-cuenta/06-lote-4-codigo.md`.

@@ -15,4 +15,4 @@ tema: interfaz
 - «Volviste a la partida.» es más angosto y ya no tapa el reloj.
 - visto en el juego en español y en inglés; el de un minuto, también en la ventana más chica.
 - límite: con la red congelada, el botón puede tardar hasta veinte segundos después del minuto.
-- dónde vive: el PR Arclyne/bastion#133, abierto y sin fusionar (commit de la rama `match-lost-connection`; el ancho del aviso, en `match-missed-result`). Detalle en `bastion2.0/context/revision-reconexion/05-lote-3-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#133, fusionado el 2027-01-02 (commit de la rama `match-lost-connection`; el ancho del aviso, en `match-missed-result`). Detalle en `bastion2.0/context/revision-reconexion/05-lote-3-codigo.md`.

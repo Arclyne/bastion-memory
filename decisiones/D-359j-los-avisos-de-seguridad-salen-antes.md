@@ -11,4 +11,4 @@ tema: seguridad
 - descartado: mandarlo aparte (se pierde si el servidor se apaga) y una bandeja de salida en la base (tabla y script para algo poco frecuente).
 - costo aceptado: con el correo caído, guardar tarda entre 5 y 10 segundos.
 - el texto al activar es de Jose: «Si no fuiste tú, te sugerimos que inicies sesión y pidas el código por correo. Después cambia tu contraseña y, por último, desactiva la verificación en Ajustes.» El de la contraseña quedó con el mismo tono.
-- dónde vive: PR Arclyne/bastion#125 (contraseña) y #126 (segundo factor), abiertos y sin fusionar.
+- dónde vive: PR Arclyne/bastion#125 (contraseña) y #126 (segundo factor), fusionados el 2027-01-02.

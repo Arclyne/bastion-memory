@@ -14,4 +14,4 @@ grupo: construir
 - código (desde `wt-correo/src/`): `Bastion.Server.Application/Accounts/TwoFactor/TwoFactorVerifier.cs:100, 106, 160-164, 319-338`; `TwoFactorTranslator.cs:116-127`; `Bastion.Client/Screens/Login/LoginCodeViewModel.cs:383-399`.
 - avance (José, 2026-12-29): descartada ([[D-352j-los-avisos-de-cuenta-no-dan|D-352j]]); solo queda corregir CU-01 FA-15 (T-276j).
 - hecho cuando: el jugador no se queda sin intentos sin un aviso, y CU-01 FA-15 y la decisión dicen lo mismo
-- bloqueada por: [[D-352j-los-avisos-de-cuenta-no-dan|D-352j]] y que el PR #120 se una
+- bloqueada por: [[D-352j-los-avisos-de-cuenta-no-dan|D-352j]]. El PR Arclyne/bastion#120 ya está en main

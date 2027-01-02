@@ -16,4 +16,4 @@ tema: red
 - visto en el juego: un corte de 46 segundos, entrar mientras el rival mueve y la misma cuenta en dos equipos.
 - límite: abrir el juego desde cero en el equipo olvidado sí toma la partida, porque alguien tuvo que iniciar sesión ahí.
 - consecuencia: hay que actualizar juntos el juego y el servidor; un juego nuevo no puede volver a la partida con un servidor anterior.
-- dónde vive: el PR Arclyne/bastion#133, abierto y sin fusionar (commit de la rama `match-return`); va después del #132. Detalle en `bastion2.0/context/revision-reconexion/03-lote-1-codigo.md` y `04-lote-2-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#133, fusionado el 2027-01-02 (commit de la rama `match-return`). Detalle en `bastion2.0/context/revision-reconexion/03-lote-1-codigo.md` y `04-lote-2-codigo.md`.

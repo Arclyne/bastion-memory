@@ -14,6 +14,6 @@ grupo: construir
 - si el jugador atrasa la hora de su equipo, la cola muestra «En la cola · -01:-20» (`MatchSearchViewModel.cs:405, 416-421`).
 - las sesiones vencidas nunca se cierran en la base ni dejan `SESION_EXPIRADA` (CU-01 RN-17); después se cierran con motivo `CredentialsChanged` o `Sanction` y una hora posterior al vencimiento (`SessionRepository.cs:36-42`; `PasswordChangeService.cs:144, 163`; `PlayerReportService.cs:226, 229`).
 - nota de diseño: las columnas tienen `DEFAULT (SYSUTCDATETIME())` y la aplicación usa su propia hora; con SQL Server en otra máquina habría dos relojes (no comprobado si EF envía siempre el valor).
-- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, sin fusionar: las sesiones vencidas se cierran y se anotan. Falta: lo demás del reloj desfasado.
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, fusionado el 2027-01-02: las sesiones vencidas se cierran y se anotan. Falta: lo demás del reloj desfasado.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
 - bloqueada por: nada

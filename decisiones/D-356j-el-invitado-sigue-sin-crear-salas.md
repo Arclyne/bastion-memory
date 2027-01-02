@@ -13,4 +13,4 @@ tema: reglas
   - los demás avisos del invitado también dicen el paso siguiente: entrada, límite, salida, sesión terminada y sanción.
 - responde la pregunta de si el invitado puede crear salas. Los casos de uso todavía dicen que el invitado crea salas (T-52j).
 - descartado: mostrar los botones apagados y convertir la cuenta de invitado en una normal.
-- dónde vive: PR Arclyne/bastion#124, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-invitado/02-propuesta.md`.
+- dónde vive: PR Arclyne/bastion#124, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-invitado/02-propuesta.md`.

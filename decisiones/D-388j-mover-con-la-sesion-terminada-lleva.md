@@ -14,4 +14,4 @@ tema: interfaz
 - porqué: el juego pedía intentarlo otra vez, y con la sesión terminada nunca iba a funcionar.
 - visto en el juego en español; los textos en inglés no se vieron.
 - límite: ofrecer tablas, abandonar y el chat todavía no llevan al inicio.
-- dónde vive: el PR Arclyne/bastion#131, abierto y sin fusionar (commit de la rama `match-board-input`); va después del #130. Detalle en `bastion2.0/context/revision-jugadas/04-lote-2-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#131, fusionado el 2027-01-02 (commit de la rama `match-board-input`). Detalle en `bastion2.0/context/revision-jugadas/04-lote-2-codigo.md`.

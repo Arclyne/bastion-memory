@@ -20,4 +20,4 @@ Fuente: `requisitos-bastion/casos/CU-11-unirse-sala-con-codigo.tex` (no se copia
 ## Nota
 Pantalla del PR Arclyne/bastion#40 (fusionado el 2026-11-19), igual que CU-10: unirse con el código en `JoinRoomDialogView`. Sin bitácora de esa sesión.
 
-Revisión de enero, PR Arclyne/bastion#130, sin fusionar: el código se encuentra dentro del texto pegado (D-378j), la sala aparece aunque se pierda la respuesta (D-381j), el código de una partida empezada no cuenta como equivocado (D-382j) y entrar no deja al jugador también en la cola (D-384j).
+Revisión de enero, PR Arclyne/bastion#130, fusionado el 2027-01-02: el código se encuentra dentro del texto pegado (D-378j), la sala aparece aunque se pierda la respuesta (D-381j), el código de una partida empezada no cuenta como equivocado (D-382j) y entrar no deja al jugador también en la cola (D-384j).

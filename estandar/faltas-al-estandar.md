@@ -35,7 +35,7 @@ Son once lotes, en orden: cada uno parte del anterior y lleva un commit. El cód
 - **Las 13 con «—»** son las clases de prueba con el nombre de un tema (24 clases). No tienen lote: esperan la [[Q-48j-que-reglas-del-estandar-alcanzan-a|Q-48j]].
 - **Base temporal:** los lotes 2, 5 y 8 cambian consultas o transacciones. Antes de su commit se prueban en LocalDB, con el permiso de José.
 - **Probado en la copia:** pasan las 6,986 pruebas que no piden Docker, y el servidor arma todos sus servicios. Falta verlo en el juego y con una base real.
-- **Si cambian los PR Arclyne/bastion#121 a Arclyne/bastion#133** antes de aplicarlos, hay que revisar que los parches todavía entren.
+- **Los PR Arclyne/bastion#121 a Arclyne/bastion#133 ya están en main** (2027-01-02), con el mismo código que se revisó. Si main cambia antes de aplicar los lotes, hay que revisar que los parches todavía entren.
 
 ## Las que conviene ver primero
 

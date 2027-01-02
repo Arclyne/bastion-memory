@@ -15,6 +15,6 @@ grupo: construir
 - `TwoFactorExpiryFormat` sigue con `{0:t}`, que según el sistema puede dar un espacio que la fuente no dibuja (`LoginCodeViewModel.cs:39-41`); es lo que quedó fuera de la [[D-307a-las-fechas-del-cliente-usan-el|D-307a]], que no nombra esta clave.
 - por cálculo, sin ver en el juego: «Abandono» casi no cabe en la pestaña del historial (`History/MatchHistoryPanel.cs:18-25, 180-187`); «3 players in the room» se sale de la tarjeta de modo, común con 3 o más en la sala (`Rooms/Settings/OptionCardFactory.cs:11-16, 49-55`); «4 jugadores · 9×9» al límite.
 - más con el PR #120 (segunda revisión, caso 30, rama del PR #120, confirmado por Fable): los correos nuevos repiten «Bastion» (`VerificationEmailTexts.es-MX.resx:26, 31, 41, 51`).
-- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, sin fusionar: el idioma de la cuenta ya no se guarda en el equipo. Falta: refrescar sala, amigos y tarjetas al cambiarlo, y «Bastion» sin acento.
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, fusionado el 2027-01-02: el idioma de la cuenta ya no se guarda en el equipo. Falta: refrescar sala, amigos y tarjetas al cambiarlo, y «Bastion» sin acento.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
 - bloqueada por: nada

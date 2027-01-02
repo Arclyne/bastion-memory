@@ -13,6 +13,6 @@ grupo: construir
 - el aviso de entrada dice «La cuenta de invitado dura hasta que salgas o cierres el juego…» y no menciona que la sesión vence a las 24 h (`Screens/Login/LoginView.cs:284-293`; `Bastion.Domain/Sessions/Session.cs:7, 18`); lo que ve al vencer es [[T-112j-huecos-avisar-y-llevar-al-inicio|T-112j]].
 - el invitado no tiene Ajustes y no puede cambiar el idioma sin salir y perder su cuenta; el servidor sí lo aceptaría (`Bastion.Server.Application/.../PreferredLanguageService.cs:33`; `MainMenuView.cs:370-383`).
 - un cliente modificado que envíe «Guest#5» al iniciar sesión deja en la bitácora de accesos el id del invitado, aunque CU-01 FA-05 lo pide nulo (`LoginService.cs:66-69`).
-- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#121, sin fusionar: la fecha de la suspensión sale en cada intento; lo del invitado va en el #124. Falta: que el invitado cambie de idioma sin salir.
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#121, fusionado el 2027-01-02: la fecha de la suspensión sale en cada intento; lo del invitado va en el #124. Falta: que el invitado cambie de idioma sin salir.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
 - bloqueada por: nada

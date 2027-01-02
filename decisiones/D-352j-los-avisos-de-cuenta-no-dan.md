@@ -14,4 +14,4 @@ tema: interfaz
 - sigue el criterio de [[D-296j-la-propuesta-de-mensajes-del-cliente|D-296j]]. Responde la pregunta de si se muestran los intentos que quedan.
 - los casos de uso piden mostrar esos datos (CU-01 FA-15 y sus excepciones); falta corregirlos.
 - sí se agregó cuánto tiempo queda para escribir el código, porque el plazo vence sin que el jugador haga nada.
-- dónde vive: PR Arclyne/bastion#122, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-inicio-de-sesion/14-lote-10-mensajes.md`.
+- dónde vive: PR Arclyne/bastion#122, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-inicio-de-sesion/14-lote-10-mensajes.md`.

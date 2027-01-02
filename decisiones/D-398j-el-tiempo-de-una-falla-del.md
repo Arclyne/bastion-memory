@@ -14,4 +14,4 @@ tema: reglas
 - visto en el juego con una copia del servidor que se queda sin base, y comprobado con una base real temporal.
 - límites: el juego no se entera, así que su reloj sigue bajando en pantalla; una falla de menos de cinco segundos se cobra; si la base deja leer pero no guardar, también.
 - Angel la aceptó el 2027-01-02 ([[D-410a-el-reloj-no-se-cobra-durante|D-410a]]).
-- dónde vive: el PR Arclyne/bastion#132, abierto y sin fusionar (commit de la rama `match-clock-pause`). Detalle en `bastion2.0/context/revision-final-partida/09-lote-7-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#132, fusionado el 2027-01-02 (commit de la rama `match-clock-pause`). Detalle en `bastion2.0/context/revision-final-partida/09-lote-7-codigo.md`.

@@ -13,4 +13,4 @@ tema: seguridad
 - porqué: con el conteo por paso, quien sabía la contraseña empezaba de nuevo y tenía intentos gratis. Medido en copias: de 7,200 códigos en dos horas sin bloqueo se pasa a 96 el primer día. Técnica: límite de fallos por cuenta (NIST SP 800-63B).
 - amplía [[D-099j-con-segundo-factor-el-contador-de|D-099j]], que sigue vigente. Responde la pregunta de cómo contar los códigos entre pasos, con su opción D.
 - descartado: pasar los fallos al paso siguiente (se evade al cancelar), contar cada código como una contraseña mala y el limitador de .NET (se reinicia con el servidor).
-- dónde vive: PR Arclyne/bastion#121, abierto y sin fusionar; script 23. Detalle en `bastion2.0/context/revision-inicio-de-sesion/08-lote-6-codigo.md`.
+- dónde vive: PR Arclyne/bastion#121, fusionado el 2027-01-02; script 23. Detalle en `bastion2.0/context/revision-inicio-de-sesion/08-lote-6-codigo.md`.

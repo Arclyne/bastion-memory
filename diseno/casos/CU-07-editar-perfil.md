@@ -37,4 +37,4 @@ Desde el PR Arclyne/bastion#110 (main 59e9a42, 2026-12-10) el idioma elegido en 
 
 Los enlaces solo aceptan redes de una lista (D-230a, reemplaza la lista de acortadores de D-125a); está en un parche sin aplicar en main.
 
-Revisión de diciembre, PR Arclyne/bastion#127, sin fusionar: no se puede guardar un perfil que no cargó, el aviso dice qué se guardó (D-363j), el servidor vuelve a escribir la foto (D-364j), los enlaces se completan solos (D-365j), gana el último equipo que guarda (D-366j) y el idioma se puede reintentar. La foto ya se probó en el juego.
+Revisión de diciembre, PR Arclyne/bastion#127, fusionado el 2027-01-02: no se puede guardar un perfil que no cargó, el aviso dice qué se guardó (D-363j), el servidor vuelve a escribir la foto (D-364j), los enlaces se completan solos (D-365j), gana el último equipo que guarda (D-366j) y el idioma se puede reintentar. La foto ya se probó en el juego.

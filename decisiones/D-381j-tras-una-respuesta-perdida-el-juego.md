@@ -11,4 +11,4 @@ tema: red
 - porqué: el servidor sentaba al jugador en una sala que su pantalla no mostraba, y no tenía cómo salir.
 - al volver la conexión pregunta solo el equipo que podía tener una sala. Otro con la misma cuenta, parado en el menú, ya no se la quita.
 - visto en el juego al crear, entrar y marcar listo.
-- dónde vive: el PR Arclyne/bastion#130, abierto y sin fusionar (rama `private-rooms`, commit del lote 4). Detalle en `bastion2.0/context/revision-salas/06-lote-4-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#130, fusionado el 2027-01-02 (rama `private-rooms`, commit del lote 4). Detalle en `bastion2.0/context/revision-salas/06-lote-4-codigo.md`.

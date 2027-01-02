@@ -14,4 +14,4 @@ tema: red
 - medido en el juego: antes, 2 minutos y 53 segundos; ahora, 33 y 44 segundos en el servidor, y 23 y 26 en el juego.
 - límites: quien tiene menos reloj que eso todavía puede perder por tiempo; con la red congelada cada intento de volver tarda unos veinte segundos.
 - consecuencia: el servidor nuevo desconecta a un juego anterior cada 45 segundos, así que se actualizan juntos.
-- dónde vive: el PR Arclyne/bastion#133, abierto y sin fusionar (commit de la rama `match-connection-signal`). Detalle en `bastion2.0/context/revision-reconexion/07-lote-5-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#133, fusionado el 2027-01-02 (commit de la rama `match-connection-signal`). Detalle en `bastion2.0/context/revision-reconexion/07-lote-5-codigo.md`.

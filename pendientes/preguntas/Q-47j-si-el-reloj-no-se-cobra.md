@@ -12,7 +12,7 @@ Qué hay que decidir (con Angel, porque son reglas de la partida que los casos d
 - El tiempo de una falla del servidor no se descuenta del reloj ([[D-398j-el-tiempo-de-una-falla-del|D-398j]]). La otra opción es cobrarlo, como antes.
 - Lo que ya había vencido se cierra antes de mover, pedir tablas o abandonar ([[D-397j-antes-de-mover-pedir-tablas-o|D-397j]]). La otra opción es que gane lo que llegue primero al servidor.
 
-Las dos están en el PR Arclyne/bastion#132, abierto y sin fusionar, cuya descripción se lo pregunta a Angel.
+Las dos están en el PR Arclyne/bastion#132, fusionado el 2027-01-02, cuya descripción se lo pregunta a Angel.
 
 Recomendación de Claude: aceptar las dos y agregarlas a CU-15, CU-17 y CU-18.
 

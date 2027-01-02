@@ -30,4 +30,4 @@ PR Arclyne/bastion#42 (rama `feature/two-factor`), fusionado en main 05c564b el 
 
 José lo probó en vivo con un teléfono el 2026-11-27, sobre la rama del PR. Pruebas del TOTP, Base32 y AES-GCM fuera de la solución: T-23j.
 
-Revisión de diciembre, PR Arclyne/bastion#126, sin fusionar: correo al activar (D-359j), estado real, tiempo que queda y textos nuevos (D-361j). Dos equipos a la vez ya no dejan una clave ajena. El QR más chico falta probarlo con un teléfono (T-280j).
+Revisión de diciembre, PR Arclyne/bastion#126, fusionado el 2027-01-02: correo al activar (D-359j), estado real, tiempo que queda y textos nuevos (D-361j). Dos equipos a la vez ya no dejan una clave ajena. El QR más chico falta probarlo con un teléfono (T-280j).

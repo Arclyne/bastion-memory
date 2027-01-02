@@ -13,4 +13,4 @@ tema: interfaz
 - el botón de tablas cuenta las cinco jugadas desde la oferta, igual que el servidor.
 - visto en el juego en español y en inglés, también en la ventana más chica.
 - límites: el texto del elo sale también en una partida privada, donde el elo no cambia; en la ventana más chica el aviso de tablas todavía tapa el reloj unos segundos.
-- dónde vive: el PR Arclyne/bastion#132, abierto y sin fusionar (commit de la rama `match-draw-button`). Detalle en `bastion2.0/context/revision-final-partida/06-lote-4-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#132, fusionado el 2027-01-02 (commit de la rama `match-draw-button`). Detalle en `bastion2.0/context/revision-final-partida/06-lote-4-codigo.md`.

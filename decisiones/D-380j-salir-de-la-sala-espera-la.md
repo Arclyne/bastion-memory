@@ -13,4 +13,4 @@ tema: red
 - cambia el contrato (`LeaveRoom` ya no es de un solo sentido): el servidor y el juego se actualizan juntos.
 - límite: si la red se congela, el aviso puede tardar cerca de un minuto.
 - visto en el juego con la red cortada, congelada y de vuelta.
-- dónde vive: el PR Arclyne/bastion#130, abierto y sin fusionar (rama `private-rooms`, commit del lote 3). Detalle en `bastion2.0/context/revision-salas/05-lote-3-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#130, fusionado el 2027-01-02 (rama `private-rooms`, commit del lote 3). Detalle en `bastion2.0/context/revision-salas/05-lote-3-codigo.md`.

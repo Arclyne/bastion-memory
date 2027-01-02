@@ -12,4 +12,4 @@ tema: servidor
 - cuentan como cambio entrar, salir, perder la conexión, marcar listo, cambiar ajustes y retar.
 - cambia el contrato (un motivo de cierre nuevo): el servidor y el juego se actualizan juntos.
 - visto en el juego con una copia del servidor que espera un minuto; los treinta reales no se esperaron.
-- dónde vive: el PR Arclyne/bastion#130, abierto y sin fusionar (rama `private-rooms`, commit del lote 9). Detalle en `bastion2.0/context/revision-salas/11-lote-9-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#130, fusionado el 2027-01-02 (rama `private-rooms`, commit del lote 9). Detalle en `bastion2.0/context/revision-salas/11-lote-9-codigo.md`.

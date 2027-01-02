@@ -11,4 +11,4 @@ tema: construir
 - porqué: así nadie puede crear una sesión incompleta, venga de donde venga.
 - descartado: revisarlo solo en el método que recibe la respuesta (opción 2A, la que Claude recomendaba por ser más corta).
 - en el mismo lote: el código vencido queda anotado como segundo factor fallido, y se quitó el tope de largo del apodo al entrar.
-- dónde vive: PR Arclyne/bastion#121, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-inicio-de-sesion/07-lote-5-codigo.md`.
+- dónde vive: PR Arclyne/bastion#121, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-inicio-de-sesion/07-lote-5-codigo.md`.

@@ -18,6 +18,6 @@ grupo: construir
 - prueba en vivo propuesta (sin correr, pide el OK de José): un solo cliente en el menú 35 min sin otros jugadores, para saber si los 30 min de recepción del cliente (`Bastion.Client.Networking/Channels/ChannelLifecycle.cs:15, 30`) tumban el canal; buscar en su bitácora «The notification channel faulted or was closed by the server.» o la insignia «Conexión perdida». Por lectura no pasa: el cliente manda «sigo aquí» cada 60 s.
 - relacionado: [[T-213j-huecos-2-casos-menores-de-estado|T-213j]], [[T-158j-huecos-recargar-amigos-y-solicitudes-al|T-158j]].
 - más (segunda revisión, caso 39, confirmado por Fable, baja, muy raro): al abrir una conversación privada pasa lo mismo que en el chat general (un mensaje que llega durante la carga desaparece y queda leído, o sale dos veces; `PrivateConversationViewModel.cs:146-155, 172-178, 343-349`); y una carga vieja de amigos o solicitudes borra lo recién avisado (`FriendRequestsViewModel.cs:168-184, 261-273`).
-- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, sin fusionar: el canal muerto se revisa al suscribirse y la presencia cuenta los dos equipos. Los demás casos siguen.
+- avance (2026-12-30, cotejado leyendo el código): resuelto en parte en el PR Arclyne/bastion#122, fusionado el 2027-01-02: el canal muerto se revisa al suscribirse y la presencia cuenta los dos equipos. Los demás casos siguen.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo, y la prueba de los 35 min se hizo o se descartó
 - bloqueada por: nada

@@ -25,6 +25,6 @@ Fuente: `requisitos-bastion/casos/CU-03-jugar-como-invitado.tex` (no se copia).
 En main por el PR Arclyne/bastion#51 (cfc35ae). La base guarda el número del invitado desde el script 14 (D-137j).
 
 ## Nota
-Parcial a propósito: el invitado solo se une a salas por código (D-131j), que acota CU-03 RN-05. Falta corregir los requisitos (T-52j) y lo pendiente está en T-47j, T-49j a T-52j y T-54j. Angel aceptó D-131j por encima de D-126a y D-127a (D-155a).
+Parcial a propósito: el invitado solo se une a salas por código (D-131j), que acota CU-03 RN-05. Falta corregir los requisitos (T-52j) y lo pendiente está en T-47j, T-49j, T-50j y T-52j. Angel aceptó D-131j por encima de D-126a y D-127a (D-155a).
 
-Revisión completa de diciembre (Claude de José, 2026-12-30): siete lotes en el PR Arclyne/bastion#124, **abierto y sin fusionar**, que sale del #123. Cambia los avisos y el menú del invitado (D-356j), quién hereda la sala (D-355j), el límite de entradas (D-357j) y deja de mandarle el chat general. No trae scripts. Queda por decidir si las cuentas viejas caducan (Q-45j). Documentos en `bastion2.0/context/revision-invitado/`.
+Revisión completa de diciembre (Claude de José, 2026-12-30): siete lotes en el PR Arclyne/bastion#124, fusionado el 2027-01-02, que sale del #123. Cambia los avisos y el menú del invitado (D-356j), quién hereda la sala (D-355j), el límite de entradas (D-357j) y deja de mandarle el chat general. No trae scripts. Queda por decidir si las cuentas viejas caducan (Q-45j). Documentos en `bastion2.0/context/revision-invitado/`.

@@ -13,4 +13,4 @@ tema: reglas
   - con la misma cuenta en dos equipos, solo el que tiene la búsqueda puede cancelarla o contestar «Sigo aquí».
 - porqué: una búsqueda que el servidor no sabía terminada hacía que la nueva se ignorara sin aviso, y podía tocar una clasificatoria de un modo que nadie eligió.
 - descartado: que el servidor borrara la búsqueda al ver un canal nuevo; Fable encontró que también podía borrar la que acababa de empezar.
-- dónde vive: el PR Arclyne/bastion#129, abierto y sin fusionar (rama `match-search-latest-choice`). Detalle en `bastion2.0/context/revision-buscar-partida/06-lote-4-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#129, fusionado el 2027-01-02 (rama `match-search-latest-choice`). Detalle en `bastion2.0/context/revision-buscar-partida/06-lote-4-codigo.md`.

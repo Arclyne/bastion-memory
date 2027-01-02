@@ -11,4 +11,4 @@ tema: datos
 - la sesión sigue siendo de duración fija; no se renueva con el uso ([[Q-31j-huecos-si-la-sesion-de-24|Q-31j]], opción B en los hechos).
 - descartado: cerrarla cuando alguien la use, porque los avisos seguían llegando hasta entonces.
 - al abrir este servidor por primera vez cierra las viejas; en la base local de José fueron 287.
-- dónde vive: PR Arclyne/bastion#122, abierto y sin fusionar; script 24. Detalle en `bastion2.0/context/revision-inicio-de-sesion/12-lote-8-sesiones-vencidas.md`.
+- dónde vive: PR Arclyne/bastion#122, fusionado el 2027-01-02; script 24. Detalle en `bastion2.0/context/revision-inicio-de-sesion/12-lote-8-sesiones-vencidas.md`.

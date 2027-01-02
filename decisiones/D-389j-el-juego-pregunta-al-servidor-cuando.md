@@ -16,4 +16,4 @@ tema: interfaz
 - porqué: una respuesta atrasada podía borrar del tablero una jugada más nueva, y sin el aviso propio el juego dejaba mover sobre un tablero viejo.
 - visto en el juego, con una sola conexión cortada o congelada.
 - límite: con la misma cuenta en dos equipos, los dos pueden terminar en «Sigues en otro dispositivo».
-- dónde vive: el PR Arclyne/bastion#131, abierto y sin fusionar (commit de la rama `match-state-refresh`); va después del #130. Detalle en `bastion2.0/context/revision-jugadas/05-lote-3-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#131, fusionado el 2027-01-02 (commit de la rama `match-state-refresh`). Detalle en `bastion2.0/context/revision-jugadas/05-lote-3-codigo.md`.

@@ -13,4 +13,4 @@ tema: red
 - descartado: cerrar de inmediato y avisar si falló, y numerar cada búsqueda (cambian todos sus mensajes).
 - cambia el contrato: las dos operaciones dejan de ser de un solo sentido y desaparece el aviso de «búsqueda cancelada». Hay que actualizar juntos el juego y el servidor.
 - límite conocido: si el servidor te saca y su respuesta se pierde las tres veces, el panel sigue diciendo «En la cola» hasta que presionas «Cancelar» otra vez. Claude lo dedujo del código; no se provocó.
-- dónde vive: el PR Arclyne/bastion#129, abierto y sin fusionar (rama `match-search-cancel`). Detalle en `bastion2.0/context/revision-buscar-partida/05-lote-3-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#129, fusionado el 2027-01-02 (rama `match-search-cancel`). Detalle en `bastion2.0/context/revision-buscar-partida/05-lote-3-codigo.md`.

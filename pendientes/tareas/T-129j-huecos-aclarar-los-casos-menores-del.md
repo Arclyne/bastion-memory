@@ -15,6 +15,6 @@ grupo: construir
 - al editar desde la tarjeta no aparece «Perfil guardado».
 - la tarjeta de otro jugador dice «Inténtalo de nuevo» sin botón «Reintentar»; CU-08 lo pide.
 - «No se aplicó ningún cambio» después de que el servidor ya guardó (muy improbable).
-- avance (2026-12-31, cotejado leyendo el código): en los PR Arclyne/bastion#127 y #128, sin fusionar, quedaron la foto soltada mientras carga, el aviso «Perfil guardado» desde la tarjeta, «Reintentar» en la tarjeta de otro y el aviso de que no se aplicó nada. Falta decir que se pierden los cambios si la sesión termina mientras se edita.
+- avance (2026-12-31, cotejado leyendo el código): en los PR Arclyne/bastion#127 y #128, fusionados el 2027-01-02, quedaron la foto soltada mientras carga, el aviso «Perfil guardado» desde la tarjeta, «Reintentar» en la tarjeta de otro y el aviso de que no se aplicó nada. Falta decir que se pierden los cambios si la sesión termina mientras se edita.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
 - bloqueada por: nada

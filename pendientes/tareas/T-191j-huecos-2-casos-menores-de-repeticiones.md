@@ -17,6 +17,6 @@ grupo: construir
 - en sala de cuatro, el pie del anfitrión nombra solo al primer retado (`PrivateRoomViewModel.cs:783-800`).
 - salir y pulsar enseguida «Abrir sala», retar o aceptar puede dar «Ya estás en una sala.» sin sala en pantalla, porque salir es de una vía (`:532-535`).
 - la respuesta de una expulsión cierra el diálogo de expulsar que esté abierto, aunque sea el de otro jugador (`:518`).
-- avance (2027-01-01): resuelto en parte en el PR Arclyne/bastion#130, sin fusionar. Listos: el doble clic en «Estoy listo» ([[D-378j-en-las-salas-enter-contesta-y|D-378j]]), «Iniciar partida» ([[D-379j-la-sala-avisa-lo-que-paso|D-379j]]), el código de una partida empezada ([[D-382j-el-expulsado-que-ya-habia-salido|D-382j]]) y salir y abrir otra enseguida ([[D-380j-salir-de-la-sala-espera-la|D-380j]]). Falta lo demás.
+- avance (2027-01-01): resuelto en parte en el PR Arclyne/bastion#130, fusionado el 2027-01-02. Listos: el doble clic en «Estoy listo» ([[D-378j-en-las-salas-enter-contesta-y|D-378j]]), «Iniciar partida» ([[D-379j-la-sala-avisa-lo-que-paso|D-379j]]), el código de una partida empezada ([[D-382j-el-expulsado-que-ya-habia-salido|D-382j]]) y salir y abrir otra enseguida ([[D-380j-salir-de-la-sala-espera-la|D-380j]]). Falta lo demás.
 - hecho cuando: cada caso tiene su arreglo o una decisión de dejarlo
 - bloqueada por: nada

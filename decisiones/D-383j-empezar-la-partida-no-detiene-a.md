@@ -12,4 +12,4 @@ tema: servidor
 - si la base guardó la partida pero se perdió la respuesta, el servidor la encuentra y la anuncia en vez de avisar un error.
 - porqué: con la base lenta nadie podía crear, entrar ni salir de ninguna sala, y una respuesta perdida dejaba la sala trabada.
 - pruebas con base real (LocalDB temporal, ya borrada): pasan las 45 de persistencia, las 3 de partidas completas y seis comprobaciones de las salas que no están en el proyecto.
-- dónde vive: el PR Arclyne/bastion#130, abierto y sin fusionar (rama `private-rooms`, commit del lote 6). Detalle en `bastion2.0/context/revision-salas/08-lote-6-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#130, fusionado el 2027-01-02 (rama `private-rooms`, commit del lote 6). Detalle en `bastion2.0/context/revision-salas/08-lote-6-codigo.md`.

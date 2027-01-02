@@ -13,4 +13,4 @@ tema: interfaz
 - a sabiendas: al salir sin conexión el servidor no se entera, y la sesión queda abierta ahí hasta que vence.
 - descartado: parar al tercer intento con «Reintentar», y poner solo la tarjeta o solo el aviso.
 - queda fuera: «Conexión perdida» dentro de la partida sigue sin botón.
-- dónde vive: PR Arclyne/bastion#122, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-inicio-de-sesion/13-lote-9-entrada-al-menu.md`.
+- dónde vive: PR Arclyne/bastion#122, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-inicio-de-sesion/13-lote-9-entrada-al-menu.md`.

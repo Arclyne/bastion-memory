@@ -11,4 +11,4 @@ tema: interfaz
 - descartado: solo mejorar los avisos, y elegir la red y escribir el nombre (hay que rediseñar la ventana).
 - sigue valiendo la lista de redes de D-230a. Hay que actualizar juntos servidor y juego.
 - textos aprobados: «Escribe el enlace así: instagram.com/tunombre.» y «El enlace es demasiado largo.» (este el 2026-12-31, en el PR #128).
-- dónde vive: PR Arclyne/bastion#127, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-perfil/08-lote-6-codigo.md`.
+- dónde vive: PR Arclyne/bastion#127, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-perfil/08-lote-6-codigo.md`.

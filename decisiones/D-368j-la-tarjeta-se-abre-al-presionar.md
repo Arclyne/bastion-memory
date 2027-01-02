@@ -11,4 +11,4 @@ tema: interfaz
 - descartado: que cada nombre sea un botón (no caben tres) y un menú del jugador (es otra funcionalidad).
 - en las partidas de cuatro la tarjeta dice «Quedaste mejor» o «Quedó mejor que tú» en vez de «Ganaste».
 - cubre la parte del historial de la T-61a; falta el final de partida.
-- dónde vive: PR Arclyne/bastion#128, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-tarjeta/08-lote-6-codigo.md`.
+- dónde vive: PR Arclyne/bastion#128, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-tarjeta/08-lote-6-codigo.md`.

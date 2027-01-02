@@ -15,4 +15,4 @@ tema: interfaz
 - también: «Ofrecer tablas» ya no tapa «Rotar» ni el aviso de una jugada fallida, y la instrucción del muro tiene su propio fondo.
 - visto en el juego.
 - límite: en la ventana de 1024×600 el chat todavía tapa una parte de «Cancelar».
-- dónde vive: el PR Arclyne/bastion#131, abierto y sin fusionar (commit de la rama `match-board-input`); va después del #130. Detalle en `bastion2.0/context/revision-jugadas/03-lote-1-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#131, fusionado el 2027-01-02 (commit de la rama `match-board-input`). Detalle en `bastion2.0/context/revision-jugadas/03-lote-1-codigo.md`.

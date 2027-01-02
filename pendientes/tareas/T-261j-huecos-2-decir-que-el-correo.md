@@ -13,4 +13,4 @@ grupo: construir
 - propuesta (Claude eligió, sin aprobar): «Activada: al iniciar sesión te pedimos un código de tu aplicación o uno que te enviamos por correo. Si pierdes el acceso a los dos, no podrás entrar.», sin mostrar la dirección.
 - código (desde `wt-correo/src/`): `Bastion.Client/Localization/Strings.es-MX.resx:1098` y `Strings.resx:1099` (`TwoFactorStatusOn`, `TwoFactorScanHint`); `Bastion.Client/Screens/MainMenu/Security/TwoFactorSettingsViewModel.cs:129-137`.
 - hecho cuando: el jugador sabe, al activar y en Ajustes, que el correo es la otra llave y qué pasa si pierde las dos
-- bloqueada por: que el PR #120 se una
+- bloqueada por: nada. El PR Arclyne/bastion#120 ya está en main

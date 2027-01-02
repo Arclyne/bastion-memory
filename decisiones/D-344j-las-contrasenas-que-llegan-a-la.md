@@ -13,4 +13,4 @@ tema: seguridad
   - si dos peticiones chocan, el servidor lo intenta una vez más después de una espera corta.
 - porqué: con 20 contraseñas a la vez, el atacante alcanzaba a probar las 20 y la cuenta no se bloqueaba. Ahora prueba tres.
 - queda fuera: una entrada con la contraseña anterior en el mismo instante en que se cambia puede dejar su sesión abierta.
-- dónde vive: PR Arclyne/bastion#122, abierto y sin fusionar. Detalle en `bastion2.0/context/revision-inicio-de-sesion/09-lote-7-codigo.md`.
+- dónde vive: PR Arclyne/bastion#122, fusionado el 2027-01-02. Detalle en `bastion2.0/context/revision-inicio-de-sesion/09-lote-7-codigo.md`.

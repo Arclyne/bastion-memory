@@ -16,4 +16,4 @@ tema: interfaz
 - si la sesión terminó, el juego regresa al inicio de sesión, como las demás ventanas.
 - porqué: la sala cambiaba de anfitrión en silencio, y quien ya no estaba en ella seguía viéndola.
 - visto en el juego en los dos idiomas.
-- dónde vive: el PR Arclyne/bastion#130, abierto y sin fusionar (rama `private-rooms`, commit del lote 2). Detalle en `bastion2.0/context/revision-salas/04-lote-2-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#130, fusionado el 2027-01-02 (rama `private-rooms`, commit del lote 2). Detalle en `bastion2.0/context/revision-salas/04-lote-2-codigo.md`.

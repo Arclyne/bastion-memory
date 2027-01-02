@@ -24,4 +24,4 @@ Prototipo: canvas de alta fidelidad, página «06 · Ajustes», tarjetas a02 (fi
 ## Nota
 Endpoint `accountsettings`. Cierra las demás sesiones de la cuenta y no manda el aviso por correo de RN-05 (T-36a). Lo que eligió Claude está en D-121a.
 
-Revisión de diciembre, PR Arclyne/bastion#125, sin fusionar: todo se guarda junto y acertar borra los errores (D-358j), sale el aviso por correo de RN-05 (D-359j) y los rechazos quedan en el registro (D-360j, script 26). El teclado funciona en la ventana. Falta decidir si pide el código del segundo factor (T-120j). Lo que el documento dice distinto: T-279j.
+Revisión de diciembre, PR Arclyne/bastion#125, fusionado el 2027-01-02: todo se guarda junto y acertar borra los errores (D-358j), sale el aviso por correo de RN-05 (D-359j) y los rechazos quedan en el registro (D-360j, script 26). El teclado funciona en la ventana. También pedirá el código del segundo factor, si está activo (D-408a); falta construirlo (T-120j). Lo que el documento dice distinto: T-279j.

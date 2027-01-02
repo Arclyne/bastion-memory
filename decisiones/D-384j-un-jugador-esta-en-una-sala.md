@@ -12,4 +12,4 @@ tema: servidor
 - si los ajustes no se pueden guardar, vuelven los anteriores y los demás los ven.
 - porqué: cada lado revisaba solo lo suyo y en momentos distintos.
 - comprobado contra el servidor: 600 intentos de estar en los dos lugares a la vez, y ninguno lo logró.
-- dónde vive: el PR Arclyne/bastion#130, abierto y sin fusionar (rama `private-rooms`, commit del lote 7). Detalle en `bastion2.0/context/revision-salas/09-lote-7-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#130, fusionado el 2027-01-02 (rama `private-rooms`, commit del lote 7). Detalle en `bastion2.0/context/revision-salas/09-lote-7-codigo.md`.

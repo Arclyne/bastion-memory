@@ -15,4 +15,4 @@ tema: reglas
 - siempre hay alguien que puede jugar, porque ningún muro puede cerrar el último camino a una meta; el razonamiento está en `bastion2.0/context/revision-jugadas/07-lote-5-codigo.md`.
 - visto en el juego con una partida de cuatro: el salto después de una jugada y después de un abandono, y el turno que vuelve cuando se abre el paso. El reloj agotado y la desconexión solo tienen prueba automática.
 - límites: el turno saltado no se guarda como jugada, y quien se está reconectando no ve el aviso.
-- dónde vive: el PR Arclyne/bastion#131, abierto y sin fusionar (commit de la rama `match-skipped-turn`); va después del #130.
+- dónde vive: el PR Arclyne/bastion#131, fusionado el 2027-01-02 (commit de la rama `match-skipped-turn`).

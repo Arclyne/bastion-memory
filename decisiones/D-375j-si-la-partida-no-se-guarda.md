@@ -15,4 +15,4 @@ tema: servidor
 - pruebas con base real (LocalDB temporal, ya borrada): 45 de persistencia y 3 de partidas completas pasan; además, cuatro comprobaciones del lote que fallan con el código anterior. Esas cuatro no están en el proyecto.
 - lección: entre un grupo de pruebas con base y otro hay que vaciar la instancia; los scripts no cambian la contraseña de un usuario que ya existe y las pruebas fallan con «Login failed».
 - límite: si la base no contesta, cada intento espera unos 30 segundos, así que el aviso puede tardar varios minutos.
-- dónde vive: el PR Arclyne/bastion#129, abierto y sin fusionar (rama `match-search-keep-place`). Detalle en `bastion2.0/context/revision-buscar-partida/08-lote-6-codigo.md`.
+- dónde vive: el PR Arclyne/bastion#129, fusionado el 2027-01-02 (rama `match-search-keep-place`). Detalle en `bastion2.0/context/revision-buscar-partida/08-lote-6-codigo.md`.
